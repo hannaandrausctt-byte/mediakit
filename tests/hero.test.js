@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { test, expect } from 'vitest'
-import { renderHero } from '../src/components/hero.js'
+import { readFileSync } from 'node:fs'
+import { renderHero, renderIntro } from '../src/components/hero.js'
 
 // Inline fixture matching the plan's portfolio.hero / kit.hero shape
 // (keeps this test independent of src/content.json).
@@ -64,4 +65,34 @@ test('missing strip renders without strip', () => {
   const el = mk(); renderHero(el, { title: 'Hanna Andraus', roles: 'x' }, { variant: 'portfolio' })
   expect(el.querySelector('img')).toBeNull()
   expect(el.innerHTML).not.toMatch(/undefined|null/)
+})
+
+// Refine pass
+
+test('idle ✹ spins via the shared CSS .spin class, not gsap repeat:-1', () => {
+  const el = mk(); renderHero(el, content.portfolio.hero, { variant: 'portfolio' })
+  const glyph = el.querySelector('.hero__glyph')
+  expect(glyph.getAttribute('aria-hidden')).toBe('true')
+  expect(glyph.querySelector('.spin')).not.toBeNull()
+  expect(readFileSync('src/components/hero.js', 'utf8')).not.toMatch(/repeat:\s*-1/)
+})
+test('name never relies on mix-blend-mode: difference (illegible over light photos)', () => {
+  const css = readFileSync('src/styles/hero.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  expect(css).not.toMatch(/mix-blend-mode:\s*difference/)
+  expect(css).toMatch(/\.hero__name[^{]*{[^}]*paint-order:\s*stroke fill/)
+})
+test('kit intro renders text with the ✹ aria-hidden', () => {
+  const el = document.createElement('div')
+  renderIntro(el, 'Mais do que criar vídeos, pesquiso. ✹')
+  const p = el.querySelector('p')
+  expect(p.textContent).toContain('Mais do que criar vídeos')
+  const star = p.querySelector('[aria-hidden="true"]')
+  expect(star.textContent).toBe('✹')
+  expect([...p.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('')).not.toContain('✹')
+})
+test('empty kit intro hides the container', () => {
+  const el = document.createElement('div')
+  renderIntro(el, '   ')
+  expect(el.hidden).toBe(true)
+  expect(el.childElementCount).toBe(0)
 })

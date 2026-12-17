@@ -4,15 +4,42 @@
 
 .reels { position: relative; }
 
-.reels__row {
-  --card-w: min(72vw, 20rem);
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: var(--card-w);
-  gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+/* ---- header: label + swipe hint, h2 title, subline ---- */
+.reels__head { margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem); }
+.reels__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.reels__top .section__label { margin: 0 0 1rem; }
+.reels__hint {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.reels__heading {
+  margin: 0;
+  max-width: 14ch;
+  font-size: var(--step-4);
+  text-wrap: balance;
+}
+.reels__sub {
+  margin: 0.9rem 0 0;
+  max-width: 44ch;
+  font-size: var(--step-1);
+  line-height: 1.3;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* ---- phones: edge-to-edge scroll-snap row ----
+   The scroller bleeds to the viewport edges; the list inside carries the
+   gutter so the first card starts exactly at the gutter and the last one
+   ends with the same gap (padding on a scroll container's end is unreliable). */
+.reels__scroller {
   margin: 0 calc(var(--gutter) * -1);
-  padding: 0.5rem var(--gutter) 1.25rem;
-  list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -20,7 +47,22 @@
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
-.reels__row::-webkit-scrollbar { display: none; }
+.reels__scroller::-webkit-scrollbar { display: none; }
+/* Global ring, drawn inside: the scroller touches the viewport edges. */
+.reels__scroller:focus-visible { outline-offset: -2px; box-shadow: none; }
+
+.reels__row {
+  --card-w: min(72vw, 20rem);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--card-w);
+  gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  width: max-content;
+  margin: 0;
+  /* block padding leaves room for the white rim + shadow (not clipped) */
+  padding: 0.75rem var(--gutter) 1.75rem;
+  list-style: none;
+}
 
 .reels__card {
   scroll-snap-align: start;
@@ -82,30 +124,67 @@
   color: var(--fg);
   letter-spacing: -0.04em;
 }
-.reels__eng strong { color: var(--accent); }
+.reels__eng strong { color: var(--accent-ink); }
 
-.reels__argument {
-  margin: clamp(1.5rem, 1rem + 2vw, 3rem) 0 0;
-  max-width: 22ch;
-  font-size: var(--step-3);
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
+/* ---- play/pause toggle (WCAG 2.2.2), ≥ 44px ---- */
+.reels__media:has(.reels__toggle) { cursor: pointer; }
+.reels__toggle {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--fg);
+  cursor: pointer;
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.5);
+  transition: transform 0.2s var(--ease);
 }
-.reels__argument::before { content: '✹ '; color: var(--accent); }
+.reels__toggle:focus-visible { outline-offset: 2px; }
+.reels__toggle:hover { transform: scale(1.06); }
+.reels__toggle:active { transform: scale(0.96); }
+/* icon: two bars while playing (= pause), a triangle when paused (= play) */
+.reels__toggle-icon {
+  width: 0.8rem;
+  height: 0.9rem;
+  border-inline: 0.27rem solid currentColor;
+}
+.reels__toggle[data-state='paused'] .reels__toggle-icon {
+  width: 0;
+  height: 0;
+  margin-left: 0.2rem;
+  border-style: solid;
+  border-width: 0.5rem 0 0.5rem 0.8rem;
+  border-color: transparent transparent transparent currentColor;
+}
 
 /* ---- desktop: staggered grid, no horizontal scroll ---- */
 @media (min-width: 900px) {
+  .reels__hint { display: none; }
+  .reels__scroller {
+    margin: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
   .reels__row {
     grid-auto-flow: row;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-columns: auto;
+    width: auto;
     align-items: start;
-    margin: 0;
     padding: 0 0 clamp(3rem, 2rem + 4vw, 7rem);
-    overflow: visible;
-    scroll-snap-type: none;
   }
   .reels__card:nth-child(even) { transform: translateY(clamp(3rem, 1rem + 5vw, 7rem)); }
-  .reels__argument { margin-left: auto; text-align: right; max-width: 26ch; }
+}
+
+@media print {
+  .reels__toggle, .reels__hint { display: none; }
 }

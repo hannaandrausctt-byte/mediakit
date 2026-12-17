@@ -1,17 +1,22 @@
-// Projects: an index list grouped by Fotografia / Vídeo (name · category · year)
-// with a cover preview, and a full-screen gallery dialog per project.
+// Projects: an index list grouped by group (fotografia / vídeo, in content
+// order; labels come lowercase from content) — name · category — with a cover
+// preview, and a full-screen gallery dialog per project.
 //
 // Interaction (works without animation; motion is only the extra layer):
 // - mouse/pen with hover: a floating cover follows the pointer over the list;
 //   click opens the project.
 // - touch: first tap expands the cover inside the row, second tap opens.
+//   The open happens on the CLICK that follows the second tap (never on
+//   pointerup): a dialog opened on pointerup would receive that compatibility
+//   click itself and close again at once.
 // - keyboard / assistive tech (click with no pointer): opens directly.
-import { imageEl, mediaEl } from '../lib/media.js'
+import { imageEl, videoEl, hydratePosters, playWhenVisible } from '../lib/media.js'
 import { gsap, prefersReducedMotion } from '../lib/motion.js'
 import '../styles/projects.css'
 
-const GROUPS = ['Fotografia', 'Vídeo']
 const TOUCH_CLICK_WINDOW = 700 // ms: the compatibility click that follows a touch tap
+const BACKDROP_GUARD = 400 // ms after opening during which backdrop clicks are ignored
+const SCROLL_RESET = 80 // px of page scroll that collapses a touch preview
 
 const SIZES = {
   float: '(max-width: 1200px) 24vw, 22rem',
@@ -27,7 +32,13 @@ function node(tag, className, text) {
 }
 
 const pad = (n) => String(n).padStart(2, '0')
-const hasYear = (y) => (typeof y === 'number' && Number.isFinite(y)) || (typeof y === 'string' && y.trim() !== '')
+
+/** `<span aria-hidden="true">✹</span>` — the glyph never enters accessible names. */
+function glyph(className) {
+  const g = node('span', className, '✹')
+  g.setAttribute('aria-hidden', 'true')
+  return g
+}
 
 /* ---------------------------------------------------------------- list ---- */
 
@@ -35,6 +46,7 @@ function rowEl(project, category, index) {
   const row = node('button', 'project-row')
   row.type = 'button'
   row.dataset.project = project.id
+  row.dataset.cursor = 'ver'
   row.setAttribute('aria-haspopup', 'dialog')
 
   const rule = node('span', 'project-row__rule')
@@ -48,14 +60,8 @@ function rowEl(project, category, index) {
 
   const meta = node('span', 'project-row__meta')
   meta.append(node('span', 'project-row__cat', category.name))
-  if (hasYear(project.year)) {
-    const sep = node('span', 'project-row__sep', ' · ')
-    sep.setAttribute('aria-hidden', 'true')
-    meta.append(sep, node('span', 'project-row__year', String(project.year).trim()))
-  }
 
-  const arrow = node('span', 'project-row__arrow', '✹')
-  arrow.setAttribute('aria-hidden', 'true')
+  const arrow = glyph('project-row__arrow')
 
   // Touch preview slot: filled on first tap (so covers are never downloaded
   // for rows nobody touches), expanded by CSS via .is-previewing.
@@ -75,28 +81,28 @@ export function renderProjects(el, categories = []) {
   el.replaceChildren()
 
   const head = node('header', 'projects__head')
-  head.append(node('p', 'section__label', 'projetos'))
+  head.append(node('h2', 'section__label', 'projetos'))
   const hint = node('p', 'projects__hint')
-  hint.append(node('span', 'projects__hint-touch', 'toque para ver a capa, toque de novo para abrir'))
-  hint.append(node('span', 'projects__hint-mouse', 'passe o mouse para ver a capa, clique para abrir'))
+  hint.append(node('span', 'projects__hint-touch', 'toca pra ver a capa, toca de novo pra abrir'))
+  hint.append(node('span', 'projects__hint-mouse', 'passa o mouse pra ver a capa, clica pra abrir'))
   head.append(hint)
   el.append(head)
 
   const byId = new Map() // project id -> { project, category }
-  const groupNames = [...GROUPS, ...categories.map((c) => c.group).filter((g) => !GROUPS.includes(g))]
   let index = 0
 
-  for (const group of [...new Set(groupNames)]) {
+  // Groups in content order (fotografia, then vídeo); names used as given.
+  for (const group of new Set(categories.map((c) => c.group))) {
     const cats = categories.filter((c) => c.group === group && c.projects?.length)
     if (!cats.length) continue
     const count = cats.reduce((n, c) => n + c.projects.length, 0)
 
     const wrap = node('div', 'projects__group')
     const gh = node('div', 'projects__group-head')
-    gh.append(node('h2', 'projects__group-title display', group))
+    gh.append(node('h3', 'projects__group-title display', group))
     const sup = node('span', 'projects__count', `(${pad(count)})`)
-    sup.setAttribute('aria-label', `${count} projetos`)
-    gh.append(sup)
+    sup.setAttribute('aria-hidden', 'true')
+    gh.append(sup, node('span', 'sr-only', `${count} ${count === 1 ? 'projeto' : 'projetos'}`))
     wrap.append(gh)
 
     const list = node('ul', 'projects__list')
@@ -114,8 +120,8 @@ export function renderProjects(el, categories = []) {
     el.append(wrap)
   }
 
-  bindRows(el, byId)
-  bindFloat(el, byId)
+  const float = bindFloat(el, byId)
+  bindRows(el, byId, float)
 }
 
 function ensureRowCover(row, project) {
@@ -125,15 +131,20 @@ function ensureRowCover(row, project) {
   const inner = node('span', 'project-row__cover-inner')
   const frame = node('span', 'project-row__cover-frame')
   frame.append(imageEl(project.cover, { sizes: SIZES.row, eager: true }))
-  inner.append(frame, node('span', 'project-row__cover-hint', 'toque de novo para abrir ✹'))
+  const hint = node('span', 'project-row__cover-hint', 'toca de novo pra abrir ')
+  hint.append(glyph())
+  inner.append(frame, hint)
   slot.append(inner)
 }
 
-function bindRows(el, byId) {
+function bindRows(el, byId, float) {
   let lastTouch = 0
+  let armed = null // row whose second tap landed; opens on the click that follows
+  let previewY = 0 // page scroll when the current preview started
 
   const rowFrom = (e) => e.target.closest?.('button[data-project]')
   const clearPreview = (except) => {
+    if (armed !== except) armed = null
     el.querySelectorAll('.project-row.is-previewing').forEach((r) => {
       if (r !== except) r.classList.remove('is-previewing')
     })
@@ -142,6 +153,7 @@ function bindRows(el, byId) {
     const entry = byId.get(row.dataset.project)
     if (!entry) return
     clearPreview()
+    float?.hide()
     openProject(entry.project, { category: entry.category?.name, opener: row })
   }
 
@@ -151,19 +163,27 @@ function bindRows(el, byId) {
     if (!row) return
     lastTouch = Date.now()
     if (row.classList.contains('is-previewing')) {
-      open(row)
+      // Second tap: arm only. Opening here would put the dialog under the
+      // finger before the compatibility click, which would then close it.
+      armed = row
       return
     }
     const entry = byId.get(row.dataset.project)
     if (entry) ensureRowCover(row, entry.project)
     clearPreview(row)
     row.classList.add('is-previewing')
+    previewY = window.scrollY || 0
   })
 
   el.addEventListener('click', (e) => {
     const row = rowFrom(e)
     if (!row) return
-    // The click a browser synthesises after a touch tap was handled above.
+    if (armed === row) {
+      armed = null
+      open(row)
+      return
+    }
+    // The click a browser synthesises after a first touch tap is not an open.
     if (Date.now() - lastTouch < TOUCH_CLICK_WINDOW) return
     open(row)
   })
@@ -171,6 +191,12 @@ function bindRows(el, byId) {
   // Tapping anywhere else collapses an open touch preview.
   document.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'touch' && !el.contains(e.target)) clearPreview()
+  }, { passive: true })
+
+  // Scrolling away from a preview resets it: the next tap previews again.
+  window.addEventListener('scroll', () => {
+    if (!el.querySelector('.project-row.is-previewing')) return
+    if (Math.abs((window.scrollY || 0) - previewY) > SCROLL_RESET) clearPreview()
   }, { passive: true })
 }
 
@@ -227,25 +253,39 @@ function bindFloat(el, byId) {
     float.classList.remove('is-visible')
   }
 
+  // Fine pointers only: a touch never shows the floating cover.
   const fine = (e) => e.pointerType === 'mouse' || e.pointerType === 'pen'
+  const rowOf = (t) => t?.closest?.('.projects__list button[data-project]')
 
   el.addEventListener('pointerover', (e) => {
     if (!fine(e)) return
-    const row = e.target.closest?.('button[data-project]')
+    const row = rowOf(e.target)
     if (row) show(row.dataset.project)
   })
   el.addEventListener('pointermove', (e) => {
     if (!fine(e)) return
+    const row = rowOf(e.target)
+    if (!row) {
+      hide()
+      return
+    }
     if (!active) {
       // first move: jump to the pointer instead of sliding in from (0, 0)
       if (!reduced) gsap.set(float, { x: e.clientX, y: e.clientY })
       lastX = e.clientX
     }
     place(e.clientX, e.clientY)
-    if (!e.target.closest?.('button[data-project]')) hide()
+    show(row.dataset.project)
   }, { passive: true })
+  // Leaving a row for anything that is not another row (gaps, the head, the
+  // page) hides it at once — no waiting for the next pointermove.
+  el.addEventListener('pointerout', (e) => {
+    if (fine(e) && !rowOf(e.relatedTarget)) hide()
+  })
   el.addEventListener('pointerleave', hide)
   window.addEventListener('scroll', hide, { passive: true })
+  window.addEventListener('blur', hide)
+  return { hide }
 }
 
 /* -------------------------------------------------------------- dialog ---- */
@@ -264,36 +304,22 @@ function galleryItem(ref, n, total) {
   const dims = isVideo ? ref.poster : ref
   if (dims?.w && dims?.h) fig.style.setProperty('--ratio', `${dims.w} / ${dims.h}`)
 
-  const media = mediaEl(ref, { sizes: SIZES.gallery, eager: n < 2 })
-  if (isVideo) {
-    // Autoplay is driven by the dialog (play on open, pause on close).
-    media.removeAttribute('autoplay')
-    media.autoplay = false
-    media.muted = true
-    media.setAttribute('preload', 'metadata')
-  }
+  // Videos never autoplay by attribute: bindVideos plays them while visible.
+  const media = isVideo ? videoEl(ref) : imageEl(ref, { sizes: SIZES.gallery, eager: n < 2 })
 
   const frame = node('div', 'pd__media')
   frame.append(media)
 
   if (isVideo) {
+    // Play/pause wiring lives in bindVideos (it owns the visibility observer).
     const toggle = node('button', 'pd__play')
     toggle.type = 'button'
-    toggle.setAttribute('aria-label', 'Pausar vídeo')
+    toggle.setAttribute('aria-label', 'pausar vídeo')
     toggle.append(node('span', 'pd__play-icon'))
-    toggle.addEventListener('click', () => {
-      if (media.paused) {
-        delete media.dataset.userPaused
-        playSafe(media)
-      } else {
-        media.dataset.userPaused = '1'
-        media.pause()
-      }
-    })
     const sync = () => {
       const paused = media.paused
       toggle.classList.toggle('is-paused', paused)
-      toggle.setAttribute('aria-label', paused ? 'Tocar vídeo' : 'Pausar vídeo')
+      toggle.setAttribute('aria-label', paused ? 'tocar vídeo' : 'pausar vídeo')
     }
     media.addEventListener('play', sync)
     media.addEventListener('pause', sync)
@@ -397,29 +423,47 @@ function bindTrack(track, progress) {
   }, true)
 }
 
-function bindVideos(dialog, track) {
+/**
+ * Videos play (muted) while visible in the strip and pause when scrolled away,
+ * via playWhenVisible. The play/pause button (WCAG 2.2.2) stops that: a video
+ * the visitor paused stays paused until they press play again. Under reduced
+ * motion (or without IntersectionObserver) playWhenVisible gives native
+ * controls instead, and the custom button is dropped.
+ */
+function bindVideos(dialog) {
   const videos = [...dialog.querySelectorAll('video')]
   if (!videos.length) return () => {}
-  if (prefersReducedMotion()) {
-    // No autoplay under reduced motion: native controls instead.
-    videos.forEach((v) => { v.controls = true })
-    dialog.querySelectorAll('.pd__play').forEach((b) => b.remove())
-    return () => videos.forEach((v) => v.pause())
+  const stops = new Map()
+  const watch = (v) => {
+    stops.get(v)?.()
+    stops.set(v, playWhenVisible(v, { threshold: 0.4 }))
   }
-  let io
-  if (typeof IntersectionObserver === 'function') {
-    io = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting && !target.dataset.userPaused) playSafe(target)
-        else if (!isIntersecting) target.pause()
+  const unwatch = (v) => {
+    stops.get(v)?.()
+    stops.delete(v)
+  }
+  for (const v of videos) {
+    watch(v)
+    const toggle = v.closest('.pd__media')?.querySelector('.pd__play')
+    if (!toggle) continue
+    if (v.controls || prefersReducedMotion()) {
+      v.controls = true
+      toggle.remove()
+      continue
+    }
+    toggle.addEventListener('click', () => {
+      if (v.paused) {
+        playSafe(v)
+        watch(v)
+      } else {
+        unwatch(v)
+        v.pause()
       }
-    }, { root: track, threshold: 0.4 })
-    videos.forEach((v) => io.observe(v))
-  } else {
-    videos.forEach(playSafe)
+    })
   }
   return () => {
-    io?.disconnect()
+    stops.forEach((stop) => stop())
+    stops.clear()
     videos.forEach((v) => v.pause())
   }
 }
@@ -428,7 +472,7 @@ let current = null // { dialog, shut }
 
 /**
  * Opens a project in a full-screen modal gallery.
- * @param {{id:string, name:string, year?:number, cover?:object, media?:object[]}} project
+ * @param {{id:string, name:string, cover?:object, media?:object[]}} project
  * @param {{category?: string, opener?: HTMLElement}} [opts]
  * @returns {HTMLDialogElement}
  */
@@ -443,6 +487,8 @@ export function openProject(project, { category, opener } = {}) {
   const dialog = node('dialog', 'pd')
   const titleId = `pd-title-${project.id}`
   dialog.setAttribute('aria-labelledby', titleId)
+  // The custom cursor lives below the top layer: let the native one show.
+  dialog.dataset.cursor = 'hide'
 
   const media = [...(project.media ?? [])]
   if (project.cover && !media.some((m) => m.src && m.src === project.cover.src)) media.unshift(project.cover)
@@ -454,19 +500,11 @@ export function openProject(project, { category, opener } = {}) {
   close.setAttribute('autofocus', '')
   close.append(node('span', 'pd__close-label', 'fechar'), node('span', 'pd__close-x', '✕'))
   close.querySelector('.pd__close-x').setAttribute('aria-hidden', 'true')
-  close.setAttribute('aria-label', 'Fechar projeto')
-  const metaParts = [category, hasYear(project.year) ? String(project.year).trim() : null].filter(Boolean)
+  close.setAttribute('aria-label', 'fechar projeto')
   const meta = node('p', 'pd__meta')
-  metaParts.forEach((part, i) => {
-    if (i) {
-      const sep = node('span', 'pd__sep', ' · ')
-      sep.setAttribute('aria-hidden', 'true')
-      meta.append(sep)
-    }
-    meta.append(node('span', null, part))
-  })
+  if (category) meta.append(node('span', null, category))
   const total = node('span', 'pd__total', `${pad(media.length)} ${media.length === 1 ? 'item' : 'itens'}`)
-  if (metaParts.length) {
+  if (category) {
     const sep = node('span', 'pd__sep', ' · ')
     sep.setAttribute('aria-hidden', 'true')
     meta.append(sep)
@@ -488,10 +526,15 @@ export function openProject(project, { category, opener } = {}) {
   progress.setAttribute('aria-hidden', 'true')
   progress.append(node('span', 'pd__progress-bar'))
   foot.append(progress)
-  if (media.length > 1) foot.append(node('p', 'pd__drag', 'arraste ✹'))
+  if (media.length > 1) {
+    const drag = node('p', 'pd__drag', 'arrasta ')
+    drag.append(glyph())
+    foot.append(drag)
+  }
 
   dialog.append(head, title, track, foot)
   document.body.append(dialog)
+  hydratePosters(dialog) // page-level hydration ran before this dialog existed
 
   bindTrack(track, progress)
 
@@ -528,15 +571,19 @@ export function openProject(project, { category, opener } = {}) {
     shut()
   })
   // Clicks that land on the dialog itself (its padding, outside any content)
-  // or on the native ::backdrop count as backdrop clicks.
+  // or on the native ::backdrop count as backdrop clicks — except right after
+  // opening: a stray compatibility click from the tap that opened it (or a
+  // double tap) lands on the still-empty dialog and must not close it.
+  let openedAt = Date.now()
   dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) shut()
+    if (e.target === dialog && Date.now() - openedAt >= BACKDROP_GUARD) shut()
   })
 
   current = { dialog, shut }
   lockScroll()
   dialog.showModal()
-  stopVideos = bindVideos(dialog, track)
+  openedAt = Date.now()
+  stopVideos = bindVideos(dialog)
   return dialog
 }
 

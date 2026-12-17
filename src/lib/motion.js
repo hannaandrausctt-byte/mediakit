@@ -1,15 +1,14 @@
-// Motion foundation: one GSAP instance with plugins registered, a reduced-motion
+// Motion foundation: one GSAP instance with ScrollTrigger registered, a reduced-motion
 // check, and safeInit() — the only way pages should start animations.
 // Content is always rendered fully visible first; animations are an extra layer
 // that may be skipped (reduced motion) or fail without hiding anything.
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Draggable } from 'gsap/Draggable'
-import { InertiaPlugin } from 'gsap/InertiaPlugin'
+// Draggable/InertiaPlugin live in ./drag.js (import from there when needed).
 
-gsap.registerPlugin(ScrollTrigger, Draggable, InertiaPlugin)
+gsap.registerPlugin(ScrollTrigger)
 
-export { gsap, ScrollTrigger, Draggable, InertiaPlugin }
+export { gsap, ScrollTrigger }
 
 /** @returns {boolean} true when the user asked for reduced motion. */
 export function prefersReducedMotion() {

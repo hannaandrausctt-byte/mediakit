@@ -1,11 +1,40 @@
+/* Metric-matched fallbacks: while the webfonts load, local Arial is resized so
+   the swap does not shift layout. Values were measured from the shipped latin
+   woff2 files (hhea ascent/descent, upm) and from the English-frequency
+   weighted average advance width of a–z + space, compared with Arial's
+   (0.4470 em): Archivo 0.4582 em -> size-adjust 102.51%; Inter 0.4805 em ->
+   107.48% (next/font ships 107.12% for Inter, so the method checks out).
+   ascent/descent-override = hhea value / upm / size-adjust.
+   Archivo widths are its default (400) instance; heavier display weights still
+   shift slightly. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 102.51%;
+  ascent-override: 85.65%;
+  descent-override: 20.49%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 107.48%;
+  ascent-override: 90.14%;
+  descent-override: 22.44%;
+  line-gap-override: 0%;
+}
+
 :root {
   --bg: #f4f2ee;
   --fg: #141414;
   --muted: #6f6b66;
   --line: #d9d5cf;
+  /* --accent: decorative glyphs/shapes ONLY. Accent-coloured TEXT uses
+     --accent-ink (#c2410c on --bg ≈ 4.6:1, passes WCAG AA). */
   --accent: #ff5a1f;
-  --font-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
-  --font-text: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
+  --accent-ink: #c2410c;
+  --font-display: 'Archivo Variable', 'Archivo Fallback', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Inter Variable', 'Inter Fallback', 'Helvetica Neue', Arial, sans-serif;
   --step-0: clamp(0.94rem, 0.9rem + 0.2vw, 1.06rem);
   --step-1: clamp(1.13rem, 1.05rem + 0.4vw, 1.38rem);
   --step-2: clamp(1.4rem, 1.2rem + 0.9vw, 2rem);
@@ -33,7 +62,11 @@ body {
 img, video, picture { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--bg);
+}
 
 .display {
   font-family: var(--font-display);
@@ -118,7 +151,38 @@ button { font: inherit; color: inherit; }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
+/* Infinite spinning glyphs (contract 3): add class `spin`, never gsap repeat:-1. */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { display: inline-block; animation: spin 12s linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .spin { animation: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Print / PDF: everything visible and static, no fixed chrome, no cursor. */
+@media print {
+  @page { margin: 14mm; }
+  html { scroll-behavior: auto; }
+  body { background: #fff; overflow: visible; }
+  .nav, [data-custom-cursor], .hero__strip [data-clone] { display: none !important; }
+  html.has-cursor, html.has-cursor * { cursor: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* Elements GSAP may have left mid-tween (inline opacity/transform). */
+  [style*='opacity'], [style*='transform'], [style*='translate'], [style*='clip-path'],
+  .hero__char, .hero__word, .hero__track, .spin {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    clip-path: none !important;
+    visibility: visible !important;
+  }
+  .hero { min-height: 0; }
+  .section { padding-block: 2rem; break-inside: avoid-page; }
+  img, video, picture, figure { break-inside: avoid; }
+  a[href^='mailto:']::after, a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.8em; color: var(--muted); }
 }

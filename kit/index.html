@@ -5,29 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hanna Andraus — mídia kit</title>
   <meta name="description" content="Mídia kit de Hanna Andraus: creator de música, lifestyle e fotografia." />
+  <meta name="theme-color" content="#f4f2ee" />
+  <link rel="icon" href="/mediakit/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://hannaandrausctt-byte.github.io/mediakit/kit/" />
   <meta property="og:title" content="Hanna Andraus — mídia kit" />
   <meta property="og:description" content="Creator · música, lifestyle & fotografia." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hannaandrausctt-byte.github.io/mediakit/kit/" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Hanna Andraus" />
+  <meta property="og:image" content="https://hannaandrausctt-byte.github.io/mediakit/og-kit.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Hanna Andraus — mídia kit: creator de música, lifestyle e fotografia" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hanna Andraus — mídia kit" />
+  <meta name="twitter:description" content="Creator · música, lifestyle & fotografia." />
+  <meta name="twitter:image" content="https://hannaandrausctt-byte.github.io/mediakit/og-kit.jpg" />
+  <!-- LCP: first hero image (content.json kit.hero.images[0]); sizes match hero.js SIZES.kit. -->
+  <link rel="preload" as="image" type="image/avif" href="/mediakit/media/poster-video-creator-01-640.avif" imagesrcset="/mediakit/media/poster-video-creator-01-640.avif 640w" imagesizes="(max-width: 700px) 46vw, 26vw" fetchpriority="high" />
 </head>
-<body class="page page--kit">
+<body id="top" class="page page--kit">
   <nav class="nav" aria-label="Principal">
     <a class="nav__pill nav__name" href="/mediakit/kit/">Hanna Andraus</a>
     <div class="nav__links">
       <a class="nav__pill" href="#numeros">números</a>
-      <a class="nav__pill" href="#publico" data-nav="publico">público</a>
+      <a class="nav__pill" href="#marcas">marcas</a>
       <a class="nav__pill" href="#contato">contato</a>
-      <a class="nav__pill nav__pill--accent" href="/mediakit/">portfólio ✹</a>
+      <a class="nav__pill nav__pill--accent" href="/mediakit/">portfólio <span aria-hidden="true">✹</span></a>
     </div>
   </nav>
   <main>
     <section id="hero" class="hero"></section>
+    <div id="intro" class="hero-intro"></div>
     <section id="numeros" class="section"></section>
     <section id="destaques" class="section"></section>
-    <section id="publico" class="section"></section>
-    <section id="formatos" class="section"></section>
     <section id="marcas" class="section"></section>
+    <section id="formatos" class="section"></section>
+    <section id="publico" class="section"></section>
     <section id="contato" class="section"></section>
   </main>
+  <footer class="footer">
+    <p class="footer__copy">© 2026 Hanna Andraus</p>
+    <ul class="footer__links">
+      <li><a href="/mediakit/">portfólio <span class="footer__glyph" aria-hidden="true">✹</span></a></li>
+      <li><a href="#top">voltar ao topo <span aria-hidden="true">↑</span></a></li>
+    </ul>
+  </footer>
   <script type="module" src="/src/pages/kit.js"></script>
 </body>
 </html>

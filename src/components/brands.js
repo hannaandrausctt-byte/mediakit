@@ -1,10 +1,11 @@
 // "marcas & cases": a row of brand wordmarks (logo when one exists) with views
 // only — never an engagement % for brand reels — then the case card(s), lead
-// case Bahia FM with its highlight set huge.
+// case Bahia FM with its highlight set big.
 // renderBrands() writes a static, fully visible row; animateBrands() turns it
-// into a drifting marquee (clones are decorative) and adds reveals.
+// into a drifting marquee (clones are decorative) and adds reveals. Case
+// videos never autoplay: they play while visible (playWhenVisible).
 import { formatCompact } from '../lib/format.js'
-import { imageEl, mediaEl } from '../lib/media.js'
+import { imageEl, videoEl, playWhenVisible } from '../lib/media.js'
 import { gsap, ScrollTrigger } from '../lib/motion.js'
 import '../styles/brands.css'
 
@@ -39,6 +40,9 @@ const orientation = (ref) => {
   return box.w && box.h && box.w > box.h ? 'landscape' : 'portrait'
 }
 
+// Cleanups of the case videos' visibility observers (re-render safe).
+let stopVideos = []
+
 function caseEl(c, i) {
   const article = node('article', 'case')
   const head = node('header', 'case__head')
@@ -49,7 +53,7 @@ function caseEl(c, i) {
   if (filled(c.highlight)) {
     const hl = node('p', 'case__highlight display')
     hl.append(node('span', 'case__highlight-text', c.highlight.trim()))
-    const glyph = node('span', 'case__glyph', '✹')
+    const glyph = node('span', 'case__glyph spin', '✹')
     glyph.setAttribute('aria-hidden', 'true')
     hl.append(' ', glyph)
     article.append(hl)
@@ -63,9 +67,17 @@ function caseEl(c, i) {
     media.forEach((ref) => {
       const li = node('li', `case__item case__item--${orientation(ref)}`)
       const fig = node('figure', 'poster case__frame')
-      fig.append(mediaEl(ref, {
-        sizes: orientation(ref) === 'landscape' ? '(max-width: 700px) 92vw, 58vw' : '(max-width: 700px) 46vw, 28vw',
-      }))
+      if ('video' in ref) {
+        // No autoplay, preload="none": plays only while on screen; reduced
+        // motion gets native controls instead (playWhenVisible).
+        const video = videoEl(ref)
+        fig.append(video)
+        stopVideos.push(playWhenVisible(video))
+      } else {
+        fig.append(imageEl(ref, {
+          sizes: orientation(ref) === 'landscape' ? '(max-width: 700px) 92vw, 58vw' : '(max-width: 700px) 46vw, 28vw',
+        }))
+      }
       const camera = ref.camera ?? ref.poster?.camera
       if (filled(camera)) fig.append(node('figcaption', 'poster__caption', camera.trim()))
       li.append(fig)
@@ -83,6 +95,8 @@ function caseEl(c, i) {
  */
 export function renderBrands(el, brands, cases) {
   el.classList.add('brands-section')
+  stopVideos.forEach((stop) => stop())
+  stopVideos = []
   el.replaceChildren()
 
   const header = node('header', 'brands-section__header')
@@ -110,9 +124,14 @@ export function renderBrands(el, brands, cases) {
 
 /* ---------- motion ---------- */
 
-const SPEED = 70 // px/s
-const MAX_BOOST = 6
+const SPEED = 70 // px/s idle drift
+const MAX_BOOST = 900 // extra px/s right after a fast scroll
 
+// Endless drift driven by the GSAP ticker with a modulo offset (never a
+// reversible tween, which froze at time 0 when scrolling up). Scrolling speeds
+// it up and sets its direction; it pauses off-screen, on hover and while a
+// child has focus. Under reduced motion this never runs: the row stays a
+// static, wrapping list.
 function marquee(el) {
   const wrap = el.querySelector('.brands')
   const track = wrap?.querySelector('.brands__track')
@@ -120,15 +139,20 @@ function marquee(el) {
   if (!originals.length) return
 
   wrap.classList.add('brands--marquee')
-  let tween
+  let period = 0
+  let offset = 0
+  let dir = 1 // 1 = drifting left, -1 = right
+  let boost = 0
+  let inView = true
+  let held = false // hover or focus inside
   let lastWidth = -1
 
+  // Clone the set until the track covers the row plus one period, so wrapping
+  // the offset by `period` is seamless. Clones are decorative.
   const build = () => {
     const width = wrap.clientWidth
     if (width === lastWidth) return
     lastWidth = width
-    tween?.kill()
-    gsap.set(track, { x: 0 })
     track.querySelectorAll('[data-clone]').forEach((c) => c.remove())
     const cloneSet = () => originals.forEach((li) => {
       const c = li.cloneNode(true)
@@ -140,27 +164,41 @@ function marquee(el) {
     })
     cloneSet()
     const firstClone = track.querySelector('[data-clone]')
-    const period = firstClone.offsetLeft - originals[0].offsetLeft
+    period = firstClone.offsetLeft - originals[0].offsetLeft
     if (period <= 0) return
     const sets = Math.ceil(width / period) + 1
     for (let i = 1; i < sets; i++) cloneSet()
-    tween = gsap.to(track, { x: -period, duration: period / SPEED, ease: 'none', repeat: -1 })
+    offset = ((offset % period) + period) % period
   }
   build()
+  // Wordmarks change width when the web font arrives: measure again.
+  document.fonts?.ready?.then(() => { lastWidth = -1; build() }).catch(() => {})
 
-  // Scrolling speeds the row up (and flips it with scroll direction), then it
-  // settles back to its idle drift.
+  const setX = gsap.quickSetter(track, 'x', 'px')
+  gsap.ticker.add((time, deltaTime) => {
+    if (!inView || held || period <= 0) return
+    const dt = Math.min(deltaTime, 64) / 1000
+    boost *= Math.pow(0.04, dt) // decays to ~4% per second
+    offset = (((offset + dir * (SPEED + boost) * dt) % period) + period) % period
+    setX(-offset)
+  })
+
+  const hold = (on) => () => { held = on || wrap.matches(':focus-within') }
+  wrap.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true })
+  wrap.addEventListener('pointerleave', hold(false))
+  wrap.addEventListener('focusin', hold(true))
+  wrap.addEventListener('focusout', () => { requestAnimationFrame(() => { held = wrap.matches(':focus-within, :hover') }) })
+
   ScrollTrigger.create({
     trigger: el,
     start: 'top bottom',
     end: 'bottom top',
-    onToggle: (self) => { if (tween) self.isActive ? tween.resume() : tween.pause() },
+    onToggle: (self) => { inView = self.isActive },
     onUpdate: (self) => {
-      if (!tween) return
       const v = self.getVelocity()
-      const boost = gsap.utils.clamp(1, MAX_BOOST, 1 + Math.abs(v) / 400)
-      gsap.to(tween, { timeScale: (v < 0 ? -1 : 1) * boost, duration: 0.2, overwrite: true })
-      gsap.to(tween, { timeScale: v < 0 ? -1 : 1, duration: 1.2, delay: 0.2, ease: 'power2.out' })
+      if (!v) return
+      dir = v > 0 ? 1 : -1
+      boost = Math.min(MAX_BOOST, Math.max(boost, Math.abs(v) * 0.5))
     },
   })
 
@@ -191,8 +229,6 @@ export function animateBrands(el) {
         scrollTrigger: { trigger: hl, start: 'top 90%', once: true },
       })
     }
-    const glyph = c.querySelector('.case__glyph')
-    if (glyph) gsap.to(glyph, { rotation: 360, duration: 16, ease: 'none', repeat: -1 })
     const frames = c.querySelectorAll('.case__item')
     if (frames.length) {
       gsap.from(frames, {

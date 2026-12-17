@@ -2,9 +2,12 @@ import '@fontsource-variable/archivo'
 import '@fontsource-variable/inter'
 import '../styles/base.css'
 import '../styles/portfolio.css'
+import '../styles/footer.css'
 import content from '../content.json'
 import { safeInit } from '../lib/motion.js'
+import { hydratePosters } from '../lib/media.js'
 import { initNav } from '../components/nav.js'
+import { initCursor } from '../components/cursor.js'
 import { renderHero, animateHero } from '../components/hero.js'
 import { renderProjects, animateProjects } from '../components/projects.js'
 import { renderPile, initPile } from '../components/pile.js'
@@ -32,6 +35,12 @@ section('contato', () =>
     otherPage: { href: `${import.meta.env.BASE_URL}kit/`, label: 'mídia kit' },
   }),
 )
+
+// Video posters load lazily once rendered (contract 5).
+section('posters', () => hydratePosters(document))
+// Custom cursor: fine pointers only; also under reduced motion (it just snaps),
+// so it is not started through safeInit.
+section('cursor', () => initCursor())
 
 // Motion is an enhancement: skipped under reduced motion, errors swallowed.
 safeInit('nav', () => initNav())

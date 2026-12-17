@@ -1,10 +1,15 @@
 /* Playground pile — prints scattered on a table (Jorge Riera).
    Static, fully visible layouts only; physics live in pile.js.
    DOM order = stacking order (first = top); pile.js sets z-index, --i, --n, --mid.
-   Layouts:
-     fine pointer   → scatter across the stage (--x, --y, --r)
-     coarse pointer → centred stack with jitter (--jx, --jy, --r), swipe to shuffle
-     reduced motion → neat static fan (--i, --mid) */
+   Layouts (the stack query is mirrored by STACK_QUERY in pile.js):
+     touch or ≤ 700 px    → one centred stack (--jx, --jy, --r), swipe to shuffle,
+                            the button below it
+     wide fine pointer    → scatter across the stage (--x, --y, --r), each print
+                            clamped inside the stage (--ar = height / width)
+     reduced motion, wide → neat static fan that fits the stage width
+   Positioning never relies on the CSS `translate`/`rotate` properties while
+   GSAP is live: GSAP folds them into its transform and sets them to none, so
+   centring is done with left/top (and relative offsets in the stack). */
 
 .pile {
   --item-w: clamp(10rem, 7rem + 12vw, 19rem);
@@ -27,12 +32,8 @@
   font-size: var(--step-4);
   max-width: 14ch;
 }
-.pile__glyph {
-  display: inline-block;
-  color: var(--accent);
-  animation: pile-spin 9s linear infinite;
-}
-@keyframes pile-spin { to { transform: rotate(360deg); } }
+/* spinning comes from the shared .spin class (off under reduced motion) */
+.pile__glyph { color: var(--accent); }
 .pile__hint {
   display: none;
   margin: 0;
@@ -42,20 +43,28 @@
 
 .pile__stage {
   position: relative;
-  height: clamp(30rem, 24rem + 22vw, 48rem);
+  /* tall enough for the tallest print plus its caption, whatever the width */
+  height: max(clamp(30rem, 24rem + 22vw, 48rem), calc(var(--item-w) * 1.6 + 4rem));
   margin: 0;
   padding: 0;
   list-style: none;
+  /* rotated prints never paint over the button that follows */
+  isolation: isolate;
+  container-type: inline-size;
   /* Vertical swipes scroll the page; horizontal ones belong to the pile. */
   touch-action: pan-y;
 }
 
 .pile__item {
+  /* print height (frame + caption ≈ width × image ratio), and half its
+     footprint with room for rotation: the centre is clamped by these */
+  --h: calc(var(--item-w) * var(--ar, 1.5));
+  --half-w: calc(var(--item-w) / 2 + 2rem);
+  --half-h: calc(var(--h) / 2 + 2.25rem);
   position: absolute;
-  left: var(--x, 50%);
-  top: var(--y, 50%);
+  left: calc(clamp(var(--half-w), var(--x, 50%), calc(100% - var(--half-w))) - var(--item-w) / 2);
+  top: calc(clamp(var(--half-h), var(--y, 50%), calc(100% - var(--half-h))) - var(--h) / 2);
   width: var(--item-w);
-  translate: -50% -50%;
   rotate: var(--r, 0deg);
   cursor: grab;
   user-select: none;
@@ -79,6 +88,8 @@
 .pile--live .pile__item { rotate: none; }
 
 .pile__shuffle {
+  position: relative;
+  z-index: 1;
   justify-self: center;
   display: inline-flex;
   align-items: center;
@@ -93,34 +104,43 @@
   cursor: pointer;
   transition: background 0.25s var(--ease), transform 0.35s var(--ease);
 }
-.pile__shuffle:hover { background: var(--accent); }
+/* --accent-ink keeps the light label above 4.5:1 */
+.pile__shuffle:hover { background: var(--accent-ink); }
 .pile__shuffle:active { transform: scale(0.96); }
 
-/* ---- touch: one centred stack ---- */
-@media (pointer: coarse) {
-  .pile { --item-w: min(64vw, 20rem); }
+/* ---- touch or narrow: one centred stack, button below ---- */
+@media (pointer: coarse), (max-width: 700px) {
+  .pile {
+    --item-w: min(70vw, 320px);
+    padding-block: clamp(3rem, 2rem + 4vw, 5rem);
+    gap: 1rem;
+  }
   .pile__hint { display: block; }
-  .pile__stage { height: calc(var(--item-w) * 1.45); }
+  /* every print shares one grid cell: the stage is exactly as tall as the
+     tallest print, centred, with room for jitter and rotation */
+  .pile__stage {
+    display: grid;
+    place-items: center;
+    height: auto;
+    padding-block: 2rem;
+  }
   .pile__item {
-    left: 50%;
-    top: 50%;
-    translate: calc(-50% + var(--jx, 0px)) calc(-50% + var(--jy, 0px));
+    grid-area: 1 / 1;
+    position: relative;
+    left: var(--jx, 0px);
+    top: var(--jy, 0px);
     cursor: default;
   }
+  .pile__shuffle { margin-top: 0.25rem; }
 }
 
-/* ---- narrow fine-pointer windows: tighter scatter ---- */
-@media (pointer: fine) and (max-width: 700px) {
-  .pile { --item-w: 42vw; }
-}
-
-/* ---- reduced motion: a neat static fan, no physics ---- */
-@media (prefers-reduced-motion: reduce) {
-  .pile { --fan-step: clamp(1.25rem, 0.4rem + 3.6vw, 4.5rem); }
-  .pile__glyph { animation: none; }
-  .pile__stage { height: calc(var(--item-w) * 1.55); }
+/* ---- reduced motion on wide screens: a neat static fan, no physics ---- */
+@media (prefers-reduced-motion: reduce) and (pointer: fine) and (min-width: 701px) {
+  .pile__stage { height: calc(var(--item-w) * 1.6 + 4rem); }
   .pile__item,
   .pile--live .pile__item {
+    /* spread never wider than the stage (container width = 100cqw) */
+    --fan-step: min(4.5rem, (100cqw - var(--item-w) - 6rem) / max(1, var(--n, 1) - 1));
     left: 50%;
     top: 50%;
     transform-origin: 50% 120%;

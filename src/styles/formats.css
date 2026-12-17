@@ -1,4 +1,4 @@
-/* "o que eu faço" — giant numbered list. Rows are final and visible by default;
+/* "o que eu faço" — big numbered list. Rows are final and visible by default;
    the example media opens on tap (phones) or previews on hover (fine pointers). */
 
 .formats { position: relative; }
@@ -24,12 +24,19 @@
   list-style: none;
   counter-reset: none;
 }
+
+/* Phones / tablets: everything stacks, nothing overlaps.
+     01                                  (+)
+     publi em reels
+     e feed
+     description…                                */
 .formats__item {
   --rule: 1;
+  --col-gap: clamp(1rem, 0.4rem + 1.6vw, 2.5rem);
   position: relative;
   display: grid;
-  grid-template-columns: 1fr;
-  padding-block: clamp(1rem, 0.7rem + 1.4vw, 2rem);
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(1.1rem, 0.8rem + 1.4vw, 2rem);
 }
 /* Top rule that GSAP can "draw" via --rule; full width when idle. */
 .formats__item::before {
@@ -49,35 +56,54 @@
   background: var(--fg);
 }
 
+/* The row head is a <button> when it has media, a <div> otherwise. Reset the
+   button property by property (a blanket unset would also wipe the global
+   :focus-visible ring). */
 .formats__head {
-  all: unset;
+  appearance: none;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: 2.4ch 1fr auto;
-  align-items: baseline;
-  gap: 0 clamp(0.6rem, 0.3rem + 1.4vw, 2rem);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'num  hint'
+    'name name';
+  align-items: center;
+  gap: 0.6rem 1rem;
   width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
   -webkit-tap-highlight-color: transparent;
 }
 .formats__toggle { cursor: pointer; touch-action: manipulation; }
-.formats__toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 
 .formats__num {
+  grid-area: num;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--step-1);
+  line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
   transition: color 0.4s var(--ease);
 }
 .formats__name {
-  font-size: var(--step-4);
-  line-height: 0.92;
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  grid-area: name;
+  min-width: 0;
+  /* ≈ --step-3, tuned so the longest name stays within 2 lines at 320 px */
+  font-size: clamp(1.7rem, 1.1rem + 3vw, 2.6rem);
+  line-height: 1;
+  padding-bottom: 0.06em; /* room for descenders (p, g, ç) */
+  text-wrap: balance;
+  overflow-wrap: break-word;
   transition: transform 0.6s var(--ease), color 0.4s var(--ease);
 }
 .formats__hint {
+  grid-area: hint;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -88,20 +114,18 @@
   font-size: 1.4rem;
   font-weight: 500;
   line-height: 1;
-  align-self: center;
   transition: transform 0.5s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease);
 }
 .formats__desc {
-  margin: 0.75rem 0 0;
-  max-width: 38ch;
-  padding-left: calc(2.4ch + clamp(0.6rem, 0.3rem + 1.4vw, 2rem));
+  margin: 0.7rem 0 0;
+  max-width: 46ch;
   color: var(--muted);
   font-size: var(--step-0);
   line-height: 1.45;
 }
 
 /* open / hovered row */
-.formats__item.is-open .formats__num { color: var(--accent); }
+.formats__item.is-open .formats__num { color: var(--accent-ink); }
 .formats__item.is-open .formats__name { transform: translateX(0.12em); }
 .formats__item.is-open .formats__hint {
   transform: rotate(45deg);
@@ -120,7 +144,6 @@
   overflow: hidden;
   margin: 0;
   width: min(72vw, 20rem);
-  margin-left: calc(2.4ch + clamp(0.6rem, 0.3rem + 1.4vw, 2rem));
   visibility: hidden;
   rotate: -2deg;
   transition: visibility 0s linear 0.6s;
@@ -139,19 +162,45 @@
   background: var(--line);
 }
 
-/* ---- desktop: name | description | floating preview ---- */
+/* ---- desktop: num | name | description | (+), on the first baseline ----
+   The head button spans the row as a subgrid, so its num / name / hint share
+   the row's columns with the description (a sibling, kept out of the button's
+   accessible name). Name size: the longest name ("fotografia de produto e
+   campanha", ~16em wide) fits one line from ~1000 px up, 2 lines max below. */
 @media (min-width: 900px) {
   .formats__item {
-    grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr);
-    align-items: center;
-    gap: 0 3rem;
+    grid-template-columns:
+      auto
+      minmax(0, 1fr)
+      clamp(14rem, 26vw, 26rem)
+      2.75rem;
+    align-items: first baseline;
+    column-gap: var(--col-gap);
   }
-  .formats__desc { margin: 0; padding-left: 0; justify-self: end; }
+  .formats__head {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    grid-template-columns: subgrid;
+    grid-template-areas: none;
+    align-items: first baseline;
+    gap: 0 var(--col-gap);
+  }
+  .formats__num { grid-area: auto; grid-row: 1; grid-column: 1; }
+  .formats__name {
+    grid-area: auto;
+    grid-row: 1;
+    grid-column: 2;
+    font-size: clamp(1.75rem, 0.5rem + 2.4vw, 3.4rem);
+    text-wrap: pretty;
+  }
+  .formats__hint { grid-area: auto; grid-row: 1; grid-column: 4; justify-self: end; }
+  .formats__desc { grid-column: 3; grid-row: 1; margin: 0; max-width: none; }
+
   .formats__media {
     position: absolute;
     z-index: 3;
     top: 50%;
-    right: 34%;
+    right: calc(clamp(14rem, 26vw, 26rem) + 4rem);
     display: block;
     pointer-events: none;
     transform: translateY(-50%);
@@ -173,9 +222,9 @@
     rotate: -3deg;
     transition: clip-path 0.55s var(--ease), scale 0.6s var(--ease), rotate 0.6s var(--ease), visibility 0s;
   }
-  .formats__item:nth-child(even) .formats__media { right: 40%; }
+  .formats__item:nth-child(even) .formats__media { right: calc(clamp(14rem, 26vw, 26rem) + 10rem); }
   .formats__item:nth-child(even).is-open .formats__frame { rotate: 3deg; }
-  .formats__item.is-open .formats__name { transform: translateX(0.35em); }
+  .formats__item.is-open .formats__name { transform: translateX(0.2em); }
 }
 
 /* ---- note + CTA ---- */
@@ -223,12 +272,12 @@
 .formats__cta:focus-visible .formats__cta-arrow { transform: translateX(0.3rem) rotate(-45deg); }
 
 @media (max-width: 560px) {
-  .formats__name { font-size: clamp(1.9rem, 9.6vw, 2.6rem); }
-  .formats__hint { width: 2.25rem; height: 2.25rem; font-size: 1.15rem; }
   .formats__foot { flex-direction: column; align-items: flex-start; }
   .formats__note { font-size: clamp(2rem, 10vw, 2.6rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .formats__media { transition: none; }
+  /* a pinned video shows native controls here: let them be reached */
+  .formats__item[data-pinned='true'] .formats__media { pointer-events: auto; }
 }

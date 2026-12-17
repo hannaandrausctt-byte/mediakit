@@ -72,19 +72,17 @@
     "categories": [
       {
         "id": "cobertura-de-shows",
-        "group": "Fotografia",
-        "name": "Cobertura de shows",
+        "group": "fotografia",
+        "name": "cobertura de shows",
         "projects": [
           {
             "id": "pipa",
             "name": "PIPA",
-            "year": 2026,
             "cover": {
-              "src": "show-03",
-              "alt": "Artista de óculos escuros e casaco longo canta envolto em fumaça vermelha",
-              "w": 600,
-              "h": 800,
-              "camera": "Shot on iPhone 16 Pro Max"
+              "src": "show-06",
+              "alt": "Cantor de camiseta branca canta em meio à fumaça, com o público ao redor",
+              "w": 639,
+              "h": 799
             },
             "media": [
               {
@@ -92,12 +90,6 @@
                 "alt": "Rapper de boné, óculos escuros e correntes no pescoço segura o microfone no palco escuro",
                 "w": 533,
                 "h": 800
-              },
-              {
-                "src": "show-06",
-                "alt": "Cantor de camiseta branca canta em meio à fumaça, com o público ao redor",
-                "w": 639,
-                "h": 799
               },
               {
                 "src": "show-10",
@@ -116,7 +108,6 @@
           {
             "id": "bk-c-e-r",
             "name": "BK — C & R",
-            "year": 2026,
             "cover": {
               "src": "show-07",
               "alt": "Artista sem camisa, de dreads, canta inclinado para trás sob holofotes, em preto e branco",
@@ -135,12 +126,6 @@
                 "alt": "Silhueta de artista com o braço erguido contra fundo branco estourado",
                 "w": 581,
                 "h": 799
-              },
-              {
-                "src": "ig-creative-04",
-                "alt": "Cantor de regata ergue o braço com um copo na mão em meio à fumaça branca",
-                "w": 1168,
-                "h": 1557
               },
               {
                 "src": "show-09",
@@ -196,13 +181,12 @@
       },
       {
         "id": "cobertura-de-eventos",
-        "group": "Fotografia",
-        "name": "Cobertura de eventos",
+        "group": "fotografia",
+        "name": "cobertura de eventos",
         "projects": [
           {
             "id": "fragmentos",
             "name": "FRAGMENTOS",
-            "year": 2026,
             "cover": {
               "src": "evento-07",
               "alt": "Três amigas posam juntas na pista da festa",
@@ -269,7 +253,6 @@
           {
             "id": "chamuska",
             "name": "CHAMUSKA",
-            "year": 2025,
             "cover": {
               "src": "ig-creative-06",
               "alt": "Rapaz de cabelo descolorido e óculos escuros dança com uma lata de cerveja na pista",
@@ -301,16 +284,15 @@
       },
       {
         "id": "corporativo",
-        "group": "Fotografia",
-        "name": "Corporativo",
+        "group": "fotografia",
+        "name": "corporativo",
         "projects": [
           {
             "id": "retratos-de-equipe",
             "name": "Retratos de equipe",
-            "year": 2026,
             "cover": {
               "src": "corporativo-03",
-              "alt": "Personal trainer sorri de camiseta preta com logomarca em fundo claro",
+              "alt": "Homem de barba sorri com camiseta preta estampada com logomarca branca, em fundo cinza-claro",
               "w": 969,
               "h": 1599
             },
@@ -350,7 +332,6 @@
           {
             "id": "lancamento-de-marca",
             "name": "Lançamento de marca",
-            "year": 2025,
             "cover": {
               "src": "corporativo-06",
               "alt": "Retrato de mulher de cabelo black power e regata preta em fundo cinza",
@@ -394,13 +375,12 @@
       },
       {
         "id": "editorial",
-        "group": "Fotografia",
-        "name": "Editorial",
+        "group": "fotografia",
+        "name": "editorial",
         "projects": [
           {
             "id": "verao-em-salvador",
             "name": "Verão em Salvador",
-            "year": 2026,
             "cover": {
               "src": "editorial-05",
               "alt": "Modelo de regata branca e calça cor de ferrugem posa no cais, com barcos ao fundo",
@@ -443,7 +423,6 @@
           {
             "id": "borogodo",
             "name": "Borogodó",
-            "year": 2025,
             "cover": {
               "src": "editorial-06",
               "alt": "Modelo de óculos e jaqueta preta bordada desce de uma porta de madeira",
@@ -481,13 +460,12 @@
       },
       {
         "id": "aftermovies",
-        "group": "Vídeo",
-        "name": "Aftermovies",
+        "group": "vídeo",
+        "name": "aftermovies",
         "projects": [
           {
             "id": "aftermovie-carnaval-salvador",
             "name": "Carnaval de Salvador",
-            "year": 2026,
             "cover": {
               "src": "poster-video-canva-03-v",
               "alt": "Mãos do público erguidas em festa à noite",
@@ -504,23 +482,12 @@
                   "h": 1280
                 },
                 "alt": "Vídeo vertical de festa à noite ao ar livre: público de camisa amarela dançando e fumaça colorida"
-              },
-              {
-                "video": "loop-video-canva-04-v.mp4",
-                "poster": {
-                  "src": "poster-video-canva-04-v",
-                  "alt": "Silhueta de artista de braços abertos contra luz branca intensa",
-                  "w": 720,
-                  "h": 1280
-                },
-                "alt": "Vídeo vertical de show: artista canta sob luz vermelha e fachos de luz no palco"
               }
             ]
           },
           {
             "id": "aftermovie-chamuska",
             "name": "CHAMUSKA",
-            "year": 2025,
             "cover": {
               "src": "poster-video-canva-01-v",
               "alt": "Rapaz dança na pista sob luz azul em festa lotada",
@@ -554,46 +521,36 @@
       },
       {
         "id": "criacao-de-conteudo",
-        "group": "Vídeo",
-        "name": "Criação de conteúdo",
+        "group": "vídeo",
+        "name": "criação de conteúdo",
         "projects": [
           {
             "id": "fotos-em-show-com-o-celular",
             "name": "Fotos em show com o celular",
-            "year": 2026,
             "cover": {
-              "src": "poster-video-creator-01",
-              "alt": "Duas amigas sorriem em selfie com roupa de frio e o texto Boston, MA",
-              "w": 720,
-              "h": 1280
+              "src": "ig-creative-05",
+              "alt": "Artista de óculos escuros e casaco longo canta sob um facho de luz em meio à fumaça vermelha, foto com a moldura “Shot on iPhone 16 Pro Max”",
+              "w": 1136,
+              "h": 1520
             },
             "media": [
               {
-                "video": "loop-video-creator-01.mp4",
-                "poster": {
-                  "src": "poster-video-creator-01",
-                  "alt": "Duas amigas sorriem em selfie com roupa de frio e o texto Boston, MA",
-                  "w": 720,
-                  "h": 1280
-                },
-                "alt": "Vídeo de viagem com legendas: ruas com neve, museu e exposição"
+                "src": "ig-creative-05",
+                "alt": "Artista de óculos escuros e casaco longo canta sob um facho de luz em meio à fumaça vermelha, foto com a moldura “Shot on iPhone 16 Pro Max”",
+                "w": 1136,
+                "h": 1520
               },
               {
-                "video": "loop-video-creator-02.mp4",
-                "poster": {
-                  "src": "poster-video-creator-02",
-                  "alt": "Mulher de óculos fala para a câmera segurando um microfone, com bandeiras do Brasil ao fundo",
-                  "w": 720,
-                  "h": 1280
-                },
-                "alt": "Vídeo em que uma criadora fala ao microfone e mostra a capa de um disco"
+                "src": "ig-creative-04",
+                "alt": "Cantor de regata ergue o braço com um copo na mão em meio à fumaça branca, foto com a moldura “Shot on iPhone 16 Pro Max”",
+                "w": 1168,
+                "h": 1557
               }
             ]
           },
           {
             "id": "playlists-e-looks",
             "name": "Playlists & looks",
-            "year": 2026,
             "cover": {
               "src": "poster-video-creator-04",
               "alt": "Hanna sorri e fala para a câmera com um microfone, em seu escritório",
@@ -627,39 +584,28 @@
       },
       {
         "id": "edicao-de-conteudo",
-        "group": "Vídeo",
-        "name": "Edição de conteúdo",
+        "group": "vídeo",
+        "name": "edição de conteúdo",
         "projects": [
           {
             "id": "edicao-bahia-fm",
             "name": "Bahia FM",
-            "year": 2026,
             "cover": {
-              "src": "poster-video-canva-02-v",
-              "alt": "Cantor de camisa amarela canta no palco ao lado de painel com chamas pintadas",
-              "w": 720,
-              "h": 1280
+              "src": "poster-video-canva-05-h",
+              "alt": "Rapper de boné e camisa xadrez canta ao microfone com o braço erguido, com uma guitarrista ao fundo",
+              "w": 960,
+              "h": 540
             },
             "media": [
               {
                 "video": "loop-video-canva-05-h.mp4",
                 "poster": {
                   "src": "poster-video-canva-05-h",
-                  "alt": "Quadro escuro de abertura de vídeo de show",
-                  "w": 1280,
-                  "h": 720
+                  "alt": "Rapper de boné e camisa xadrez canta ao microfone com o braço erguido, com uma guitarrista ao fundo",
+                  "w": 960,
+                  "h": 540
                 },
-                "alt": "Vídeo horizontal de show à noite: público e palco com fumaça"
-              },
-              {
-                "video": "loop-video-canva-02-v.mp4",
-                "poster": {
-                  "src": "poster-video-canva-02-v",
-                  "alt": "Cantor de camisa amarela canta no palco ao lado de painel com chamas pintadas",
-                  "w": 720,
-                  "h": 1280
-                },
-                "alt": "Vídeo vertical de festa: amigas sorrindo na pista, mãos para o alto e DJ de camisa amarela"
+                "alt": "Vídeo horizontal de show: rappers no palco entre fumaça, dançarinas e o público filmando"
               }
             ]
           },
@@ -682,16 +628,6 @@
                   "h": 1280
                 },
                 "alt": "Vídeo vertical de show: artista canta sob luz vermelha e fachos de luz no palco"
-              },
-              {
-                "video": "loop-video-canva-03-v.mp4",
-                "poster": {
-                  "src": "poster-video-canva-03-v",
-                  "alt": "Mãos do público erguidas em festa à noite",
-                  "w": 720,
-                  "h": 1280
-                },
-                "alt": "Vídeo vertical de festa à noite ao ar livre: público de camisa amarela dançando e fumaça colorida"
               }
             ]
           }
@@ -767,12 +703,26 @@
         "Desenvolvo projetos que unem audiovisual, conteúdo e branding para transformar referências culturais em narrativas que conectam pessoas e marcas.",
         "Minha trajetória passa pela fotografia, comunicação, produção cultural e estratégia de conteúdo. O que conecta tudo isso é a vontade de traduzir ideias, movimentos e histórias em experiências que façam sentido. ✹"
       ],
-      "photo": {
-        "src": "poster-video-creator-04",
-        "alt": "Hanna sorri e fala para a câmera com um microfone, em seu escritório",
-        "w": 720,
-        "h": 1280
-      }
+      "photos": [
+        {
+          "src": "hanna-01",
+          "alt": "Hanna sorri com o cabelo ao vento numa selfie sob o beiral de uma casa, com coqueiros e a praia ao fundo",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "src": "hanna-02",
+          "alt": "Hanna de viseira branca e óculos escuros na cabeça faz uma selfie num barco, com saveiros e o casario do porto ao fundo",
+          "w": 1080,
+          "h": 1350
+        },
+        {
+          "src": "hanna-03",
+          "alt": "Hanna de cropped preto e saia longa vermelha num corredor com cestos de palha na parede, plantas e uma escada de azulejos coloridos",
+          "w": 1218,
+          "h": 2160
+        }
+      ]
     },
     "contact": {
       "email": "andrauzfoto@gmail.com",
@@ -813,7 +763,7 @@
         }
       ]
     },
-    "intro": "Mais do que criar vídeos, utilizo o conteúdo como uma ferramenta de pesquisa e experimentação. ✹",
+    "intro": "mais do que criar vídeos, uso o conteúdo pra pesquisar, experimentar e traduzir cultura em conversa. ✹",
     "stats": {
       "asOf": "dez/2026",
       "headline": [
@@ -825,7 +775,7 @@
         {
           "value": 0.052,
           "kind": "percent",
-          "label": "de engajamento sobre seguidores"
+          "label": "de engajamento sobre seguidores (mediana por post)"
         },
         {
           "value": 155238,
@@ -852,7 +802,7 @@
         {
           "value": 0.647,
           "kind": "percent",
-          "label": "das visualizações vêm de não seguidores"
+          "label": "das visualizações em 30 dias vêm de não seguidores"
         }
       ],
       "growth": [
@@ -875,7 +825,7 @@
     },
     "reels": [
       {
-        "title": "2ZDinizz — \"faz um love song pra mim?\"",
+        "title": "2ZDinizz — “faz um love song pra mim?”",
         "views": 317000,
         "engagement": 0.24,
         "media": {
@@ -924,21 +874,17 @@
         "views": 610000,
         "engagement": 0.101,
         "media": {
-          "video": "loop-video-creator-01.mp4",
-          "poster": {
-            "src": "poster-video-creator-01",
-            "alt": "Duas amigas sorriem em selfie com roupa de frio e o texto Boston, MA",
-            "w": 720,
-            "h": 1280
-          },
-          "alt": "Vídeo de viagem com legendas: ruas com neve, museu e exposição"
+          "src": "ig-creative-05",
+          "alt": "Artista de óculos escuros e casaco longo canta sob um facho de luz em meio à fumaça vermelha, foto com a moldura “Shot on iPhone 16 Pro Max”",
+          "w": 1136,
+          "h": 1520
         }
       }
     ],
     "audience": null,
     "formats": [
       {
-        "name": "Publi em reels/feed",
+        "name": "publi em reels e feed",
         "description": "Roteiro, gravação e edição com a minha cara — a marca entra na história, não no intervalo.",
         "media": {
           "video": "loop-video-creator-04.mp4",
@@ -952,7 +898,7 @@
         }
       },
       {
-        "name": "Stories",
+        "name": "stories",
         "description": "Sequências leves e espontâneas, do jeitinho que a minha audiência já acompanha todo dia.",
         "media": {
           "src": "poster-video-creator-01",
@@ -962,7 +908,7 @@
         }
       },
       {
-        "name": "Cobertura de evento",
+        "name": "cobertura de evento",
         "description": "Foto e vídeo em tempo real: bastidores, palco e público, com entregas rápidas para as redes.",
         "media": {
           "src": "evento-03",
@@ -986,7 +932,7 @@
         }
       },
       {
-        "name": "Fotografia de produto/campanha",
+        "name": "fotografia de produto e campanha",
         "description": "Direção e fotografia para campanha, do conceito à imagem final — com cor, luz e borogodó.",
         "media": {
           "src": "evento-06",
@@ -1014,8 +960,8 @@
     "cases": [
       {
         "title": "Bahia FM — Carnaval de Salvador 2026",
-        "body": "Na Bahia FM, crio e executo estratégias de conteúdo para uma das maiores rádios da Bahia: coberturas em tempo real, planejamento editorial e produção audiovisual. No Carnaval de Salvador 2026 participei do planejamento, da produção de conteúdo em tempo real e do fluxo de entregas — e depois montei o relatório estratégico de performance.",
-        "highlight": "9 mi+ pessoas alcançadas",
+        "body": "No Carnaval de Salvador 2026 cuidei da estratégia de conteúdo e da cobertura audiovisual em tempo real da Bahia FM — do planejamento ao fluxo de entregas — e depois escrevi o relatório de performance.",
+        "highlight": "9 mi+ pessoas alcançadas pela cobertura",
         "media": [
           {
             "video": "loop-video-canva-03-v.mp4",
@@ -1028,10 +974,14 @@
             "alt": "Vídeo vertical de festa à noite ao ar livre: público de camisa amarela dançando e fumaça colorida"
           },
           {
-            "src": "ig-creative-01",
-            "alt": "Cantor de branco se apresenta sob luz vermelha, com banda e público ao redor do palco",
-            "w": 1217,
-            "h": 2160
+            "video": "loop-video-canva-05-h.mp4",
+            "poster": {
+              "src": "poster-video-canva-05-h",
+              "alt": "Rapper de boné e camisa xadrez canta ao microfone com o braço erguido, com uma guitarrista ao fundo",
+              "w": 960,
+              "h": 540
+            },
+            "alt": "Vídeo horizontal de show: rappers no palco entre fumaça, dançarinas e o público filmando"
           }
         ]
       }

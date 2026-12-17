@@ -1,5 +1,6 @@
 /* "marcas & cases" — wordmark row (static and wrapping by default, a drifting
-   marquee once animateBrands() runs) + the lead case with a huge highlight. */
+   marquee once animateBrands() runs) + the lead case: tag, title, big
+   highlight, body, media grid. */
 
 .brands-section { position: relative; overflow-x: clip; }
 
@@ -38,6 +39,7 @@
 /* ✹ between names */
 .brands__item::after {
   content: '✹';
+  content: '✹' / ''; /* decorative: empty alt text where supported */
   position: absolute;
   right: clamp(0.35rem, 0.1rem + 1.4vw, 1.6rem);
   top: 0.12em;
@@ -63,7 +65,7 @@
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.brands__item:hover .brands__mark { color: var(--accent); }
+.brands__item:hover .brands__mark { color: var(--accent-ink); }
 .brands__mark { transition: color 0.3s var(--ease); }
 
 /* marquee mode (JS only): single line, the track is translated by GSAP */
@@ -71,6 +73,7 @@
   flex-wrap: nowrap;
   width: max-content;
   padding-left: 0;
+  will-change: transform;
 }
 
 /* ---- cases ---- */
@@ -82,12 +85,12 @@
 .case {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(1rem, 0.6rem + 1.6vw, 2rem) clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  gap: clamp(1.25rem, 0.8rem + 1.6vw, 2.5rem) clamp(1rem, 0.6rem + 1.6vw, 2rem);
 }
 .case__head { grid-column: 1 / -1; }
 .case__kicker {
   display: inline-block;
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.9rem;
   padding: 0.3rem 0.8rem;
   border-radius: var(--radius);
   background: var(--fg);
@@ -98,21 +101,31 @@
 }
 .case__title {
   margin: 0;
+  max-width: 28ch;
   font-family: var(--font-display);
   font-size: var(--step-2);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.05;
+  text-wrap: balance;
 }
+/* Big, but capped: its longest word ("alcançadas", ≈5.6em in Archivo 800)
+   must fit the text column with the gutter at every width 320–1920 px:
+     320 → 41.6px ≈ 233px of 288 · 375 → 41.6px ≈ 233 of 343
+     768 → 74.9px ≈ 419 of 718 · 1440 → 132px ≈ 739 of 1363
+     1920 → 144px (cap) ≈ 806 of 1840. Never clipped: words may still break. */
 .case__highlight {
   grid-column: 1 / -1;
   margin: 0;
-  font-size: var(--step-6);
-  line-height: 0.84;
-  overflow: hidden;
-  padding-bottom: 0.06em;
+  max-width: 100%;
+  font-size: clamp(2.6rem, 0.6rem + 8.5vw, 9rem);
+  line-height: 0.9;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  overflow: hidden; /* masks the reveal; padding keeps descenders visible */
+  padding-bottom: 0.08em;
 }
-.case__highlight-text { display: inline-block; }
+.case__highlight-text { display: inline-block; max-width: 100%; }
 .case__glyph {
   display: inline-block;
   font-size: 0.45em;
@@ -120,11 +133,11 @@
   color: var(--accent);
 }
 .case__body {
-  grid-column: 1 / span 6;
+  grid-column: 1 / -1;
   margin: 0;
-  max-width: 52ch;
+  max-width: 60ch;
   font-size: var(--step-1);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .case__media {
@@ -133,7 +146,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: end;
   gap: clamp(0.75rem, 0.4rem + 1.6vw, 2rem);
-  margin: clamp(1rem, 0.5rem + 2vw, 2.5rem) 0 0;
+  margin: clamp(0.5rem, 0.2rem + 1.5vw, 2rem) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -153,9 +166,8 @@
 .case__frame:not(:has(figcaption)) { padding-bottom: clamp(0.5rem, 0.3rem + 1vw, 1rem); }
 
 @media (min-width: 900px) {
-  .case__body { grid-column: 7 / -1; justify-self: end; }
-  .case__head { grid-column: 1 / span 6; }
-  .case__media { margin-top: -2rem; }
+  /* editorial offset: the body sits right of centre under the highlight */
+  .case__body { grid-column: 5 / -1; }
 }
 
 /* ---- phones ---- */
@@ -168,8 +180,7 @@
   .brands--marquee .brands__item { padding-right: 2.6rem; }
   .brands--marquee .brands__item::after { display: block; right: 0.6rem; font-size: 1.4rem; }
 
-  .case__highlight { font-size: clamp(3.4rem, 19vw, 5rem); }
-  .case__body { grid-column: 1 / -1; font-size: var(--step-0); }
+  .case__body { font-size: var(--step-0); }
   .case__media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case__item--portrait { grid-column: span 1; }
   .case__item--landscape { grid-column: 1 / -1; }

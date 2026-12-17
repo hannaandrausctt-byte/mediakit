@@ -15,6 +15,14 @@
   margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
 }
 .stats__top .section__label { margin: 0; }
+/* h2 that keeps the small section-label look */
+.stats__title {
+  font-family: inherit;
+  font-size: var(--step-0);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
 .stats__stamp {
   margin: 0;
   display: inline-flex;
@@ -134,7 +142,7 @@
   color: var(--bg);
 }
 .stats__group--growth .stats__heading { color: var(--bg); opacity: 0.7; }
-.stats__group--growth .stats__heading::before { content: '✹ '; color: var(--accent); opacity: 1; }
+.stats__group--growth .stats__heading::before { content: '✹ '; content: '✹ ' / ''; color: var(--accent); opacity: 1; }
 .stats__group--growth .stats__list {
   display: grid;
   grid-template-columns: 1fr;
@@ -161,4 +169,12 @@
   .stats__group--growth .stats__item { flex-direction: column; justify-content: flex-start; gap: 0.6rem; }
   .stats__num--growth { order: 0; }
   .stats__group--growth .stats__label { order: 0; }
+}
+
+/* Print: final values, no locked widths, dark slab flattened to ink on paper. */
+@media print {
+  .stats__num { min-width: 0 !important; }
+  .stats__group--growth { margin-inline: 0; background: none; color: var(--fg); }
+  .stats__group--growth .stats__heading { color: var(--fg); }
+  .stats__num--growth { color: var(--fg); }
 }

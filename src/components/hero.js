@@ -66,7 +66,8 @@ export function renderHero(el, hero, { variant = 'portfolio' } = {}) {
     const roles = node('p', 'hero__roles display', `${hero.roles.trim()} `)
     const glyph = node('span', 'hero__glyph')
     glyph.setAttribute('aria-hidden', 'true')
-    glyph.append(node('span', 'hero__glyph-spin', '✹'))
+    glyph.setAttribute('data-cursor', 'gira')
+    glyph.append(node('span', 'hero__glyph-spin spin', '✹'))
     roles.append(glyph)
     meta.append(roles)
   }
@@ -81,6 +82,31 @@ export function renderHero(el, hero, { variant = 'portfolio' } = {}) {
   if (meta.childElementCount) el.append(meta)
 
   if (images.length) el.append(stripEl(images, variant))
+}
+
+/**
+ * Kit intro paragraph (kit.intro) rendered right under the kit hero.
+ * Decorative ✹ glyphs are hidden from assistive tech.
+ * @param {HTMLElement} el container (its content is replaced)
+ * @param {string} text
+ */
+export function renderIntro(el, text) {
+  el.classList.add('hero-intro')
+  el.replaceChildren()
+  if (!filled(text)) {
+    el.hidden = true
+    return
+  }
+  el.hidden = false
+  const p = node('p', 'hero-intro__text')
+  text.trim().split(/(✹)/).forEach((part) => {
+    if (part === '✹') {
+      const g = node('span', 'hero-intro__glyph', '✹')
+      g.setAttribute('aria-hidden', 'true')
+      p.append(g)
+    } else if (part) p.append(part)
+  })
+  el.append(p)
 }
 
 /* ---------- motion ---------- */
@@ -169,11 +195,14 @@ function playfulGlyph(el) {
   const spinner = glyph?.querySelector('.hero__glyph-spin')
   if (!spinner) return
 
-  const spin = gsap.to(spinner, { rotation: 360, duration: 14, ease: 'none', repeat: -1 })
-
-  // Tap / click: a burst of spin that eases back to the idle speed.
+  // Idle spin is the CSS `.spin` animation (contract 3). Tap / click: a burst
+  // of spin that eases back to idle speed, by tweening the CSS animation's
+  // playbackRate (Web Animations); skipped where getAnimations is missing.
+  const spinAnim = () => spinner.getAnimations?.().find((a) => a.animationName === 'spin')
   glyph.addEventListener('pointerdown', () => {
-    gsap.fromTo(spin, { timeScale: 22 }, { timeScale: 1, duration: 2.2, ease: 'power3.out', overwrite: true })
+    const anim = spinAnim()
+    if (!anim) return
+    gsap.fromTo(anim, { playbackRate: 22 }, { playbackRate: 1, duration: 2.2, ease: 'power3.out', overwrite: true })
   })
 
   // Fine pointers: the glyph leans and drifts towards the cursor.

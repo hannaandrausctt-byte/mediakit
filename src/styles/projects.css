@@ -1,4 +1,4 @@
-/* Projects — index list (name · category · year) + full-screen gallery dialog.
+/* Projects — index list (name · category) + full-screen gallery dialog.
    Everything here is the final, visible state; motion lives in projects.js. */
 
 .projects {
@@ -15,7 +15,7 @@
   gap: 0.25rem 2rem;
   margin-bottom: clamp(2rem, 1.4rem + 3vw, 4rem);
 }
-.projects__head .section__label { margin: 0; }
+.projects__head .section__label { margin: 0; font-weight: 400; line-height: inherit; }
 .projects__hint {
   margin: 0;
   font-size: 0.8rem;
@@ -45,7 +45,7 @@
   font-size: var(--step-1);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--accent);
+  color: var(--accent-ink);
   line-height: 1;
 }
 
@@ -110,7 +110,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.project-row__year { font-variant-numeric: tabular-nums; }
 .project-row__arrow {
   grid-area: arrow;
   align-self: center;
@@ -179,7 +178,6 @@
   .project-row:hover .project-row__name { transform: translateX(clamp(0.5rem, 1.5vw, 1.5rem)); }
   .project-row:hover .project-row__arrow { transform: rotate(90deg); color: var(--accent); }
 }
-.project-row:focus-visible { outline-offset: -2px; }
 .project-row:focus-visible .project-row__arrow { color: var(--accent); }
 
 /* Floating cover that follows the pointer (fine pointers only). */
@@ -261,6 +259,11 @@ html.has-project-open body { overflow: hidden; }
   animation: pd-in 0.7s var(--ease) both;
 }
 .pd::backdrop { background: rgb(15 15 15 / 0.7); }
+/* focus ring on the dark dialog: white instead of --fg, ring gap in --pd-bg */
+.pd :focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 5px var(--pd-bg);
+}
 
 @keyframes pd-in {
   from { clip-path: inset(100% 0 0 0); }

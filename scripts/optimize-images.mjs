@@ -13,6 +13,11 @@
 //
 // Videos (*.mp4): copied as-is. Any mp4 > 5 MB fails the run (exit 1).
 // Outputs newer than their input are left untouched.
+//
+// Checks before any work: file names with whitespace fail the run (they break
+// URLs/srcset), as do two images sharing a basename (show-01.jpg + show-01.png
+// would write the same outputs). Other files (heic, mov, ...) are skipped with
+// a warning; sub-folders and dotfiles are ignored.
 
 import { readdir, stat, mkdir, copyFile } from 'node:fs/promises'
 import { join, extname, basename } from 'node:path'
@@ -88,7 +93,37 @@ async function main() {
   const inDir = arg('in', 'originals')
   const outDir = arg('out', 'public/media')
   await mkdir(outDir, { recursive: true })
-  const files = (await readdir(inDir)).sort()
+  const entries = await readdir(inDir, { withFileTypes: true })
+  const files = entries
+    .filter((e) => e.isFile() && !e.name.startsWith('.'))
+    .map((e) => e.name)
+    .sort()
+
+  const problems = []
+  const spaced = files.filter((f) => /\s/.test(f))
+  if (spaced.length) {
+    problems.push(`File names must not contain spaces: ${spaced.map((f) => `"${f}"`).join(', ')}. Rename them (e.g. show-01.jpg).`)
+  }
+  const byName = new Map()
+  for (const f of files) {
+    if (!IMAGE_EXT.has(extname(f).toLowerCase())) continue
+    const key = basename(f, extname(f)).toLowerCase()
+    byName.set(key, [...(byName.get(key) ?? []), f])
+  }
+  const dupes = [...byName.values()].filter((list) => list.length > 1)
+  if (dupes.length) {
+    problems.push(`Duplicate image names (same output files): ${dupes.map((l) => l.join(' + ')).join('; ')}. Keep one or rename.`)
+  }
+  if (problems.length) {
+    for (const p of problems) console.error(p)
+    process.exit(1)
+  }
+  for (const f of files) {
+    const ext = extname(f).toLowerCase()
+    if (!IMAGE_EXT.has(ext) && ext !== '.mp4') {
+      console.warn(`Skipping ${f}: unsupported type (${ext || 'no extension'}). Convert to jpg/png/webp or mp4.`)
+    }
+  }
 
   // Check video sizes first so a bad file fails fast, before slow encodes.
   const tooBig = []

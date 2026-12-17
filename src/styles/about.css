@@ -1,10 +1,15 @@
-/* Sobre — huge greeting, poster-framed photo, paragraphs, signature.
-   Final visible state only; motion lives in about.js. */
+/* Sobre — huge greeting, a collage of three poster-framed photos, paragraphs,
+   signature. Final visible state only; motion lives in about.js. */
 
 .about {
+  /* Own stacking context: nothing rotated in here can ever paint over the
+     fixed nav (z-index 50), and anchor jumps land below the nav pills. */
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 4.5rem;
   display: grid;
   gap: clamp(1.5rem, 1rem + 2vw, 3rem);
-  padding: clamp(4rem, 3rem + 6vw, 9rem) var(--gutter);
+  padding: clamp(4rem, 3rem + 6vw, 9rem) var(--gutter) clamp(5rem, 4rem + 6vw, 10rem);
   overflow: clip;
 }
 
@@ -17,19 +22,61 @@
 
 .about__body {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
   gap: clamp(1.5rem, 1rem + 4vw, 6rem);
-  align-items: start;
+  align-items: center;
 }
 
-.about__photo {
+/* ---- Collage ---------------------------------------------------------- */
+/* Percent geometry (of the collage width): anchor 46 % wide, centred at the
+   back; "a" (top-left) and "b" (bottom-right) 39 % wide, overlapping only the
+   anchor's background corners so every face stays visible. */
+.about__collage {
+  position: relative;
+  width: min(100%, 40rem);
+  aspect-ratio: 1 / 1.02;
+}
+.about__photo { position: absolute; }
+.about__photo--anchor { z-index: 1; left: 27%; top: 5%; width: 46%; --tilt: 2deg; }
+.about__photo--a { z-index: 2; left: 2%; top: 1%; width: 39%; --tilt: -7deg; }
+.about__photo--b { z-index: 3; right: 2%; bottom: 1%; width: 39%; --tilt: 5deg; }
+
+/* Two photos: anchor shifts right, "a" overlaps its left edge. */
+.about__collage[data-count='2'] { aspect-ratio: 1 / 0.98; }
+.about__collage[data-count='2'] .about__photo--anchor { left: 40%; top: 3%; }
+.about__collage[data-count='2'] .about__photo--a { left: 4%; top: 14%; }
+
+/* One photo: a single tilted poster, no absolute layout. */
+.about__collage[data-count='1'] { aspect-ratio: auto; width: min(100%, 30rem); }
+.about__collage[data-count='1'] .about__photo { position: static; --tilt: -3deg; }
+
+.about__poster {
   margin: 0;
-  max-width: 30rem;
-  rotate: -3deg;
+  rotate: var(--tilt, 0deg);
 }
-.about__photo:not(:has(.poster__caption)) { padding-bottom: clamp(0.5rem, 0.3rem + 1vw, 1rem); }
-.about__photo img { width: 100%; }
+.about__poster:not(:has(.poster__caption)) { padding-bottom: clamp(0.5rem, 0.3rem + 1vw, 1rem); }
+.about__poster img { width: 100%; }
 
+/* Gentle hover lift (desktop pointers only; no drag). */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .about__poster {
+    transition: translate 0.5s var(--ease), rotate 0.5s var(--ease), scale 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .about__photo:hover { z-index: 5; }
+  .about__photo:hover .about__poster {
+    translate: 0 -0.75rem;
+    rotate: calc(var(--tilt, 0deg) / 3);
+    scale: 1.03;
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 30px 60px -28px rgb(0 0 0 / 0.45);
+  }
+}
+
+/* Reduced motion: a tidier, calmer stack. */
+@media (prefers-reduced-motion: reduce) {
+  .about__poster { rotate: calc(var(--tilt, 0deg) / 2); }
+}
+
+/* ---- Text ------------------------------------------------------------- */
 .about__text {
   max-width: 38rem;
   font-size: var(--step-1);
@@ -37,22 +84,25 @@
 }
 .about__text p { margin: 0 0 1em; text-wrap: pretty; }
 .about__paragraph:first-child { font-size: var(--step-2); line-height: 1.25; letter-spacing: -0.01em; }
+.about__glyph { color: var(--accent); }
 
-.about__signature {
-  margin-top: 1.5em !important;
+.about__text .about__signature {
+  margin: 1.5em 0 0;
   font-family: var(--font-display);
   font-weight: 800;
   font-style: italic;
   font-size: var(--step-3);
   letter-spacing: -0.05em;
   line-height: 1;
-  rotate: -4deg;
-  transform-origin: left center;
+  rotate: -3deg;
+  transform-origin: left bottom;
   width: max-content;
+  max-width: 100%;
 }
 .about__signature-glyph { color: var(--accent); font-style: normal; }
 
 @media (max-width: 800px) {
   .about__body { grid-template-columns: 1fr; }
-  .about__photo { width: min(82vw, 24rem); justify-self: center; }
+  .about__collage { width: min(100%, 30rem); justify-self: center; }
+  .about__collage[data-count='1'] { width: min(82vw, 24rem); }
 }

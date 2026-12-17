@@ -2,17 +2,34 @@
 // (Jorge Riera). DOM order is stacking order: the FIRST item is on top.
 //
 // renderPile() writes the final, fully visible pile AND wires the essentials
-// that must work without motion: the "embaralhar ✹" button and the touch
-// swipe both send the top photo to the back (first child -> last child).
+// that must work without motion: the "embaralhar ✹" button and the swipe
+// both send the top photo to the back (first child -> last child).
 // initPile() is the optional motion layer (call through safeInit): Draggable +
-// inertia on fine pointers, a fling animation when the pile is shuffled.
-// Under reduced motion it does nothing and CSS shows a neat static fan.
+// inertia in the scattered layout, a fling animation when the pile is shuffled.
+// Under reduced motion it does nothing and CSS shows a static layout.
+//
+// Two layouts, chosen by STACK_QUERY (kept in sync with pile.css):
+//   stack   — touch or narrow screens: one centred stack, swipe to shuffle,
+//             the button sits below it;
+//   scatter — wide fine-pointer screens: prints spread over the stage, every
+//             one kept inside it (CSS clamps; Draggable bounds on resize).
 import { imageEl } from '../lib/media.js'
-import { gsap, Draggable, prefersReducedMotion } from '../lib/motion.js'
+import { prefersReducedMotion } from '../lib/motion.js'
+import { gsap, Draggable } from '../lib/drag.js'
 import '../styles/pile.css'
 
-const SIZES = '(max-width: 700px) 64vw, (max-width: 1100px) 30vw, 20vw'
+const SIZES = '(max-width: 700px) min(70vw, 320px), (max-width: 1100px) 30vw, 20vw'
 const SWIPE_MIN = 40 // px of horizontal travel that counts as a swipe
+const STACK_QUERY = '(pointer: coarse), (max-width: 700px)'
+
+const stackQuery = () => {
+  try {
+    return window.matchMedia?.(STACK_QUERY) ?? null
+  } catch {
+    return null
+  }
+}
+const isStack = (el) => el.classList.contains('pile--stack') || Boolean(stackQuery()?.matches)
 
 function node(tag, className, text) {
   const n = document.createElement(tag)
@@ -48,20 +65,24 @@ function captionEl(camera) {
   return cap
 }
 
-function itemEl(ref, i, cols, rand) {
+function itemEl(ref, i, cols, rows, rand) {
   const li = node('li', 'pile__item')
-  // Scatter (desktop): a loose grid with jitter so photos overlap but none
-  // hides another completely. Stack (touch): centred with a little jitter.
+  li.dataset.cursor = 'arrasta'
+  // Scatter: cell centres of a loose grid (odd rows nudged sideways) plus
+  // jitter, so photos overlap but none hides another completely. pile.css
+  // clamps these so every print stays inside the stage.
+  // Stack: centred with a little jitter (--jx, --jy).
   const col = i % cols
   const row = Math.floor(i / cols)
-  const x = 14 + (col * 72) / Math.max(1, cols - 1) + (rand() - 0.5) * 10
-  const y = 30 + row * 40 + (rand() - 0.5) * 14
+  const x = ((col + 0.5) / cols) * 100 + (row % 2 ? 5 : -5) + (rand() - 0.5) * 8
+  const y = ((row + 0.5) / rows) * 100 + (rand() - 0.5) * 10
   const r = (rand() - 0.5) * 18
   li.style.setProperty('--x', `${round(x)}%`)
   li.style.setProperty('--y', `${round(y)}%`)
   li.style.setProperty('--r', `${round(r)}deg`)
   li.style.setProperty('--jx', `${round((rand() - 0.5) * 26)}px`)
   li.style.setProperty('--jy', `${round((rand() - 0.5) * 22)}px`)
+  if (ref.w && ref.h) li.style.setProperty('--ar', String(round(ref.h / ref.w, 3)))
   li.dataset.r = String(round(r))
 
   const fig = node('figure', 'pile__photo poster')
@@ -107,7 +128,7 @@ function shuffle(el, dir = 1) {
 function wireSwipe(el, stage) {
   let start = null
   stage.addEventListener('pointerdown', (e) => {
-    const stack = el.classList.contains('pile--stack')
+    const stack = isStack(el)
     if (e.pointerType !== 'touch' && !stack) return
     // Scatter mode with physics: Draggable owns touch drags, so no swipe.
     if (el.classList.contains('pile--live') && !stack) return
@@ -138,11 +159,12 @@ export function renderPile(el, images) {
   const head = node('div', 'pile__head')
   const title = node('h2', 'pile__title display')
   title.append('brinca aí ')
-  const glyph = node('span', 'pile__glyph', '✹')
-  title.append(glyph, ' arrasta as fotos')
+  const glyph = node('span', 'pile__glyph spin', '✹')
+  glyph.setAttribute('aria-hidden', 'true')
+  title.append(glyph, ' mexe nas fotos')
   head.append(title)
   if (list.length > 1) {
-    head.append(node('p', 'pile__hint', 'no celular: desliza a foto de cima pro lado'))
+    head.append(node('p', 'pile__hint', 'desliza a foto de cima pro lado'))
   }
   el.append(head)
 
@@ -152,8 +174,9 @@ export function renderPile(el, images) {
   stage.setAttribute('role', 'list')
   stage.setAttribute('aria-label', 'pilha de fotos')
   const cols = Math.min(4, Math.max(2, Math.ceil(list.length / 2)))
+  const rows = Math.ceil(list.length / cols)
   const rand = seeded(list.length * 7919 + 17)
-  list.forEach((ref, i) => stage.append(itemEl(ref, i, cols, rand)))
+  list.forEach((ref, i) => stage.append(itemEl(ref, i, cols, rows, rand)))
   restack(stage)
   el.append(stage)
 
@@ -162,7 +185,10 @@ export function renderPile(el, images) {
   el.append(live)
 
   if (list.length > 1) {
-    const btn = node('button', 'pile__shuffle', 'embaralhar ✹')
+    const btn = node('button', 'pile__shuffle', 'embaralhar ')
+    const g = node('span', null, '✹')
+    g.setAttribute('aria-hidden', 'true')
+    btn.append(g)
     btn.type = 'button'
     btn.setAttribute('data-shuffle', '')
     btn.addEventListener('click', () => shuffle(el, 1))
@@ -194,7 +220,6 @@ export function initPile(el) {
   const stage = el.querySelector('.pile__stage')
   if (!stage) return
   const items = [...stage.children]
-  const coarse = Boolean(window.matchMedia?.('(pointer: coarse)')?.matches)
 
   // Rotation moves from CSS `rotate` into GSAP's transform so drag deltas stay
   // in screen space.
@@ -217,33 +242,71 @@ export function initPile(el) {
     scrollTrigger: { trigger: stage, start: 'top 80%', once: true },
   })
 
-  if (coarse) {
-    el.classList.add('pile--stack')
-    return
-  }
+  let drags = null
+  const createDrags = () =>
+    Draggable.create(items, {
+      type: 'x,y',
+      bounds: stage,
+      edgeResistance: 0.7,
+      inertia: true,
+      zIndexBoost: false,
+      onPress() {
+        // Bring to front visually now; reorder the DOM on release so the
+        // pointer capture is never disturbed mid-press.
+        this.target.style.zIndex = String(items.length + 10)
+        gsap.killTweensOf(this.target, 'x,y')
+        gsap.to(this.target, { scale: 1.05, duration: 0.3, ease: 'power3.out' })
+      },
+      onDrag() {
+        // Lean into the direction of travel, like a print sliding on a table.
+        const tilt = gsap.utils.clamp(-14, 14, this.deltaX * 0.6)
+        gsap.to(this.target, { rotation: baseRotation(this.target) + tilt, duration: 0.5, ease: 'power3.out', overwrite: 'auto' })
+      },
+      onRelease() {
+        stage.prepend(this.target)
+        restack(stage)
+        gsap.to(this.target, { scale: 1, rotation: baseRotation(this.target), duration: 0.7, ease: 'power3.out' })
+      },
+    })
 
-  Draggable.create(items, {
-    type: 'x,y',
-    bounds: stage,
-    edgeResistance: 0.7,
-    inertia: true,
-    zIndexBoost: false,
-    onPress() {
-      // Bring to front visually now; reorder the DOM on release so the
-      // pointer capture is never disturbed mid-press.
-      this.target.style.zIndex = String(items.length + 10)
-      gsap.killTweensOf(this.target, 'x,y')
-      gsap.to(this.target, { scale: 1.05, duration: 0.3, ease: 'power3.out' })
-    },
-    onDrag() {
-      // Lean into the direction of travel, like a print sliding on a table.
-      const tilt = gsap.utils.clamp(-14, 14, this.deltaX * 0.6)
-      gsap.to(this.target, { rotation: baseRotation(this.target) + tilt, duration: 0.5, ease: 'power3.out', overwrite: 'auto' })
-    },
-    onRelease() {
-      stage.prepend(this.target)
-      restack(stage)
-      gsap.to(this.target, { scale: 1, rotation: baseRotation(this.target), duration: 0.7, ease: 'power3.out' })
-    },
-  })
+  // Layout follows STACK_QUERY live (rotate a tablet, resize a window).
+  const mq = stackQuery()
+  let mode = null
+  const apply = () => {
+    const stack = Boolean(mq?.matches)
+    el.classList.toggle('pile--stack', stack)
+    if (mode !== null && mode !== stack) {
+      // Thrown offsets belong to the old layout; the new one starts neat.
+      gsap.killTweensOf(items, 'x,y')
+      gsap.set(items, { x: 0, y: 0 })
+    }
+    mode = stack
+    if (stack) {
+      drags?.forEach((d) => d.disable())
+    } else if (drags) {
+      drags.forEach((d) => d.enable())
+      keepInside()
+    } else {
+      drags = createDrags()
+    }
+  }
+  // After a resize the stage may be smaller than where a print was thrown:
+  // pull every print back inside it.
+  const keepInside = () => {
+    if (!drags || el.classList.contains('pile--stack')) return
+    drags.forEach((d) => {
+      try {
+        d.applyBounds(stage)
+      } catch {
+        /* layout not measurable (detached): nothing to keep inside */
+      }
+    })
+  }
+  apply()
+  mq?.addEventListener?.('change', apply)
+  let raf = 0
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(raf)
+    raf = requestAnimationFrame(keepInside)
+  }, { passive: true })
 }

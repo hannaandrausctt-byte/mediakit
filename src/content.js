@@ -2,7 +2,8 @@
 // validateContent throws an Error naming the first bad path, e.g.
 // "kit.stats.headline must have 3 items". Returns nothing when valid.
 
-const GROUPS = ['Fotografia', 'Vídeo']
+// Display labels come lowercase from content (components never re-capitalize).
+const GROUPS = ['fotografia', 'vídeo']
 const STAT_KINDS = ['integer', 'compact', 'percent', 'growth']
 
 const fail = (path, msg) => { throw new Error(`${path} ${msg}`) }
@@ -106,7 +107,7 @@ function portfolio(v, path) {
   const about = obj(v.about, `${path}.about`)
   str(about.heading, `${path}.about.heading`)
   arr(about.paragraphs, `${path}.about.paragraphs`, str, { min: 1 })
-  imageRef(about.photo, `${path}.about.photo`)
+  arr(about.photos, `${path}.about.photos`, imageRef, { min: 1 })
 
   contact(v.contact, `${path}.contact`)
 }

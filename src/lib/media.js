@@ -10,7 +10,18 @@ export const MAX_EDGE = 2000
 
 // Read per call (not at module load) so tests can vi.stubEnv('BASE_URL', ...).
 // Vite replaces import.meta.env.BASE_URL statically at build time.
-const url = (name) => `${import.meta.env.BASE_URL}media/${name}`
+// File names are URL-encoded (spaces, accents, '#', '?' would break srcset).
+const url = (name) => `${import.meta.env.BASE_URL}media/${encodeURIComponent(name)}`
+
+// Local check (not motion.js) so media.js never pulls GSAP into a bundle.
+function reducedMotion() {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
+  try {
+    return Boolean(window.matchMedia('(prefers-reduced-motion: reduce)')?.matches)
+  } catch {
+    return false
+  }
+}
 
 /** [{ tier, width }] for the derivatives that exist for an original of w x h. */
 export function variantWidths(w, h) {
@@ -56,21 +67,34 @@ export function imageEl(ref, { sizes = '100vw', eager = false } = {}) {
   return picture
 }
 
+/** URL of the largest <= 1280 webp derivative of an ImageRef (used for posters). */
+export function posterUrl(ref) {
+  const p = variantWidths(ref.w, ref.h).filter((v) => v.tier <= 1280).at(-1)
+  return url(`${ref.src}-${p.tier}.webp`)
+}
+
 /**
- * @param {{video:string, poster:{src:string,w:number,h:number}, alt:string}} ref
+ * Muted, looping, inline video. Never autoplays unless asked; nothing is
+ * fetched up front: preload="none" and the poster URL waits in data-poster
+ * until hydratePosters() sees it near the viewport.
+ * Use playWhenVisible() to start/stop it with scrolling.
+ * @param {{video:string, poster?:{src:string,w:number,h:number}, alt:string}} ref
+ * @param {{autoplay?:boolean}} [opts] autoplay is ignored under reduced motion
  * @returns {HTMLVideoElement}
  */
-export function videoEl(ref) {
+export function videoEl(ref, { autoplay = false } = {}) {
   const video = document.createElement('video')
-  for (const attr of ['muted', 'loop', 'playsinline', 'autoplay']) video.setAttribute(attr, '')
+  for (const attr of ['muted', 'loop', 'playsinline']) video.setAttribute(attr, '')
   video.muted = true
   video.loop = true
-  video.autoplay = true
   video.playsInline = true
+  if (autoplay && !reducedMotion()) {
+    video.setAttribute('autoplay', '')
+    video.autoplay = true
+  }
   video.setAttribute('preload', 'none')
   if (ref.poster) {
-    const p = variantWidths(ref.poster.w, ref.poster.h).filter((v) => v.tier <= 1280).at(-1)
-    video.setAttribute('poster', url(`${ref.poster.src}-${p.tier}.webp`))
+    video.dataset.poster = posterUrl(ref.poster)
     if (ref.poster.w && ref.poster.h) {
       video.setAttribute('width', String(ref.poster.w))
       video.setAttribute('height', String(ref.poster.h))
@@ -84,7 +108,75 @@ export function videoEl(ref) {
   return video
 }
 
+const setPoster = (video) => {
+  if (video.dataset.poster) video.setAttribute('poster', video.dataset.poster)
+}
+
+/**
+ * Sets `poster` from `data-poster` on every video in root (root included)
+ * once it comes within 600 px of the viewport. Without IntersectionObserver
+ * (old browsers, jsdom) posters are set immediately. Safe to call repeatedly.
+ * @param {ParentNode} [root]
+ * @returns {() => void} disconnects the observer
+ */
+export function hydratePosters(root = document) {
+  const sel = 'video[data-poster]:not([poster])'
+  const videos = [...root.querySelectorAll(sel)]
+  if (root instanceof Element && root.matches(sel)) videos.unshift(root)
+  if (!videos.length) return () => {}
+  if (typeof IntersectionObserver !== 'function') {
+    videos.forEach(setPoster)
+    return () => {}
+  }
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue
+      setPoster(e.target)
+      io.unobserve(e.target)
+    }
+  }, { rootMargin: '600px' })
+  videos.forEach((v) => io.observe(v))
+  return () => io.disconnect()
+}
+
+/**
+ * Plays a (muted, inline) video while at least `threshold` of it is visible,
+ * pauses it otherwise. Under reduced motion it never plays and gets native
+ * controls instead; same without IntersectionObserver.
+ * @param {HTMLVideoElement} video
+ * @param {{threshold?:number}} [opts]
+ * @returns {() => void} cleanup: stops observing and pauses
+ */
+export function playWhenVisible(video, { threshold = 0.5 } = {}) {
+  if (reducedMotion() || typeof IntersectionObserver !== 'function') {
+    video.removeAttribute('autoplay')
+    video.autoplay = false
+    video.controls = true
+    return () => {}
+  }
+  video.muted = true
+  video.setAttribute('muted', '')
+  video.playsInline = true
+  video.setAttribute('playsinline', '')
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        setPoster(video)
+        const p = video.play?.()
+        if (p && typeof p.catch === 'function') p.catch(() => {})
+      } else if (!video.paused) {
+        video.pause()
+      }
+    }
+  }, { threshold })
+  io.observe(video)
+  return () => {
+    io.disconnect()
+    if (!video.paused) video.pause()
+  }
+}
+
 /** @returns {HTMLElement} */
 export function mediaEl(ref, opts) {
-  return 'video' in ref ? videoEl(ref) : imageEl(ref, opts)
+  return 'video' in ref ? videoEl(ref, opts) : imageEl(ref, opts)
 }

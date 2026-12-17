@@ -14,25 +14,26 @@ function node(tag, className, text) {
 
 const filled = (v) => typeof v === 'string' && v.trim() !== ''
 
-// Break the address after "@" and before dots so a long e-mail wraps cleanly
-// at 375 px instead of overflowing. <wbr> adds no characters to textContent.
+// The address never breaks inside a word: one line on wide screens, and on
+// narrow ones only right before the "@" (a single <wbr>). The ✹ glyph rides in
+// the domain span so it can never wrap onto a line of its own.
+// <wbr> adds no characters to textContent.
 function emailText(email) {
   const frag = document.createDocumentFragment()
-  const [user, domain = ''] = email.split('@')
+  const at = email.indexOf('@')
+  const user = at > 0 ? email.slice(0, at) : email
+  const domain = at > 0 ? email.slice(at + 1) : ''
   frag.append(node('span', 'contact__mail-user', user))
-  if (domain) {
+  const tail = node('span', 'contact__mail-domain')
+  if (at > 0) {
     frag.append(document.createElement('wbr'))
-    const d = node('span', 'contact__mail-domain')
-    domain.split('.').forEach((part, i) => {
-      if (i > 0) {
-        d.append(document.createElement('wbr'))
-        d.append('.')
-      }
-      d.append(part)
-    })
-    frag.append(node('span', 'contact__mail-at', '@'), d)
+    tail.append(node('span', 'contact__mail-at', '@'), domain)
   }
-  return frag
+  const glyph = node('span', 'contact__glyph spin', '✹')
+  glyph.setAttribute('aria-hidden', 'true')
+  tail.append(glyph)
+  frag.append(tail)
+  return { frag, user, domain }
 }
 
 /**
@@ -44,7 +45,8 @@ export function renderContact(el, contact, { otherPage } = {}) {
   el.classList.add('contact')
   el.replaceChildren()
 
-  const label = node('p', 'section__label', 'contato')
+  // The CTA is the section's h2; without one, the label becomes the heading.
+  const label = node(filled(contact.cta) ? 'p' : 'h2', 'section__label', 'contato')
   el.append(label)
 
   if (filled(contact.cta)) {
@@ -57,10 +59,14 @@ export function renderContact(el, contact, { otherPage } = {}) {
     const mail = node('a', 'contact__mail display')
     mail.href = `mailto:${email}`
     mail.setAttribute('aria-label', `enviar e-mail para ${email}`)
-    mail.append(emailText(email))
-    const glyph = node('span', 'contact__glyph', '✹')
-    glyph.setAttribute('aria-hidden', 'true')
-    mail.append(glyph)
+    mail.setAttribute('data-cursor', 'escrever')
+    const { frag, user, domain } = emailText(email)
+    mail.append(frag)
+    // Character counts drive the fluid font-size in contact.css (+1 for ✹):
+    // whole address on one line, or the longer of the two halves when split.
+    const GLYPH = 1
+    mail.style.setProperty('--mail-chars', String(email.length + GLYPH))
+    mail.style.setProperty('--mail-chars-split', String(Math.max(user.length, domain.length + 1 + GLYPH)))
     el.append(mail)
   }
 
@@ -75,6 +81,9 @@ export function renderContact(el, contact, { otherPage } = {}) {
       a.href = `https://instagram.com/${h}`
       a.target = '_blank'
       a.rel = 'noopener noreferrer'
+      const arrow = node('span', 'contact__pill-arrow', '↗')
+      arrow.setAttribute('aria-hidden', 'true')
+      a.append(arrow, node('span', 'sr-only', ' (abre em nova aba)'))
       li.append(a)
       list.append(li)
     }
@@ -105,6 +114,5 @@ export function animateContact(el) {
     stagger: 0.1,
     scrollTrigger: { trigger: el, start: 'top 75%', once: true },
   })
-  const glyph = el.querySelector('.contact__glyph')
-  if (glyph) gsap.to(glyph, { rotation: 360, duration: 12, ease: 'none', repeat: -1 })
+  // The ✹ spins via the CSS .spin class (contract 3), not GSAP.
 }

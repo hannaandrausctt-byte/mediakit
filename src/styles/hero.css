@@ -30,10 +30,19 @@
   color: var(--fg);
   pointer-events: none;
 }
-/* White + difference = near-black on the off-white page, inverted over photos:
-   the name stays legible wherever the strip passes behind it. */
-@supports (mix-blend-mode: difference) {
-  .hero__name { color: #fff; mix-blend-mode: difference; }
+/* Legibility over any photo. `mix-blend-mode: difference` measured 1.1–1.4:1
+   over the light/orange frames (mid-tones invert to themselves), so the name is
+   now solid ink with a paper-coloured cut-out edge: `paint-order: stroke fill`
+   draws the stroke first and the fill covers its inner half, leaving an outer
+   halo of ~0.02em (≈5 px at 1440 px, ≈2 px at 375 px). Ink on paper is ~16:1
+   and every glyph keeps a paper outline wherever the strip passes behind it,
+   dark concert shots included; the sticker-like edge keeps the ViV collage
+   feel. Browsers without paint-order draw the stroke centred, which only
+   thins the letters slightly. */
+.hero__name,
+.hero__char {
+  -webkit-text-stroke: 0.04em var(--bg);
+  paint-order: stroke fill;
 }
 .hero__word { display: block; white-space: nowrap; }
 .hero__word + .hero__word { text-align: right; }
@@ -96,7 +105,7 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.hero__glyph-spin { display: inline-block; }
+.hero__glyph-spin { display: inline-block; } /* spins via the shared .spin class */
 .hero__aside { text-align: right; font-size: var(--step-1); line-height: 1.25; }
 .hero__aside p { margin: 0; }
 .hero__line { font-weight: 600; }
@@ -118,6 +127,22 @@
 .hero--kit .hero__item:nth-child(5n + 4) { background: #3f5bff; rotate: 2deg; }
 .hero--kit .hero__item:nth-child(5n + 5) { background: #19b37a; rotate: -1.5deg; }
 .hero--kit .hero__roles { max-width: 18ch; }
+
+/* ---- kit intro (kit.intro, right under the kit hero) ---- */
+.hero-intro {
+  padding: clamp(2.5rem, 2rem + 4vw, 6rem) var(--gutter) 0;
+}
+.hero-intro__text {
+  margin: 0;
+  max-width: 28ch;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.hero-intro__glyph { color: var(--accent); }
 
 /* ---- phones: name fills the width, strip hangs from its middle and runs below ---- */
 @media (max-width: 700px) {

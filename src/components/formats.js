@@ -3,7 +3,7 @@
 // it in a floating poster frame (fine pointers). No prices anywhere — the note
 // ("valores sob consulta") sits under the list with a soft CTA to #contato.
 // renderFormats() writes final, fully visible DOM; animateFormats() only adds motion.
-import { mediaEl } from '../lib/media.js'
+import { mediaEl, playWhenVisible } from '../lib/media.js'
 import { gsap } from '../lib/motion.js'
 import '../styles/formats.css'
 
@@ -19,15 +19,20 @@ function node(tag, className, text) {
 const filled = (v) => typeof v === 'string' && v.trim() !== ''
 const pad = (i) => String(i + 1).padStart(2, '0')
 
+// An open row's video plays only while it is on screen (playWhenVisible); a
+// closed row's video is stopped. Under reduced motion it never plays by
+// itself and shows native controls instead.
+const stops = new WeakMap()
 function playIfVideo(panel, on) {
   const video = panel?.querySelector('video')
   if (!video) return
   try {
     if (on) {
-      const p = video.play?.()
-      if (p && typeof p.catch === 'function') p.catch(() => {})
+      if (!stops.has(video)) stops.set(video, playWhenVisible(video))
     } else {
-      video.pause?.()
+      stops.get(video)?.()
+      stops.delete(video)
+      if (!video.paused) video.pause?.()
     }
   } catch {
     /* media playback is decorative */
@@ -37,6 +42,7 @@ function playIfVideo(panel, on) {
 function rowEl(format, i, uid) {
   const li = node('li', 'formats__item')
   const hasMedia = format.media && typeof format.media === 'object'
+  if (hasMedia) li.setAttribute('data-cursor', 'ver')
 
   const head = node(hasMedia ? 'button' : 'div', 'formats__head')
   const num = node('span', 'formats__num', pad(i))
@@ -62,13 +68,8 @@ function rowEl(format, i, uid) {
     const panel = node('div', 'formats__media')
     panel.id = panelId
     const frame = node('figure', 'formats__frame poster')
-    const media = mediaEl(format.media, { sizes: SIZES })
-    // Played on open, not on load: rows start closed.
-    if (media.tagName === 'VIDEO') {
-      media.removeAttribute('autoplay')
-      media.autoplay = false
-    }
-    frame.append(media)
+    // Videos never autoplay (videoEl default): played on open, while visible.
+    frame.append(mediaEl(format.media, { sizes: SIZES }))
     const camera = format.media.camera ?? format.media.poster?.camera
     frame.append(node('figcaption', 'poster__caption', filled(camera) ? camera.trim() : format.name.trim()))
     panel.append(frame)
@@ -175,9 +176,15 @@ export function animateFormats(el) {
   }
   rows.forEach((row) => {
     const parts = row.querySelectorAll('.formats__num, .formats__name, .formats__desc')
+    // .formats__name has a CSS transform transition (open-row nudge) that fights
+    // GSAP's per-frame writes and can leave it stuck at y:40. Suspend the CSS
+    // transition while the intro runs and clear GSAP's inline transform after.
     gsap.from(parts, {
       y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.06,
       scrollTrigger: { trigger: row, start: 'top 92%', once: true },
+      onStart() { parts.forEach((p) => { p.style.transition = 'none' }) },
+      onComplete() { parts.forEach((p) => { p.style.transition = '' }) },
+      clearProps: 'transform,opacity',
     })
     gsap.from(row, {
       '--rule': 0, duration: 1.4, ease: 'expo.out',

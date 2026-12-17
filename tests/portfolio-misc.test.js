@@ -34,8 +34,9 @@ test('about renders heading, every paragraph, three photo collage and signature'
   expect(posters).toHaveLength(3)
   expect([...posters].map((i) => i.alt)).toEqual(about.photos.map((p) => p.alt))
   for (const i of posters) expect(i.alt.trim()).not.toBe('')
-  // Tallest photo (the staircase) anchors the collage; the 4:5 ones overlap it.
-  expect(el.querySelector('.about__photo--anchor img').getAttribute('src')).toContain('hanna-03')
+  // The tallest photo (highest h/w ratio) anchors the collage; the other two overlap it.
+  const tallest = [...about.photos].sort((a, b) => b.h / b.w - a.h / a.w)[0]
+  expect(el.querySelector('.about__photo--anchor img').getAttribute('src')).toContain(tallest.src)
   expect(el.querySelectorAll('.about__photo--a, .about__photo--b')).toHaveLength(2)
   expect(el.textContent).toContain('hanna andraus')
   // Decorative ✹ in the copy is hidden from assistive tech.

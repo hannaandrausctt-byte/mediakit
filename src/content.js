@@ -161,7 +161,17 @@ function kit(v, path) {
     obj(b, p)
     str(b.name, `${p}.name`)
     optional(b.views, `${p}.views`, num)
-    optional(b.logo, `${p}.logo`, imageRef)
+    // Logo: a static file under public/ ({ file, w, h }) or a processed ImageRef.
+    optional(b.logo, `${p}.logo`, (l, lp) => {
+      if (l && typeof l === 'object' && 'file' in l) {
+        str(l.file, `${lp}.file`)
+        if (!/^logos\/[\w.-]+\.(svg|png|webp)$/.test(l.file)) fail(`${lp}.file`, 'must be logos/<name>.(svg|png|webp)')
+        num(l.w, `${lp}.w`, { positive: true })
+        num(l.h, `${lp}.h`, { positive: true })
+      } else {
+        imageRef(l, lp)
+      }
+    })
     // Brand engagement % is never displayed (spec §5.3), so it must not be stored either.
     if ('engagement' in b) fail(`${p}.engagement`, 'must not be present (views only)')
   })

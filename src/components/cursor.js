@@ -1,17 +1,19 @@
-// Custom cursor: a solid dot that sticks to the pointer (white +
-// mix-blend-mode: difference, so it reads on paper and on photos) and a ring
-// that eases behind it. Fine pointers only; touch devices keep nothing extra.
+// Custom cursor: one plain disc, white + mix-blend-mode: difference, so it
+// reads as ink on paper and inverts over photos and text. It follows the
+// pointer with a short eased lag. Fine pointers only; touch devices keep
+// nothing extra.
 //
 // States, driven by ONE delegated pointerover listener:
-//   default                 dot + small ring
-//   over a link / button    ring grows
-//   over [data-cursor="x"]  ring becomes a dark pill/circle labelled "x" + spinning ✹
-//   [data-cursor="hide"]    custom cursor hidden
-//   text fields, dialogs    custom cursor hidden; the native cursor takes over
-//                           (a modal <dialog> sits in the top layer, above any z-index)
-//   pointer down            squish
-//   pointer leaves window   hidden
-// Reduced motion: the ring snaps to the pointer and the ✹ does not spin.
+//   default                     small disc (~14px)
+//   over a link / button        disc grows (~44px)
+//   over img / video / [data-cursor]
+//                               disc grows more (~84px); no text, no glyph
+//   [data-cursor="hide"]        custom cursor hidden
+//   text fields, dialogs        custom cursor hidden; the native cursor takes over
+//                               (a modal <dialog> sits in the top layer, above any z-index)
+//   pointer down                slight shrink
+//   pointer leaves window       hidden
+// Reduced motion: the disc snaps to the pointer (no lag).
 // The element is aria-hidden, never focusable and pointer-events: none.
 import { gsap, prefersReducedMotion } from '../lib/motion.js'
 import '../styles/cursor.css'
@@ -22,28 +24,27 @@ const INTERACTIVE =
   'a[href], button, [role="button"], [role="link"], [role="tab"], summary, label[for], select, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="button"], input[type="submit"]'
 const TEXT_FIELD =
   'input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"]), textarea, [contenteditable]:not([contenteditable="false"])'
+const MEDIA = 'img, video, picture'
 
 let instance = null
 
-function stateFor(target) {
-  if (!(target instanceof Element)) return { mode: 'hidden' }
-  if (target.closest('dialog[open]')) return { mode: 'hidden' }
-  if (target.closest(TEXT_FIELD)) return { mode: 'hidden' }
+/** @returns {'hidden' | 'big' | 'link' | 'default'} */
+function modeFor(target) {
+  if (!(target instanceof Element)) return 'hidden'
+  if (target.closest('dialog[open]')) return 'hidden'
+  if (target.closest(TEXT_FIELD)) return 'hidden'
   const hinted = target.closest('[data-cursor]')
-  if (hinted) {
-    const label = hinted.getAttribute('data-cursor').trim()
-    if (label === 'hide') return { mode: 'hidden' }
-    if (label) return { mode: 'label', label }
-  }
-  if (target.closest(INTERACTIVE)) return { mode: 'link' }
-  return { mode: 'default' }
+  if (hinted) return hinted.getAttribute('data-cursor').trim() === 'hide' ? 'hidden' : 'big'
+  if (target.closest(MEDIA)) return 'big'
+  if (target.closest(INTERACTIVE)) return 'link'
+  return 'default'
 }
 
 /**
  * Mounts the custom cursor once. No-op (returns null) unless the primary
  * input is a fine, hovering pointer. Call directly, not through safeInit:
  * the cursor must also exist under reduced motion (it just stops easing).
- * @returns {{ el: HTMLElement, destroy: () => void } | null}
+ * @returns {{ el: HTMLElement, destroy: () => void, readonly mode: string } | null}
  */
 export function initCursor() {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return null
@@ -57,59 +58,46 @@ export function initCursor() {
   el.className = 'cursor is-hidden'
   el.setAttribute('data-custom-cursor', '')
   el.setAttribute('aria-hidden', 'true')
-  const ring = document.createElement('div')
-  ring.className = 'cursor__ring'
-  const body = document.createElement('div')
-  body.className = 'cursor__body'
-  const label = document.createElement('span')
-  label.className = 'cursor__label'
-  const star = document.createElement('span')
-  star.className = 'cursor__star spin'
-  star.textContent = '✹'
-  body.append(label, star)
-  ring.append(body)
-  const dot = document.createElement('div')
-  dot.className = 'cursor__dot'
-  el.append(ring, dot)
   document.body.append(el)
   root.classList.add('has-cursor')
 
-  gsap.set([ring, dot], { xPercent: -50, yPercent: -50, x: -100, y: -100 })
-  const dotX = gsap.quickSetter(dot, 'x', 'px')
-  const dotY = gsap.quickSetter(dot, 'y', 'px')
-  const ringX = reduced ? gsap.quickSetter(ring, 'x', 'px') : gsap.quickTo(ring, 'x', { duration: 0.35, ease: 'power3.out' })
-  const ringY = reduced ? gsap.quickSetter(ring, 'y', 'px') : gsap.quickTo(ring, 'y', { duration: 0.35, ease: 'power3.out' })
+  gsap.set(el, { xPercent: -50, yPercent: -50, x: -100, y: -100 })
+  const toX = reduced ? gsap.quickSetter(el, 'x', 'px') : gsap.quickTo(el, 'x', { duration: 0.25, ease: 'power3.out' })
+  const toY = reduced ? gsap.quickSetter(el, 'y', 'px') : gsap.quickTo(el, 'y', { duration: 0.25, ease: 'power3.out' })
 
   let seen = false
   let mode = 'default'
 
   const apply = (next) => {
-    mode = next.mode
+    mode = next
     el.classList.toggle('is-link', mode === 'link')
-    el.classList.toggle('is-label', mode === 'label')
+    el.classList.toggle('is-big', mode === 'big')
     el.classList.toggle('is-hidden', mode === 'hidden' || !seen)
-    if (mode === 'label') label.textContent = next.label
   }
 
+  const isPointer = (e) => !e.pointerType || e.pointerType === 'mouse' || e.pointerType === 'pen'
+
   const onMove = (e) => {
-    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return
+    if (!isPointer(e)) return
     const x = e.clientX
     const y = e.clientY
-    dotX(x)
-    dotY(y)
     if (!seen) {
-      // First sighting: place the ring without a fly-in from the corner.
+      // First sighting: place the disc without a fly-in from the corner.
       seen = true
-      gsap.set(ring, { x, y })
-      apply(stateFor(e.target))
+      gsap.set(el, { x, y })
+      if (!reduced) {
+        toX(x, x)
+        toY(y, y)
+      }
+      apply(modeFor(e.target))
     } else {
-      ringX(x)
-      ringY(y)
+      toX(x)
+      toY(y)
     }
   }
   const onOver = (e) => {
-    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return
-    apply(stateFor(e.target))
+    if (!isPointer(e)) return
+    apply(modeFor(e.target))
   }
   const onOut = (e) => {
     // relatedTarget null = the pointer left the document (or the window).
@@ -142,7 +130,7 @@ export function initCursor() {
     document.removeEventListener('pointerup', onUp, opts)
     document.removeEventListener('pointercancel', onUp, opts)
     window.removeEventListener('blur', onBlur)
-    gsap.killTweensOf([ring, dot])
+    gsap.killTweensOf(el)
     el.remove()
     root.classList.remove('has-cursor')
     instance = null

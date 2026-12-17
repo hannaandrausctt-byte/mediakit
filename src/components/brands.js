@@ -1,4 +1,4 @@
-// "marcas & cases": a row of brand wordmarks (logo when one exists) with views
+// "marcas & cases": a row of brand logos (text wordmark when none) with views
 // only — never an engagement % for brand reels — then the case card(s), lead
 // case Bahia FM with its highlight set big.
 // renderBrands() writes a static, fully visible row; animateBrands() turns it
@@ -19,16 +19,44 @@ function node(tag, className, text) {
 const filled = (v) => typeof v === 'string' && v.trim() !== ''
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v)
 
+// Logo file under public/ (e.g. "logos/bruska.svg"), resolved against BASE_URL
+// at call time (tests stub it). Each path segment is URL-encoded.
+const publicUrl = (file) =>
+  `${import.meta.env.BASE_URL}${file.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/')}`
+
+// Plain <img> for a brand logo file; CSS renders it in page ink and reveals
+// its own colours on hover (fine pointers).
+function logoImg(logo, name) {
+  const img = document.createElement('img')
+  img.className = 'brands__logo'
+  img.src = publicUrl(logo.file)
+  img.alt = name
+  if (isNum(logo.w) && isNum(logo.h)) {
+    img.setAttribute('width', String(logo.w))
+    img.setAttribute('height', String(logo.h))
+  }
+  img.setAttribute('loading', 'lazy')
+  img.setAttribute('decoding', 'async')
+  img.setAttribute('data-kind', /\.svg$/i.test(logo.file) ? 'svg' : 'raster')
+  return img
+}
+
 function brandEl(brand) {
+  const name = brand.name.trim()
   const li = node('li', 'brands__item')
-  li.setAttribute('data-brand', brand.name.trim())
+  li.setAttribute('data-brand', name)
   const mark = node('span', 'brands__mark')
-  if (brand.logo && typeof brand.logo === 'object') {
+  const logo = brand.logo && typeof brand.logo === 'object' ? brand.logo : null
+  if (logo && filled(logo.file)) {
     mark.classList.add('brands__mark--logo')
-    mark.append(imageEl({ ...brand.logo, alt: brand.logo.alt || brand.name.trim() }, { sizes: '(max-width: 700px) 50vw, 22vw' }))
+    mark.append(logoImg(logo, name))
+  } else if (logo && filled(logo.src)) {
+    // legacy: optimised derivative set in public/media/
+    mark.classList.add('brands__mark--logo')
+    mark.append(imageEl({ ...logo, alt: logo.alt || name }, { sizes: '(max-width: 700px) 50vw, 22vw' }))
   } else {
     mark.classList.add('display')
-    mark.textContent = brand.name.trim()
+    mark.textContent = name
   }
   li.append(mark)
   if (isNum(brand.views)) li.append(node('span', 'brands__views', `${formatCompact(brand.views)} visualizações`))
@@ -132,6 +160,17 @@ const MAX_BOOST = 900 // extra px/s right after a fast scroll
 // it up and sets its direction; it pauses off-screen, on hover and while a
 // child has focus. Under reduced motion this never runs: the row stays a
 // static, wrapping list.
+// Resolves once an <img> has loaded (or failed) and, where supported, decoded.
+function imageReady(img) {
+  const loaded = img.complete
+    ? Promise.resolve()
+    : new Promise((done) => {
+      img.addEventListener('load', done, { once: true })
+      img.addEventListener('error', done, { once: true })
+    })
+  return loaded.then(() => (typeof img.decode === 'function' ? img.decode().catch(() => {}) : undefined))
+}
+
 function marquee(el) {
   const wrap = el.querySelector('.brands')
   const track = wrap?.querySelector('.brands__track')
@@ -171,8 +210,14 @@ function marquee(el) {
     offset = ((offset % period) + period) % period
   }
   build()
-  // Wordmarks change width when the web font arrives: measure again.
-  document.fonts?.ready?.then(() => { lastWidth = -1; build() }).catch(() => {})
+  const remeasure = () => { lastWidth = -1; build() }
+  // Wordmarks change width when the web font arrives, logos when their
+  // images load: measure again after each.
+  document.fonts?.ready?.then(remeasure).catch(() => {})
+  const logos = originals.flatMap((li) => [...li.querySelectorAll('img')])
+  if (logos.length) {
+    Promise.all(logos.map(imageReady)).then(remeasure).catch(() => {})
+  }
 
   const setX = gsap.quickSetter(track, 'x', 'px')
   gsap.ticker.add((time, deltaTime) => {

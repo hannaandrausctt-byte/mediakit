@@ -706,15 +706,15 @@
       "photos": [
         {
           "src": "hanna-01",
-          "alt": "Hanna sorri com o cabelo ao vento numa selfie sob o beiral de uma casa, com coqueiros e a praia ao fundo",
-          "w": 1080,
-          "h": 1350
+          "alt": "Hanna de boné preto e camiseta branca faz uma selfie com meio sorriso, numa sala clara",
+          "w": 812,
+          "h": 1446
         },
         {
           "src": "hanna-02",
-          "alt": "Hanna de viseira branca e óculos escuros na cabeça faz uma selfie num barco, com saveiros e o casario do porto ao fundo",
-          "w": 1080,
-          "h": 1350
+          "alt": "Hanna sorri apoiando o rosto na mão, sentada à mesa de um restaurante à luz quente, com flores tropicais ao lado",
+          "w": 1440,
+          "h": 1920
         },
         {
           "src": "hanna-03",
@@ -874,10 +874,14 @@
         "views": 610000,
         "engagement": 0.101,
         "media": {
-          "src": "ig-creative-05",
-          "alt": "Artista de óculos escuros e casaco longo canta sob um facho de luz em meio à fumaça vermelha, foto com a moldura “Shot on iPhone 16 Pro Max”",
-          "w": 1136,
-          "h": 1520
+          "video": "loop-video-canva-04-v.mp4",
+          "poster": {
+            "src": "poster-video-canva-04-v",
+            "alt": "Artista de tranças no palco, com o braço erguido contra um telão de luz branca",
+            "w": 720,
+            "h": 1280
+          },
+          "alt": "Artista de tranças se apresenta no palco contra um telão de luz branca"
         }
       }
     ],
@@ -954,7 +958,12 @@
       },
       {
         "name": "SanarFlix",
-        "views": 9600
+        "views": 9600,
+        "logo": {
+          "file": "logos/sanarflix.svg",
+          "w": 80,
+          "h": 25
+        }
       }
     ],
     "cases": [

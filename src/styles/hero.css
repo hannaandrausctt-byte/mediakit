@@ -13,12 +13,20 @@
   min-height: 100svh;
   padding: clamp(5rem, 4rem + 4vw, 7.5rem) var(--gutter) var(--gutter);
   overflow: clip;
-  /* An own background: mix-blend-mode cannot blend with the canvas colour. */
   background: var(--bg);
+  /* Own stacking context: solid name (0) < strip (1, hollow copies inside). */
   isolation: isolate;
 }
 
-/* ---- name ---- */
+/* ---- name ----
+   - h1.hero__name: solid ink. Above the strip until hero.js has measured
+     (fallback: always readable), then below it (.hero--hollow), so photos
+     cover it and only the paper parts (and gaps between photos) show it.
+   - .hero__ghost: one hollow copy per photo card (clones too), clipped by the
+     card's overflow:hidden. hero.js sets --nx/--ny (translation) and --nl
+     (counter skew/rotation) on each card every frame so the copy lands
+     exactly on the h1. Stroke follows the photo: white on dark photos,
+     ink on light ones (data-tone, from the photo's luminance). */
 .hero__name {
   grid-area: name;
   position: relative;
@@ -30,20 +38,26 @@
   color: var(--fg);
   pointer-events: none;
 }
-/* Legibility over any photo. `mix-blend-mode: difference` measured 1.1–1.4:1
-   over the light/orange frames (mid-tones invert to themselves), so the name is
-   now solid ink with a paper-coloured cut-out edge: `paint-order: stroke fill`
-   draws the stroke first and the fill covers its inner half, leaving an outer
-   halo of ~0.02em (≈5 px at 1440 px, ≈2 px at 375 px). Ink on paper is ~16:1
-   and every glyph keeps a paper outline wherever the strip passes behind it,
-   dark concert shots included; the sticker-like edge keeps the ViV collage
-   feel. Browsers without paint-order draw the stroke centred, which only
-   thins the letters slightly. */
-.hero__name,
-.hero__char {
-  -webkit-text-stroke: 0.04em var(--bg);
-  paint-order: stroke fill;
+.hero--hollow h1.hero__name { z-index: 0; }
+.hero .hero__ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: auto;
+  width: var(--name-w, 100%);
+  color: transparent;
+  -webkit-text-stroke: clamp(1px, 0.12vw, 2.5px) #fff;
+  transform-origin: 0 0;
+  transform: translate(var(--nx, 0px), var(--ny, 0px)) var(--nl, scale(1));
+  visibility: hidden;
+  user-select: none;
 }
+.hero--hollow .hero__ghost { visibility: visible; }
+.hero .hero__item[data-tone='light'] .hero__ghost { -webkit-text-stroke-color: var(--fg); }
+/* Measuring pass (hero.js, synchronous): untransformed boxes. */
+.hero--measure .hero__strip,
+.hero--measure .hero__track { transform: none !important; }
+.hero--measure .hero__item { rotate: none !important; }
 .hero__word { display: block; white-space: nowrap; }
 .hero__word + .hero__word { text-align: right; }
 .hero__char { display: inline-block; }
@@ -58,6 +72,7 @@
   padding-block: 1.5rem; /* room for skew / rotated frames */
 }
 .hero__track {
+  position: relative;
   display: flex;
   gap: var(--strip-gap);
   width: max-content;
@@ -66,6 +81,7 @@
   list-style: none;
 }
 .hero__item {
+  position: relative;
   flex: none;
   height: var(--strip-h);
   aspect-ratio: 4 / 5;
@@ -164,4 +180,10 @@
   .hero__meta { margin-top: 2rem; }
   .hero__roles { font-size: clamp(2.1rem, 11vw, 3rem); }
   .hero__aside { text-align: left; font-size: var(--step-0); }
+}
+
+/* Print / PDF: static, so just the solid name above the photos. */
+@media print {
+  .hero .hero__ghost { display: none !important; }
+  .hero.hero--hollow h1.hero__name { z-index: 2; }
 }

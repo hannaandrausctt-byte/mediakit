@@ -203,6 +203,52 @@ test('brands: logo is used when present', () => {
   expect(img.getAttribute('src')).toMatch(/^\/mediakit\/media\/logo-bruska-/)
 })
 
+test('brands: logo file → <img> from public/ in place of the wordmark, views kept, no %', () => {
+  const el = mk()
+  renderBrands(el, [
+    { name: 'Bruska', views: 33700, logo: { file: 'logos/bruska.svg', w: 240, h: 80 } },
+    { name: 'Crimports', views: 19500, logo: { file: 'logos/crimports.png', w: 600, h: 200 } },
+    { name: 'Marca Nova', views: 1200 },
+  ], [])
+  const row = brandRow(el, 'Bruska')
+  const img = row.querySelector('img')
+  expect(img).not.toBeNull()
+  expect(img.getAttribute('src')).toBe('/mediakit/logos/bruska.svg')
+  expect(img.getAttribute('alt')).toBe('Bruska')
+  expect(img.getAttribute('width')).toBe('240')
+  expect(img.getAttribute('height')).toBe('80')
+  expect(img.getAttribute('loading')).toBe('lazy')
+  expect(img.getAttribute('decoding')).toBe('async')
+  expect(row.querySelector('.brands__mark').textContent).toBe('') // no text wordmark
+  expect(row.querySelector('.brands__mark').classList.contains('display')).toBe(false)
+  expect(row.textContent).toContain('33,7 mil visualizações')
+  expect(brandRow(el, 'Crimports').querySelector('img').getAttribute('src')).toBe('/mediakit/logos/crimports.png')
+  // fallback still renders a text wordmark
+  const plain = brandRow(el, 'Marca Nova')
+  expect(plain.querySelector('img')).toBeNull()
+  expect(plain.querySelector('.brands__mark').textContent).toBe('Marca Nova')
+  expect(el.querySelector('.brands').textContent).not.toContain('%')
+  expect(el.querySelectorAll('.brands__track > li').length).toBe(3)
+})
+
+test('brands: logos share one clamped height, render in ink and reveal colour on fine-pointer hover', () => {
+  const src = css('brands')
+  expect(src).toMatch(/--logo-h:\s*clamp\(2\.6rem,\s*1\.6rem \+ 3\.5vw,\s*5\.5rem\)/)
+  expect(src).toMatch(/\.brands__mark--logo img\s*{[^}]*filter:\s*grayscale\(1\)/)
+  expect(src).toMatch(/@media \(hover: hover\) and \(pointer: fine\)\s*{\s*\.brands__item:hover \.brands__mark--logo img/)
+})
+
+test('animateBrands: logo clones are decorative (empty alt), originals keep the brand name', () => {
+  const b = mk()
+  renderBrands(b, [
+    { name: 'Bruska', views: 33700, logo: { file: 'logos/bruska.svg', w: 240, h: 80 } },
+    { name: 'SanarFlix', views: 9600, logo: { file: 'logos/sanarflix.svg', w: 300, h: 80 } },
+  ], [])
+  animateBrands(b)
+  expect(b.querySelectorAll('[data-brand] img[alt="Bruska"]').length).toBe(1)
+  b.querySelectorAll('[data-clone] img').forEach((img) => expect(img.getAttribute('alt')).toBe(''))
+})
+
 /* ---------- audience ---------- */
 
 test('audience null: section and nav link removed', () => {

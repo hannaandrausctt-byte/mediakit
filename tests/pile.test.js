@@ -97,13 +97,39 @@ test('scatter positions stay within 0–100% before CSS clamping', () => {
   }
 })
 
-test('shuffle button moves the former first image to last', () => {
+const sameMembers = (a, b) => expect([...a].sort()).toEqual([...b].sort())
+
+test('shuffle button reorders every photo: new order, new top, nothing lost', () => {
   const el = mk()
   renderPile(el, pileImages)
+  const btn = el.querySelector('button[data-shuffle]')
+  for (let k = 0; k < 25; k++) {
+    const before = alts(el)
+    btn.click()
+    const after = alts(el)
+    expect(after).not.toEqual(before)
+    expect(after[0]).not.toBe(before[0])
+    // every original image still present exactly once
+    expect(after).toHaveLength(pileImages.length)
+    sameMembers(after, pileImages.map((i) => i.alt))
+    expect(new Set(after).size).toBe(after.length)
+    // z-order follows the new order
+    const z = [...el.querySelectorAll('.pile__item')].map((i) => Number(i.style.zIndex))
+    expect(z).toEqual([...z].sort((a, b) => b - a))
+  }
+  const live = el.querySelector('.pile__live')
+  expect(live.getAttribute('aria-live')).toBe('polite')
+  expect(live.classList.contains('sr-only')).toBe(true)
+  expect(live.textContent.trim()).toBe('fotos embaralhadas')
+})
+
+test('shuffle with two photos always swaps them', () => {
+  const el = mk()
+  renderPile(el, pileImages.slice(0, 2))
   el.querySelector('button[data-shuffle]').click()
-  expect(alts(el)).toEqual(['Foto dois', 'Foto três', 'Foto quatro', 'Foto um'])
+  expect(alts(el)).toEqual(['Foto dois', 'Foto um'])
   el.querySelector('button[data-shuffle]').click()
-  expect(alts(el)).toEqual(['Foto três', 'Foto quatro', 'Foto um', 'Foto dois'])
+  expect(alts(el)).toEqual(['Foto um', 'Foto dois'])
 })
 
 test('top photo is stacked above the others', () => {
@@ -139,9 +165,19 @@ test('reduced motion: initPile does not throw and leaves all images visible', ()
   expect(() => initPile(el)).not.toThrow()
   expect(el.querySelectorAll('img')).toHaveLength(4)
   expect(el.innerHTML).not.toMatch(/opacity:\s*0|visibility:\s*hidden|display:\s*none/)
-  // Shuffle still works without motion.
+  // Shuffle still reorders every photo, instantly, without motion.
+  const before = alts(el)
   el.querySelector('button[data-shuffle]').click()
-  expect(alts(el)[3]).toBe('Foto um')
+  const after = alts(el)
+  expect(after).not.toEqual(before)
+  expect(after[0]).not.toBe(before[0])
+  sameMembers(after, before)
+  expect(el.hasAttribute('data-shuffling')).toBe(false)
+  expect(el.querySelector('.pile__live').textContent.trim()).toBe('fotos embaralhadas')
+  // and again right away (nothing is animating)
+  const again = alts(el)
+  el.querySelector('button[data-shuffle]').click()
+  expect(alts(el)).not.toEqual(again)
 })
 
 test('pile with no images renders no stage and no stray text', () => {
@@ -158,8 +194,30 @@ test('with motion: initPile wires physics without hiding anything; shuffle still
   expect(el.classList.contains('pile--stack')).toBe(false)
   expect(el.querySelectorAll('img')).toHaveLength(4)
   expect(el.innerHTML).not.toMatch(/opacity:\s*0|visibility:\s*hidden|display:\s*none/)
-  el.querySelector('button[data-shuffle]').click()
-  expect(alts(el)[3]).toBe('Foto um')
+  const btn = el.querySelector('button[data-shuffle]')
+  const before = alts(el)
+  btn.click()
+  const after = alts(el)
+  expect(after).not.toEqual(before)
+  sameMembers(after, before)
+  // a second click mid-animation is ignored
+  expect(el.hasAttribute('data-shuffling')).toBe(true)
+  btn.click()
+  expect(alts(el)).toEqual(after)
+})
+
+test('stack layout: shuffle riffles every photo into a new order', () => {
+  stubMedia((q) => q.includes('max-width: 700px'))
+  const el = mk()
+  renderPile(el, pileImages)
+  initPile(el)
+  expect(el.classList.contains('pile--stack')).toBe(true)
+  const before = alts(el)
+  expect(() => el.querySelector('button[data-shuffle]').click()).not.toThrow()
+  const after = alts(el)
+  expect(after[0]).not.toBe(before[0])
+  sameMembers(after, before)
+  expect(el.querySelector('.pile__live').textContent.trim()).toBe('fotos embaralhadas')
 })
 
 test('narrow or touch screens get the stack layout, live across changes; mouse swipes work there', () => {

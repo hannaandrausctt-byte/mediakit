@@ -147,13 +147,15 @@ describe('initCursor', () => {
     expect(els[0].querySelector('a, button, [tabindex]')).toBeNull()
   })
 
-  test('states follow data-cursor / links via delegation', () => {
+  test('states follow data-cursor / media / links via delegation', () => {
     stubPointer(true)
     document.body.innerHTML = `
       <a href="#x" id="link">link</a>
       <div data-cursor="ver" id="row"><span id="inner">row</span></div>
       <div data-cursor="hide" id="hidden">x</div>
+      <figure><img id="photo" alt=""></figure>
       <input id="field" type="text">
+      <dialog open><button id="modal">ok</button></dialog>
       <p id="plain">text</p>`
     cursor = initCursor()
     const over = (id) => {
@@ -164,20 +166,46 @@ describe('initCursor', () => {
     const move = new Event('pointermove', { bubbles: true })
     Object.assign(move, { pointerType: 'mouse', clientX: 10, clientY: 10 })
     document.getElementById('plain').dispatchEvent(move)
+    const has = (c) => cursor.el.classList.contains(c)
 
     over('inner')
-    expect(cursor.el.classList.contains('is-label')).toBe(true)
-    expect(cursor.el.textContent).toContain('ver')
+    expect(has('is-big')).toBe(true)
+    expect(cursor.mode).toBe('big')
+    over('photo')
+    expect(has('is-big')).toBe(true)
     over('link')
-    expect(cursor.el.classList.contains('is-link')).toBe(true)
-    expect(cursor.el.classList.contains('is-label')).toBe(false)
+    expect(has('is-link')).toBe(true)
+    expect(has('is-big')).toBe(false)
     over('hidden')
-    expect(cursor.el.classList.contains('is-hidden')).toBe(true)
+    expect(has('is-hidden')).toBe(true)
     over('field')
-    expect(cursor.el.classList.contains('is-hidden')).toBe(true)
+    expect(has('is-hidden')).toBe(true)
+    over('modal')
+    expect(has('is-hidden')).toBe(true)
     over('plain')
-    expect(cursor.el.classList.contains('is-hidden')).toBe(false)
-    expect(cursor.el.classList.contains('is-link')).toBe(false)
+    expect(has('is-hidden')).toBe(false)
+    expect(has('is-link')).toBe(false)
+    expect(has('is-big')).toBe(false)
+  })
+
+  test('cursor is a plain disc: no text, no glyph, no children', () => {
+    stubPointer(true)
+    cursor = initCursor()
+    expect(cursor.el.textContent).toBe('')
+    expect(cursor.el.childElementCount).toBe(0)
+    const css = readFileSync('src/styles/cursor.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+    expect(css).toMatch(/\.cursor\s*{[^}]*mix-blend-mode:\s*difference/)
+    expect(css).toMatch(/\.cursor\s*{[^}]*pointer-events:\s*none/)
+  })
+
+  test('pointer down shrinks, pointer up restores', () => {
+    stubPointer(true)
+    cursor = initCursor()
+    const ev = (type) => Object.assign(new Event(type, { bubbles: true }), { pointerType: 'mouse' })
+    document.body.dispatchEvent(ev('pointerdown'))
+    expect(cursor.el.classList.contains('is-down')).toBe(true)
+    document.body.dispatchEvent(ev('pointerup'))
+    expect(cursor.el.classList.contains('is-down')).toBe(false)
   })
 
   test('destroy removes the element and the html class', () => {

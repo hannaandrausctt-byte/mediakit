@@ -2,11 +2,14 @@
 // (Jorge Riera). DOM order is stacking order: the FIRST item is on top.
 //
 // renderPile() writes the final, fully visible pile AND wires the essentials
-// that must work without motion: the "embaralhar ✹" button and the swipe
-// both send the top photo to the back (first child -> last child).
+// that must work without motion: the "embaralhar ✹" button reorders EVERY
+// photo at random (the top one always changes), and the swipe sends the top
+// photo to the back (first child -> last child).
 // initPile() is the optional motion layer (call through safeInit): Draggable +
-// inertia in the scattered layout, a fling animation when the pile is shuffled.
-// Under reduced motion it does nothing and CSS shows a static layout.
+// inertia in the scattered layout, a fling animation when the top photo is
+// swiped away, and the shuffle animation (scatter: every print flies to a new
+// spot; stack: a quick riffle). Under reduced motion it does nothing: the
+// shuffle reorders instantly and CSS shows a static layout.
 //
 // Two layouts, chosen by STACK_QUERY (kept in sync with pile.css):
 //   stack   — touch or narrow screens: one centred stack, swipe to shuffle,
@@ -65,25 +68,42 @@ function captionEl(camera) {
   return cap
 }
 
+/** Loose grid the scatter is laid on: 2–4 columns. */
+function gridFor(n) {
+  const cols = Math.min(4, Math.max(2, Math.ceil(n / 2)))
+  return { cols, rows: Math.ceil(n / cols) }
+}
+
+/**
+ * Scatter spot for the i-th print: the cell centre of a loose grid (odd rows
+ * nudged sideways) plus jitter, so photos overlap but none hides another
+ * completely. pile.css clamps --x/--y so every print stays inside the stage.
+ */
+function scatterSpot(i, cols, rows, rand) {
+  const col = i % cols
+  const row = Math.floor(i / cols)
+  return {
+    x: round(((col + 0.5) / cols) * 100 + (row % 2 ? 5 : -5) + (rand() - 0.5) * 8),
+    y: round(((row + 0.5) / rows) * 100 + (rand() - 0.5) * 10),
+    r: round((rand() - 0.5) * 18),
+  }
+}
+
+function setSpot(li, { x, y, r }) {
+  li.style.setProperty('--x', `${x}%`)
+  li.style.setProperty('--y', `${y}%`)
+  li.style.setProperty('--r', `${r}deg`)
+  li.dataset.r = String(r)
+}
+
 function itemEl(ref, i, cols, rows, rand) {
   const li = node('li', 'pile__item')
   li.dataset.cursor = 'arrasta'
-  // Scatter: cell centres of a loose grid (odd rows nudged sideways) plus
-  // jitter, so photos overlap but none hides another completely. pile.css
-  // clamps these so every print stays inside the stage.
-  // Stack: centred with a little jitter (--jx, --jy).
-  const col = i % cols
-  const row = Math.floor(i / cols)
-  const x = ((col + 0.5) / cols) * 100 + (row % 2 ? 5 : -5) + (rand() - 0.5) * 8
-  const y = ((row + 0.5) / rows) * 100 + (rand() - 0.5) * 10
-  const r = (rand() - 0.5) * 18
-  li.style.setProperty('--x', `${round(x)}%`)
-  li.style.setProperty('--y', `${round(y)}%`)
-  li.style.setProperty('--r', `${round(r)}deg`)
+  // Scatter: see scatterSpot. Stack: centred with a little jitter (--jx, --jy).
+  setSpot(li, scatterSpot(i, cols, rows, rand))
   li.style.setProperty('--jx', `${round((rand() - 0.5) * 26)}px`)
   li.style.setProperty('--jy', `${round((rand() - 0.5) * 22)}px`)
   if (ref.w && ref.h) li.style.setProperty('--ar', String(round(ref.h / ref.w, 3)))
-  li.dataset.r = String(round(r))
 
   const fig = node('figure', 'pile__photo poster')
   const pic = imageEl(ref, { sizes: SIZES })
@@ -107,13 +127,64 @@ function restack(stage) {
   })
 }
 
+// While initPile animates a shuffle it sets data-shuffling on the section;
+// new shuffles and swipes are ignored until the prints have settled.
+const busy = (el) => el.hasAttribute('data-shuffling')
+
 /**
- * Sends the top photo to the back. Synchronous; motion (if any) is layered on
- * by initPile through the `pile:shuffle` event.
+ * Fisher–Yates over a copy of `items`. With 2+ items the first one always
+ * changes (so the order always differs from the old one).
+ * @template T
+ * @param {T[]} items
+ * @param {() => number} [rand]
+ * @returns {T[]}
+ */
+function shuffledOrder(items, rand = Math.random) {
+  const a = [...items]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  if (a.length > 1 && a[0] === items[0]) {
+    const j = 1 + Math.floor(rand() * (a.length - 1))
+    ;[a[0], a[j]] = [a[j], a[0]]
+  }
+  return a
+}
+
+function announce(el, text) {
+  const live = el.querySelector('.pile__live')
+  if (!live) return
+  // The same text twice in a row is not re-announced: alternate a trailing
+  // no-break space so every shuffle is spoken.
+  live.textContent = live.textContent === text ? `${text}\u00a0` : text
+}
+
+/**
+ * Reorders EVERY photo at random. Synchronous (DOM order = stacking order);
+ * motion (if any) is layered on by initPile through `pile:shuffleall`, whose
+ * detail carries the previous order.
+ * @param {HTMLElement} el pile section
+ */
+function shuffleAll(el) {
+  if (busy(el)) return
+  const stage = el.querySelector('.pile__stage')
+  const before = stage ? [...stage.children] : []
+  if (before.length < 2) return
+  stage.append(...shuffledOrder(before))
+  restack(stage)
+  announce(el, 'fotos embaralhadas')
+  el.dispatchEvent(new CustomEvent('pile:shuffleall', { detail: { before } }))
+}
+
+/**
+ * Sends the top photo to the back (swipe). Synchronous; motion (if any) is
+ * layered on by initPile through the `pile:shuffle` event.
  * @param {HTMLElement} el pile section
  * @param {number} [dir] -1 = flung left, 1 = flung right
  */
 function shuffle(el, dir = 1) {
+  if (busy(el)) return
   const stage = el.querySelector('.pile__stage')
   const top = stage?.firstElementChild
   if (!top || stage.children.length < 2) return
@@ -173,8 +244,7 @@ export function renderPile(el, images) {
   const stage = node('ul', 'pile__stage')
   stage.setAttribute('role', 'list')
   stage.setAttribute('aria-label', 'pilha de fotos')
-  const cols = Math.min(4, Math.max(2, Math.ceil(list.length / 2)))
-  const rows = Math.ceil(list.length / cols)
+  const { cols, rows } = gridFor(list.length)
   const rand = seeded(list.length * 7919 + 17)
   list.forEach((ref, i) => stage.append(itemEl(ref, i, cols, rows, rand)))
   restack(stage)
@@ -191,7 +261,7 @@ export function renderPile(el, images) {
     btn.append(g)
     btn.type = 'button'
     btn.setAttribute('data-shuffle', '')
-    btn.addEventListener('click', () => shuffle(el, 1))
+    btn.addEventListener('click', () => shuffleAll(el))
     el.append(btn)
     wireSwipe(el, stage)
   }
@@ -214,6 +284,72 @@ function flingIn(item, dir) {
   )
 }
 
+const num = (item, prop) => Number(gsap.getProperty(item, prop)) || 0
+
+/**
+ * Scatter: every print lifts, flies to a new random spot (new --x/--y/--r,
+ * clamped inside the stage by pile.css) and settles. FLIP: the layout box
+ * jumps to the new spot at once and a GSAP offset carries the print there.
+ * @param {HTMLElement[]} items new order (first = top)
+ */
+function scatterShuffle(items, done) {
+  const n = items.length
+  const { cols, rows } = gridFor(n)
+  // read, then write, then read again: two layouts instead of one per print
+  const from = items.map((item) => ({
+    x: item.offsetLeft + num(item, 'x'),
+    y: item.offsetTop + num(item, 'y'),
+    r: num(item, 'rotation'),
+  }))
+  const spots = items.map((item, k) => {
+    const s = scatterSpot(k, cols, rows, Math.random)
+    setSpot(item, s)
+    return s
+  })
+  const each = Math.min(0.045, 0.2 / Math.max(1, n - 1))
+  const tl = gsap.timeline({ onComplete: done, onInterrupt: done })
+  items.forEach((item, k) => {
+    const f = from[k]
+    gsap.set(item, { x: f.x - item.offsetLeft, y: f.y - item.offsetTop, rotation: f.r })
+    const at = k * each
+    tl.to(item, { scale: 1.08, duration: 0.2, ease: 'power2.out' }, at)
+      .to(item, { x: 0, y: 0, duration: 0.6, ease: 'power3.inOut' }, at)
+      .to(item, { rotation: spots[k].r, duration: 0.62, ease: 'back.out(1.8)' }, at)
+      .to(item, { scale: 1, duration: 0.3, ease: 'power2.inOut' }, at + 0.38)
+  })
+}
+
+/**
+ * Stack: a quick riffle — the prints fan out sideways under the OLD stacking,
+ * then close back into the centred stack in the new order (new top visible).
+ * @param {HTMLElement} stage
+ * @param {HTMLElement[]} before previous order
+ */
+function riffle(stage, before, done) {
+  const n = before.length
+  before.forEach((item, i) => { item.style.zIndex = String(n - i) })
+  const items = [...stage.children]
+  const reach = Math.min(90, (stage.clientWidth || 320) * 0.22)
+  const out = Math.min(0.02, 0.12 / Math.max(1, n - 1))
+  const back = Math.min(0.03, 0.15 / Math.max(1, n - 1))
+  const tl = gsap.timeline({ onComplete: done, onInterrupt: done })
+  before.forEach((item, i) => {
+    const side = i % 2 ? 1 : -1
+    tl.to(item, {
+      x: side * reach * (0.5 + Math.random() * 0.5),
+      y: -4 - Math.random() * 8,
+      rotation: baseRotation(item) + side * (5 + Math.random() * 7),
+      duration: 0.26,
+      ease: 'power2.out',
+    }, i * out)
+  })
+  const close = 0.26 + (n - 1) * out + 0.04
+  tl.call(() => restack(stage), null, close)
+  items.forEach((item, k) => {
+    tl.to(item, { x: 0, y: 0, rotation: baseRotation(item), duration: 0.42, ease: 'back.out(1.6)' }, close + k * back)
+  })
+}
+
 /** Adds physics. Call through safeInit. @param {HTMLElement} el */
 export function initPile(el) {
   if (prefersReducedMotion()) return
@@ -231,9 +367,35 @@ export function initPile(el) {
     if (item) flingIn(item, dir || 1)
   })
 
+  // Shuffle everything: the DOM is already in its new order; animate it.
+  el.addEventListener('pile:shuffleall', (e) => {
+    const before = e.detail?.before ?? items
+    if (dropIn) {
+      // a print still waiting to drop in must not keep its lifted offset
+      dropIn.scrollTrigger?.kill()
+      dropIn.progress(1).kill()
+      dropIn = null
+    }
+    const now = [...stage.children]
+    gsap.killTweensOf(now)
+    el.setAttribute('data-shuffling', '')
+    let finished = false
+    let safety = 0
+    const done = () => {
+      if (finished) return
+      finished = true
+      clearTimeout(safety)
+      el.removeAttribute('data-shuffling')
+    }
+    // never leave the button dead if a tween is killed mid-flight
+    safety = setTimeout(done, 2000)
+    if (el.classList.contains('pile--stack')) riffle(stage, before, done)
+    else scatterShuffle(now, done)
+  })
+
   // Drop in: photos land on the table one by one (from visible, slightly
   // lifted state — nothing starts hidden).
-  gsap.from(items, {
+  let dropIn = gsap.from(items, {
     y: -40,
     scale: 1.08,
     duration: 0.9,

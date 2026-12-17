@@ -1,8 +1,10 @@
 /* Custom cursor (cursor.js). Only mounted for fine, hovering pointers; the
    page sets html.has-cursor while it is active.
-   .cursor is a plain wrapper on purpose: no position, opacity, transform or
-   z-index on it, so it creates no stacking context and the two fixed children
-   can mix-blend with the page itself (a stacking context would isolate them). */
+   One fixed disc, white + mix-blend-mode: difference: ink on paper, inverted
+   over photos and text. It is drawn at its largest size (84px) and scaled
+   DOWN for the small states, so edges stay crisp at every size. GSAP owns
+   `transform` (x/y); the size lives in the separate `scale` property so CSS
+   can transition it without fighting GSAP. */
 
 html.has-cursor,
 html.has-cursor * { cursor: none !important; }
@@ -17,96 +19,38 @@ html.has-cursor :is(
 html.has-cursor dialog[open] { cursor: auto !important; }
 html.has-cursor dialog[open] * { cursor: revert !important; }
 
-.cursor__ring,
-.cursor__dot {
+.cursor {
+  --size: 84px;
+  --s: calc(14 / 84);   /* default: ~14px */
+  --press: 1;
   position: fixed;
   top: 0;
   left: 0;
   z-index: 9999;
-  pointer-events: none;
-  will-change: transform;
-  transition: opacity 0.2s var(--ease);
-}
-
-/* Dot: white + difference = ink on paper, inverted on photos. */
-.cursor__dot {
-  width: 8px;
-  height: 8px;
+  width: var(--size);
+  height: var(--size);
   border-radius: 50%;
   background: #fff;
   mix-blend-mode: difference;
-  transition: opacity 0.2s var(--ease), scale 0.25s var(--ease);
-}
-
-/* Ring: a zero-size anchor moved by GSAP; .cursor__body is centred on it. */
-.cursor__ring {
-  width: 0;
-  height: 0;
-  mix-blend-mode: difference;
-}
-.cursor__body {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.1rem;
-  width: 34px;
-  height: 34px;
-  border: 1.5px solid #fff;
-  border-radius: 999px;
-  background: transparent;
-  translate: -50% -50%;
+  pointer-events: none;
+  will-change: transform;
+  scale: calc(var(--s) * var(--press));
   transition:
-    width 0.35s var(--ease),
-    height 0.35s var(--ease),
-    background-color 0.25s var(--ease),
-    border-color 0.25s var(--ease),
-    scale 0.2s var(--ease);
+    scale 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s var(--ease);
 }
-.cursor__label,
-.cursor__star {
-  opacity: 0;
-  transition: opacity 0.15s var(--ease);
-}
-.cursor__label {
-  font-family: var(--font-text);
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  text-transform: lowercase;
-  white-space: nowrap;
-  color: var(--bg);
-}
-.cursor__star {
-  font-size: 0.7rem;
-  line-height: 1;
-  color: var(--accent);
-}
-.cursor__star.spin { animation-duration: 4s; }
 
-/* Links / buttons: the ring grows. */
-.cursor.is-link .cursor__body { width: 58px; height: 58px; }
-.cursor.is-link .cursor__dot { scale: 0.6; }
+/* Links / buttons: ~44px. */
+.cursor.is-link { --s: calc(44 / 84); }
+/* Images, videos, [data-cursor]: full 84px disc. */
+.cursor.is-big { --s: 1; }
 
-/* [data-cursor="label"]: solid ink disc with the label and a spinning ✹. */
-.cursor.is-label .cursor__ring { mix-blend-mode: normal; }
-.cursor.is-label .cursor__body {
-  width: 84px;
-  height: 84px;
-  background: var(--fg);
-  border-color: var(--fg);
-}
-.cursor.is-label .cursor__label,
-.cursor.is-label .cursor__star { opacity: 1; transition-delay: 0.1s; }
-.cursor.is-label .cursor__dot { scale: 0; }
-
-/* Pointer down: squish. */
-.cursor.is-down .cursor__body { scale: 0.82 0.72; }
-.cursor.is-down .cursor__dot { scale: 0.5; }
+/* Pointer down: slight shrink. */
+.cursor.is-down { --press: 0.8; }
 
 /* Hidden (left the window, text fields, dialogs, data-cursor="hide"). */
-.cursor.is-hidden .cursor__ring,
-.cursor.is-hidden .cursor__dot { opacity: 0; }
+.cursor.is-hidden { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { transition: opacity 0.2s linear; }
+}

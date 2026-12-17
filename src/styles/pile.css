@@ -107,6 +107,14 @@
 /* --accent-ink keeps the light label above 4.5:1 */
 .pile__shuffle:hover { background: var(--accent-ink); }
 .pile__shuffle:active { transform: scale(0.96); }
+/* the glyph turns while a shuffle animates (data-shuffling is only ever set
+   by the motion layer, so never under reduced motion) */
+.pile__shuffle > span {
+  display: inline-block;
+  transition: rotate 0.8s var(--ease);
+}
+.pile[data-shuffling] .pile__shuffle { cursor: progress; }
+.pile[data-shuffling] .pile__shuffle > span { rotate: 180deg; }
 
 /* ---- touch or narrow: one centred stack, button below ---- */
 @media (pointer: coarse), (max-width: 700px) {

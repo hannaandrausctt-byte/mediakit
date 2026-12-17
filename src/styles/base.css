@@ -86,47 +86,54 @@ button { font: inherit; color: inherit; }
 .section__label::before { content: '✹ '; color: var(--accent); }
 
 .nav {
+  --nav-font: clamp(0.95rem, 0.88rem + 0.3vw, 1.15rem); /* 0.95rem @375 to 1.15rem @1440 */
   position: fixed;
   inset: 0.75rem var(--gutter) auto;
   z-index: 50;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   pointer-events: none;
 }
-.nav__links { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+.nav__links { display: flex; gap: 0.55rem; flex-wrap: wrap; justify-content: flex-end; }
 .nav__pill {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  min-height: 2.25rem;
-  padding: 0.35rem 0.9rem;
+  gap: 0.35em;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.2rem;
   border-radius: var(--radius);
   background: rgb(244 242 238 / 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  font-size: 0.85rem;
+  font-size: var(--nav-font);
   font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
   text-decoration: none;
   transition: background 0.25s var(--ease), color 0.25s var(--ease);
 }
 .nav__pill:hover { background: var(--fg); color: var(--bg); }
 .nav__pill--accent { background: var(--fg); color: var(--bg); }
 .nav__name { letter-spacing: -0.01em; }
-/* After 80 px of scroll (initNav): tighter pills, solid background. Nothing hides. */
+/* After 80 px of scroll (initNav): slightly tighter pills, solid background.
+   Nothing hides and the type keeps its size (never below 0.95rem). */
 .nav { transition: inset 0.35s var(--ease); }
 .nav__pill { transition: background 0.25s var(--ease), color 0.25s var(--ease), min-height 0.35s var(--ease), padding 0.35s var(--ease), box-shadow 0.35s var(--ease); }
 .nav--compact { inset-block-start: 0.5rem; }
 .nav--compact .nav__pill {
-  min-height: 2rem;
-  padding: 0.25rem 0.8rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 1.05rem;
   background: var(--bg);
   box-shadow: 0 1px 0 rgb(0 0 0 / 0.05), 0 8px 24px -14px rgb(0 0 0 / 0.35);
 }
 .nav--compact .nav__pill:hover,
 .nav--compact .nav__pill--accent { background: var(--fg); color: var(--bg); }
-@media (max-width: 560px) {
+/* Narrow screens: only the name + the accent pill, so the larger pills stay on
+   one row (the kit's five pills would wrap into the hero name below ~760px). */
+@media (max-width: 760px) {
   .nav__links .nav__pill:not(.nav__pill--accent) { display: none; }
 }
 

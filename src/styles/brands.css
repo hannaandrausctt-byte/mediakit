@@ -1,4 +1,4 @@
-/* "marcas & cases" — wordmark row (static and wrapping by default, a drifting
+/* "marcas & cases" — brand row (logos, text wordmark fallback) (static and wrapping by default, a drifting
    marquee once animateBrands() runs) + the lead case: tag, title, big
    highlight, body, media grid. */
 
@@ -52,12 +52,39 @@
   line-height: 0.88;
   white-space: nowrap;
 }
-.brands__mark--logo { display: block; height: var(--step-5); }
+/* Logos: one optical height for every brand, monochrome page ink so brand
+   colours never clash; their own colours come back on hover (fine pointers). */
+.brands { --logo-h: clamp(2.6rem, 1.6rem + 3.5vw, 5.5rem); }
+.brands__mark--logo {
+  display: flex;
+  align-items: center;
+  height: var(--logo-h);
+  line-height: 0;
+}
 .brands__mark--logo :is(picture, img) {
+  display: block;
   width: auto;
   height: 100%;
-  max-width: none;
+  max-width: 22rem;
   object-fit: contain;
+  object-position: left center;
+}
+.brands__mark--logo img {
+  filter: grayscale(1) contrast(1.1) brightness(0.2);
+  opacity: 0.9;
+  transition: filter 0.45s var(--ease), opacity 0.45s var(--ease);
+}
+.brands__mark--logo img[data-kind='svg'] { filter: grayscale(1) contrast(1) brightness(0); }
+/* the ✹ sits on the logo's centre line */
+.brands__item:has(.brands__mark--logo)::after {
+  top: calc(var(--logo-h) / 2);
+  translate: 0 -50%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .brands__item:hover .brands__mark--logo img {
+    filter: grayscale(0) contrast(1) brightness(1);
+    opacity: 1;
+  }
 }
 .brands__views {
   font-size: var(--step-0);

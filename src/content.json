@@ -950,11 +950,21 @@
     "brands": [
       {
         "name": "Bruska",
-        "views": 33700
+        "views": 33700,
+        "logo": {
+          "file": "logos/bruska.png",
+          "w": 572,
+          "h": 162
+        }
       },
       {
         "name": "Crimports",
-        "views": 19500
+        "views": 19500,
+        "logo": {
+          "file": "logos/crimports.png",
+          "w": 354,
+          "h": 213
+        }
       },
       {
         "name": "SanarFlix",

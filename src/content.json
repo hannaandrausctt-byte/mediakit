@@ -1,0 +1,885 @@
+{
+  "portfolio": {
+    "hero": {
+      "title": "Hanna Andraus",
+      "roles": "fotógrafa + storymaker",
+      "line": "cobertura de shows e eventos",
+      "base": "",
+      "strip": [
+        {
+          "src": "placeholder-01",
+          "alt": "Artista no palco sob luz vermelha e fumaça",
+          "w": 1600,
+          "h": 2000,
+          "camera": "Shot on ZV-E10 SONY"
+        },
+        {
+          "src": "placeholder-02",
+          "alt": "Rapper segurando o microfone com a plateia ao fundo",
+          "w": 1600,
+          "h": 2000,
+          "camera": "Shot on ZV-E10 SONY"
+        },
+        {
+          "src": "placeholder-03",
+          "alt": "Plateia com as mãos para o alto diante do palco iluminado",
+          "w": 2000,
+          "h": 1333,
+          "camera": "Shot on ZV-E10 SONY"
+        },
+        {
+          "src": "placeholder-04",
+          "alt": "Cantora de olhos fechados em contraluz azul",
+          "w": 1600,
+          "h": 2000,
+          "camera": "Shot on iPhone 16 Pro Max"
+        },
+        {
+          "src": "placeholder-05",
+          "alt": "Banda inteira no palco vista do fundo da pista",
+          "w": 2000,
+          "h": 1333,
+          "camera": "Shot on ZV-E10 SONY"
+        },
+        {
+          "src": "placeholder-06",
+          "alt": "Artista pulando no palco com estrobo branco",
+          "w": 1600,
+          "h": 2000,
+          "camera": "Shot on iPhone 16 Pro Max"
+        }
+      ]
+    },
+    "categories": [
+      {
+        "id": "cobertura-de-shows",
+        "group": "Fotografia",
+        "name": "Cobertura de shows",
+        "projects": [
+          {
+            "id": "pipa",
+            "name": "PIPA",
+            "year": 2026,
+            "cover": {
+              "src": "placeholder-07",
+              "alt": "Artista do PIPA no palco sob luz vermelha",
+              "w": 1600,
+              "h": 2000,
+              "camera": "Shot on ZV-E10 SONY"
+            },
+            "media": [
+              {
+                "src": "placeholder-08",
+                "alt": "Vocalista cantando de perto no microfone, luz vermelha",
+                "w": 1600,
+                "h": 2000,
+                "camera": "Shot on ZV-E10 SONY"
+              },
+              {
+                "src": "placeholder-09",
+                "alt": "Palco do PIPA tomado de fumaça com a plateia em silhueta",
+                "w": 2000,
+                "h": 1333,
+                "camera": "Shot on ZV-E10 SONY"
+              },
+              {
+                "src": "placeholder-10",
+                "alt": "Detalhe das mãos do artista no microfone",
+                "w": 1600,
+                "h": 2000,
+                "camera": "Shot on iPhone 16 Pro Max"
+              }
+            ]
+          },
+          {
+            "id": "bk-c-e-r",
+            "name": "BK — C & R",
+            "year": 2026,
+            "cover": {
+              "src": "placeholder-11",
+              "alt": "BK no palco com fumaça e luz dourada",
+              "w": 1600,
+              "h": 2000,
+              "camera": "Shot on ZV-E10 SONY"
+            },
+            "media": [
+              {
+                "src": "placeholder-12",
+                "alt": "BK de perfil cantando com o punho erguido",
+                "w": 1600,
+                "h": 2000,
+                "camera": "Shot on ZV-E10 SONY"
+              },
+              {
+                "src": "placeholder-13",
+                "alt": "Plateia cantando junto na frente do palco do BK",
+                "w": 2000,
+                "h": 1333,
+                "camera": "Shot on ZV-E10 SONY"
+              }
+            ]
+          },
+          {
+            "id": "veigh",
+            "name": "VEIGH",
+            "cover": {
+              "src": "placeholder-14",
+              "alt": "Veigh no palco sob luz roxa",
+              "w": 1600,
+              "h": 2000,
+              "camera": "Shot on iPhone 16 Pro Max"
+            },
+            "media": [
+              {
+                "src": "placeholder-15",
+                "alt": "Veigh apontando para a plateia",
+                "w": 1600,
+                "h": 2000,
+                "camera": "Shot on iPhone 16 Pro Max"
+              },
+              {
+                "src": "placeholder-16",
+                "alt": "Show do Veigh visto do alto com luzes cruzando o palco",
+                "w": 2000,
+                "h": 1333,
+                "camera": "Shot on ZV-E10 SONY"
+              },
+              {
+                "src": "placeholder-17",
+                "alt": "Veigh rindo entre uma música e outra",
+                "w": 1600,
+                "h": 2000,
+                "camera": "Shot on ZV-E10 SONY"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cobertura-de-eventos",
+        "group": "Fotografia",
+        "name": "Cobertura de eventos",
+        "projects": [
+          {
+            "id": "fragmentos",
+            "name": "FRAGMENTOS",
+            "year": 2026,
+            "cover": {
+              "src": "placeholder-18",
+              "alt": "Convidados dançando na festa FRAGMENTOS sob luz rosa",
+              "w": 1600,
+              "h": 2000,
+              "camera": "Shot on ZV-E10 SONY"
+            },
+            "media": [
+              {
+                "src": "placeholder-19",
+                "alt": "Pista cheia da FRAGMENTOS vista do palco",
+                "w": 2000,
+                "h": 1333,
+                "camera": "Shot on ZV-E10 SONY"
+              },
+              {
+                "src": "placeholder-20",
+                "alt": "DJ concentrado na cabine com fumaça ao redor",
+                "w": 1600,
+                "h": 2000,
+                "camera": "Shot on ZV-E10 SONY"
+              },
+              {
+                "src": "placeholder-21",
+                "alt": "Amigas se abraçando e rindo na pista",
+                "w": 1600,
+                "h": 2000,
+                "camera": "Shot on iPhone 16 Pro Max"
+              }
+            ]
+          },
+          {
+            "id": "fhit",
+            "name": "FHIT",
+            "cover": {
+              "src": "placeholder-22",
+              "alt": "Público reunido no evento FHIT ao pôr do sol",
+              "w": 2000,
+              "h": 1333,
+              "camera": "Shot on ZV-E10 SONY"
+            },
+            "media": [
+              {
+                "src": "placeholder-23",
+                "alt": "Convidada posando com look colorido no FHIT",
+                "w": 1600,
+                "h": 2000,
+                "camera": "Shot on iPhone 16 Pro Max"
+              },
+              {
+                "src": "placeholder-24",
+                "alt": "Palco do FHIT com telão e plateia",
+                "w": 2000,
+                "h": 1333,
+                "camera": "Shot on ZV-E10 SONY"
+              }
+            ]
+          },
+          {
+            "id": "chamuska",
+            "name": "CHAMUSKA",
+            "year": 2025,
+            "cover": {
+              "src": "placeholder-25",
+              "alt": "Artista da CHAMUSKA no palco sob luz laranja",
+              "w": 1600,
+              "h": 2000,
+              "camera": "Shot on ZV-E10 SONY"
+            },
+            "media": [
+              {
+                "src": "placeholder-26",
+                "alt": "Roda de dança no meio da pista da CHAMUSKA",
+                "w": 2000,
+                "h": 1333,
+                "camera": "Shot on ZV-E10 SONY"
+              },
+              {
+                "src": "placeholder-27",
+                "alt": "Retrato de convidado com glitter no rosto",
+                "w": 1600,
+                "h": 2000,
+                "camera": "Shot on iPhone 16 Pro Max"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "corporativo",
+        "group": "Fotografia",
+        "name": "Corporativo",
+        "projects": [
+          {
+            "id": "retratos-de-equipe",
+            "name": "Retratos de equipe",
+            "year": 2026,
+            "cover": {
+              "src": "placeholder-28",
+              "alt": "Retrato de profissional sorrindo em fundo neutro",
+              "w": 1600,
+              "h": 2000
+            },
+            "media": [
+              {
+                "src": "placeholder-29",
+                "alt": "Retrato de mulher de blazer em luz natural de janela",
+                "w": 1600,
+                "h": 2000
+              },
+              {
+                "src": "placeholder-30",
+                "alt": "Equipe reunida rindo em volta de uma mesa",
+                "w": 2000,
+                "h": 1333
+              }
+            ]
+          },
+          {
+            "id": "lancamento-de-marca",
+            "name": "Lançamento de marca",
+            "year": 2025,
+            "cover": {
+              "src": "placeholder-31",
+              "alt": "Palestrante falando para o público em evento de lançamento",
+              "w": 2000,
+              "h": 1333
+            },
+            "media": [
+              {
+                "src": "placeholder-32",
+                "alt": "Convidados conversando no coquetel de lançamento",
+                "w": 2000,
+                "h": 1333
+              },
+              {
+                "src": "placeholder-33",
+                "alt": "Detalhe do produto exposto no balcão do evento",
+                "w": 1600,
+                "h": 2000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "editorial",
+        "group": "Fotografia",
+        "name": "Editorial",
+        "projects": [
+          {
+            "id": "verao-em-salvador",
+            "name": "Verão em Salvador",
+            "year": 2026,
+            "cover": {
+              "src": "placeholder-34",
+              "alt": "Modelo na praia em Salvador na luz dourada do fim de tarde",
+              "w": 1600,
+              "h": 2000
+            },
+            "media": [
+              {
+                "src": "placeholder-35",
+                "alt": "Modelo de vestido estampado no Pelourinho",
+                "w": 1600,
+                "h": 2000
+              },
+              {
+                "src": "placeholder-36",
+                "alt": "Mar de Salvador com modelo de costas olhando o horizonte",
+                "w": 2000,
+                "h": 1333
+              },
+              {
+                "src": "placeholder-37",
+                "alt": "Close de rosto com brincos dourados e sol no rosto",
+                "w": 1600,
+                "h": 2000
+              }
+            ]
+          },
+          {
+            "id": "borogodo",
+            "name": "Borogodó",
+            "year": 2025,
+            "cover": {
+              "src": "placeholder-38",
+              "alt": "Retrato de modelo com turbante colorido em fundo amarelo",
+              "w": 1600,
+              "h": 2000
+            },
+            "media": [
+              {
+                "src": "placeholder-39",
+                "alt": "Modelo dançando com saia rodada em movimento",
+                "w": 1600,
+                "h": 2000
+              },
+              {
+                "src": "placeholder-40",
+                "alt": "Duas modelos sentadas em escadaria colorida",
+                "w": 2000,
+                "h": 1333
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aftermovies",
+        "group": "Vídeo",
+        "name": "Aftermovies",
+        "projects": [
+          {
+            "id": "aftermovie-carnaval-salvador",
+            "name": "Carnaval de Salvador",
+            "year": 2026,
+            "cover": {
+              "src": "placeholder-41",
+              "alt": "Trio elétrico cercado de foliões no Carnaval de Salvador",
+              "w": 1080,
+              "h": 1920
+            },
+            "media": [
+              {
+                "video": "placeholder-video-01.mp4",
+                "poster": {
+                  "src": "placeholder-42",
+                  "alt": "Foliões pulando atrás do trio elétrico",
+                  "w": 1080,
+                  "h": 1920
+                },
+                "alt": "Aftermovie do Carnaval de Salvador: trio, multidão e confete"
+              }
+            ]
+          },
+          {
+            "id": "aftermovie-chamuska",
+            "name": "CHAMUSKA",
+            "year": 2025,
+            "cover": {
+              "src": "placeholder-43",
+              "alt": "Pista da CHAMUSKA lotada sob luz laranja",
+              "w": 1080,
+              "h": 1920
+            },
+            "media": [
+              {
+                "video": "placeholder-video-02.mp4",
+                "poster": {
+                  "src": "placeholder-44",
+                  "alt": "Público dançando na CHAMUSKA",
+                  "w": 1080,
+                  "h": 1920
+                },
+                "alt": "Aftermovie da CHAMUSKA: chegada, pista e show"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "criacao-de-conteudo",
+        "group": "Vídeo",
+        "name": "Criação de conteúdo",
+        "projects": [
+          {
+            "id": "fotos-em-show-com-o-celular",
+            "name": "Fotos em show com o celular",
+            "year": 2026,
+            "cover": {
+              "src": "placeholder-45",
+              "alt": "Hanna fotografando um show com o celular erguido",
+              "w": 1080,
+              "h": 1920
+            },
+            "media": [
+              {
+                "video": "placeholder-video-03.mp4",
+                "poster": {
+                  "src": "placeholder-46",
+                  "alt": "Celular registrando o palco no meio da plateia",
+                  "w": 1080,
+                  "h": 1920
+                },
+                "alt": "Reel com dicas de como fotografar shows com o celular"
+              }
+            ]
+          },
+          {
+            "id": "playlists-e-looks",
+            "name": "Playlists & looks",
+            "year": 2026,
+            "cover": {
+              "src": "placeholder-47",
+              "alt": "Hanna mostrando o look do dia em frente ao espelho",
+              "w": 1080,
+              "h": 1920
+            },
+            "media": [
+              {
+                "video": "placeholder-video-04.mp4",
+                "poster": {
+                  "src": "placeholder-48",
+                  "alt": "Hanna girando para mostrar o look",
+                  "w": 1080,
+                  "h": 1920
+                },
+                "alt": "Reel de look para show com trilha da playlist da semana"
+              },
+              {
+                "video": "placeholder-video-05.mp4",
+                "poster": {
+                  "src": "placeholder-49",
+                  "alt": "Mãos espalhando discos de vinil sobre a mesa",
+                  "w": 1080,
+                  "h": 1920
+                },
+                "alt": "Reel de playlist com capas de discos na mesa"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "edicao-de-conteudo",
+        "group": "Vídeo",
+        "name": "Edição de conteúdo",
+        "projects": [
+          {
+            "id": "edicao-bahia-fm",
+            "name": "Bahia FM",
+            "year": 2026,
+            "cover": {
+              "src": "placeholder-50",
+              "alt": "Locutores da Bahia FM no estúdio da rádio",
+              "w": 1080,
+              "h": 1920
+            },
+            "media": [
+              {
+                "video": "placeholder-video-06.mp4",
+                "poster": {
+                  "src": "placeholder-51",
+                  "alt": "Bastidores do estúdio da Bahia FM",
+                  "w": 1080,
+                  "h": 1920
+                },
+                "alt": "Corte vertical editado para as redes da Bahia FM"
+              }
+            ]
+          },
+          {
+            "id": "cortes-para-artistas",
+            "name": "Cortes para artistas",
+            "cover": {
+              "src": "placeholder-52",
+              "alt": "Artista no camarim antes de subir ao palco",
+              "w": 1080,
+              "h": 1920
+            },
+            "media": [
+              {
+                "video": "placeholder-video-07.mp4",
+                "poster": {
+                  "src": "placeholder-53",
+                  "alt": "Artista entrando no palco sob aplausos",
+                  "w": 1080,
+                  "h": 1920
+                },
+                "alt": "Corte de show editado no ritmo da música para o Instagram do artista"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "pile": [
+      {
+        "src": "placeholder-54",
+        "alt": "Hanna rindo na praia com o mar ao fundo",
+        "w": 1600,
+        "h": 2000
+      },
+      {
+        "src": "placeholder-55",
+        "alt": "Amigos sentados na areia ao pôr do sol em Salvador",
+        "w": 2000,
+        "h": 1333
+      },
+      {
+        "src": "placeholder-56",
+        "alt": "Retrato de mulher com tranças em luz dourada",
+        "w": 1600,
+        "h": 2000,
+        "camera": "Shot on iPhone 16 Pro Max"
+      },
+      {
+        "src": "placeholder-57",
+        "alt": "Hanna de óculos escuros em rua colorida do Rio Vermelho",
+        "w": 1600,
+        "h": 2000
+      },
+      {
+        "src": "placeholder-58",
+        "alt": "Mesa de bar com cerveja gelada e acarajé",
+        "w": 2000,
+        "h": 1333
+      },
+      {
+        "src": "placeholder-59",
+        "alt": "Retrato de rapaz sorrindo com o mar azul atrás",
+        "w": 1600,
+        "h": 2000,
+        "camera": "Shot on iPhone 16 Pro Max"
+      },
+      {
+        "src": "placeholder-60",
+        "alt": "Look completo com saia estampada no meio da festa",
+        "w": 1600,
+        "h": 2000
+      },
+      {
+        "src": "placeholder-61",
+        "alt": "Céu de fim de tarde sobre o Farol da Barra",
+        "w": 2000,
+        "h": 1333
+      }
+    ],
+    "about": {
+      "heading": "oi, prazer! :)",
+      "paragraphs": [
+        "O audiovisual é uma forma de interpretar a cultura. Antes de existir uma campanha, existe um comportamento — e é nesse encontro entre pesquisa, estratégia e sensibilidade estética que meu trabalho acontece.",
+        "Desenvolvo projetos que unem audiovisual, conteúdo e branding para transformar referências culturais em narrativas que conectam pessoas e marcas.",
+        "Minha trajetória passa pela fotografia, comunicação, produção cultural e estratégia de conteúdo. O que conecta tudo isso é a vontade de traduzir ideias, movimentos e histórias em experiências que façam sentido. ✹"
+      ],
+      "photo": {
+        "src": "placeholder-62",
+        "alt": "Hanna Andraus sorrindo com a câmera na mão",
+        "w": 1600,
+        "h": 2000
+      }
+    },
+    "contact": {
+      "email": "andrauzfoto@gmail.com",
+      "instagram": [
+        "creativeandraus"
+      ],
+      "cta": "vamos criar?"
+    }
+  },
+  "kit": {
+    "hero": {
+      "title": "Hanna Andraus",
+      "roles": "creator · música, lifestyle & fotografia",
+      "images": [
+        {
+          "src": "placeholder-63",
+          "alt": "Hanna Andraus sorrindo na praia em luz dourada",
+          "w": 1600,
+          "h": 2000
+        },
+        {
+          "src": "placeholder-64",
+          "alt": "Hanna dançando no meio do público de um show",
+          "w": 1600,
+          "h": 2000,
+          "camera": "Shot on iPhone 16 Pro Max"
+        },
+        {
+          "src": "placeholder-65",
+          "alt": "Hanna e amigas brindando em festa ao ar livre",
+          "w": 2000,
+          "h": 1333
+        },
+        {
+          "src": "placeholder-66",
+          "alt": "Hanna com a câmera no rosto fotografando o palco",
+          "w": 1600,
+          "h": 2000,
+          "camera": "Shot on ZV-E10 SONY"
+        }
+      ]
+    },
+    "intro": "Mais do que criar vídeos, utilizo o conteúdo como uma ferramenta de pesquisa e experimentação. ✹",
+    "stats": {
+      "asOf": "dez/2026",
+      "headline": [
+        {
+          "value": 0.117,
+          "kind": "percent",
+          "label": "de engajamento sobre visualizações"
+        },
+        {
+          "value": 0.052,
+          "kind": "percent",
+          "label": "de engajamento sobre seguidores"
+        },
+        {
+          "value": 155238,
+          "kind": "compact",
+          "label": "contas alcançadas em 30 dias"
+        }
+      ],
+      "supporting": [
+        {
+          "value": 6402,
+          "kind": "integer",
+          "label": "seguidores"
+        },
+        {
+          "value": 360585,
+          "kind": "compact",
+          "label": "visualizações em 30 dias"
+        },
+        {
+          "value": 1350473,
+          "kind": "compact",
+          "label": "visualizações em 90 dias"
+        },
+        {
+          "value": 0.647,
+          "kind": "percent",
+          "label": "das visualizações vêm de não seguidores"
+        }
+      ],
+      "growth": [
+        {
+          "value": 0.31,
+          "kind": "growth",
+          "label": "seguidores"
+        },
+        {
+          "value": 0.58,
+          "kind": "growth",
+          "label": "alcance"
+        },
+        {
+          "value": 0.62,
+          "kind": "growth",
+          "label": "visualizações"
+        }
+      ]
+    },
+    "reels": [
+      {
+        "title": "2ZDinizz — \"faz um love song pra mim?\"",
+        "views": 317000,
+        "engagement": 0.24,
+        "media": {
+          "video": "placeholder-video-08.mp4",
+          "poster": {
+            "src": "placeholder-67",
+            "alt": "Hanna cantando junto com o celular na mão",
+            "w": 1080,
+            "h": 1920
+          },
+          "alt": "Reel com a música \"faz um love song pra mim?\" de 2ZDinizz"
+        }
+      },
+      {
+        "title": "Febre90s",
+        "views": 171000,
+        "engagement": 0.182,
+        "media": {
+          "video": "placeholder-video-09.mp4",
+          "poster": {
+            "src": "placeholder-68",
+            "alt": "Pista da Febre90s com luzes coloridas",
+            "w": 1080,
+            "h": 1920
+          },
+          "alt": "Reel da festa Febre90s com hits dos anos 90"
+        }
+      },
+      {
+        "title": "Jorge Ben e alienígenas",
+        "views": 161000,
+        "engagement": 0.162,
+        "media": {
+          "video": "placeholder-video-10.mp4",
+          "poster": {
+            "src": "placeholder-69",
+            "alt": "Capa de disco do Jorge Ben sobre fundo estrelado",
+            "w": 1080,
+            "h": 1920
+          },
+          "alt": "Reel sobre Jorge Ben e alienígenas"
+        }
+      },
+      {
+        "title": "Fotos em show com o celular",
+        "views": 610000,
+        "engagement": 0.101,
+        "media": {
+          "video": "placeholder-video-11.mp4",
+          "poster": {
+            "src": "placeholder-70",
+            "alt": "Celular erguido fotografando o palco",
+            "w": 1080,
+            "h": 1920
+          },
+          "alt": "Reel ensinando a fotografar shows com o celular"
+        }
+      }
+    ],
+    "audience": null,
+    "formats": [
+      {
+        "name": "Publi em reels/feed",
+        "description": "Roteiro, gravação e edição com a minha cara — a marca entra na história, não no intervalo.",
+        "media": {
+          "video": "placeholder-video-12.mp4",
+          "poster": {
+            "src": "placeholder-71",
+            "alt": "Hanna segurando um produto e sorrindo para a câmera",
+            "w": 1080,
+            "h": 1920
+          },
+          "alt": "Exemplo de publi em reels gravada por Hanna"
+        }
+      },
+      {
+        "name": "Stories",
+        "description": "Sequências leves e espontâneas, do jeitinho que a minha audiência já acompanha todo dia.",
+        "media": {
+          "src": "placeholder-72",
+          "alt": "Story de Hanna mostrando um produto no dia a dia",
+          "w": 1080,
+          "h": 1920
+        }
+      },
+      {
+        "name": "Cobertura de evento",
+        "description": "Foto e vídeo em tempo real: bastidores, palco e público, com entregas rápidas para as redes.",
+        "media": {
+          "src": "placeholder-73",
+          "alt": "Hanna fotografando o palco durante um evento",
+          "w": 2000,
+          "h": 1333,
+          "camera": "Shot on ZV-E10 SONY"
+        }
+      },
+      {
+        "name": "UGC",
+        "description": "Conteúdo pronto para os canais da marca, com olhar de criadora e acabamento de fotógrafa.",
+        "media": {
+          "video": "placeholder-video-13.mp4",
+          "poster": {
+            "src": "placeholder-74",
+            "alt": "Mãos abrindo uma caixa de produto sobre a mesa",
+            "w": 1080,
+            "h": 1920
+          },
+          "alt": "Vídeo UGC de unboxing gravado por Hanna"
+        }
+      },
+      {
+        "name": "Fotografia de produto/campanha",
+        "description": "Direção e fotografia para campanha, do conceito à imagem final — com cor, luz e borogodó.",
+        "media": {
+          "src": "placeholder-75",
+          "alt": "Produto fotografado com luz dourada e sombras de folhas",
+          "w": 1600,
+          "h": 2000
+        }
+      }
+    ],
+    "formatsNote": "valores sob consulta",
+    "brands": [
+      {
+        "name": "Bruska",
+        "views": 33700
+      },
+      {
+        "name": "Crimports",
+        "views": 19500
+      },
+      {
+        "name": "SanarFlix",
+        "views": 9600
+      }
+    ],
+    "cases": [
+      {
+        "title": "Bahia FM — Carnaval de Salvador 2026",
+        "body": "Na Bahia FM, crio e executo estratégias de conteúdo para uma das maiores rádios da Bahia: coberturas em tempo real, planejamento editorial e produção audiovisual. No Carnaval de Salvador 2026 participei do planejamento, da produção de conteúdo em tempo real e do fluxo de entregas — e depois montei o relatório estratégico de performance.",
+        "highlight": "9 mi+ pessoas alcançadas",
+        "media": [
+          {
+            "video": "placeholder-video-14.mp4",
+            "poster": {
+              "src": "placeholder-76",
+              "alt": "Trio elétrico da Bahia FM no circuito do Carnaval",
+              "w": 1080,
+              "h": 1920
+            },
+            "alt": "Cobertura em tempo real da Bahia FM no Carnaval de Salvador"
+          },
+          {
+            "src": "placeholder-77",
+            "alt": "Multidão no circuito Barra-Ondina durante o Carnaval de Salvador",
+            "w": 2000,
+            "h": 1333,
+            "camera": "Shot on ZV-E10 SONY"
+          }
+        ]
+      }
+    ],
+    "contact": {
+      "email": "hannaandrausctt@gmail.com",
+      "instagram": [
+        "hannaandraus",
+        "creativeandraus"
+      ],
+      "cta": "bora criar junto?"
+    }
+  }
+}

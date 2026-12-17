@@ -81,6 +81,18 @@ button { font: inherit; color: inherit; }
 .nav__pill:hover { background: var(--fg); color: var(--bg); }
 .nav__pill--accent { background: var(--fg); color: var(--bg); }
 .nav__name { letter-spacing: -0.01em; }
+/* After 80 px of scroll (initNav): tighter pills, solid background. Nothing hides. */
+.nav { transition: inset 0.35s var(--ease); }
+.nav__pill { transition: background 0.25s var(--ease), color 0.25s var(--ease), min-height 0.35s var(--ease), padding 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.nav--compact { inset-block-start: 0.5rem; }
+.nav--compact .nav__pill {
+  min-height: 2rem;
+  padding: 0.25rem 0.8rem;
+  background: var(--bg);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.05), 0 8px 24px -14px rgb(0 0 0 / 0.35);
+}
+.nav--compact .nav__pill:hover,
+.nav--compact .nav__pill--accent { background: var(--fg); color: var(--bg); }
 @media (max-width: 560px) {
   .nav__links .nav__pill:not(.nav__pill--accent) { display: none; }
 }

@@ -7,46 +7,65 @@
       "base": "",
       "strip": [
         {
-          "src": "placeholder-01",
-          "alt": "Artista no palco sob luz vermelha e fumaça",
-          "w": 1600,
-          "h": 2000,
-          "camera": "Shot on ZV-E10 SONY"
-        },
-        {
-          "src": "placeholder-02",
-          "alt": "Rapper segurando o microfone com a plateia ao fundo",
-          "w": 1600,
-          "h": 2000,
-          "camera": "Shot on ZV-E10 SONY"
-        },
-        {
-          "src": "placeholder-03",
-          "alt": "Plateia com as mãos para o alto diante do palco iluminado",
-          "w": 2000,
-          "h": 1333,
-          "camera": "Shot on ZV-E10 SONY"
-        },
-        {
-          "src": "placeholder-04",
-          "alt": "Cantora de olhos fechados em contraluz azul",
-          "w": 1600,
-          "h": 2000,
+          "src": "show-03",
+          "alt": "Artista de óculos escuros e casaco longo canta envolto em fumaça vermelha",
+          "w": 600,
+          "h": 800,
           "camera": "Shot on iPhone 16 Pro Max"
         },
         {
-          "src": "placeholder-05",
-          "alt": "Banda inteira no palco vista do fundo da pista",
-          "w": 2000,
-          "h": 1333,
-          "camera": "Shot on ZV-E10 SONY"
+          "src": "show-07",
+          "alt": "Artista sem camisa, de dreads, canta inclinado para trás sob holofotes, em preto e branco",
+          "w": 533,
+          "h": 800
         },
         {
-          "src": "placeholder-06",
-          "alt": "Artista pulando no palco com estrobo branco",
-          "w": 1600,
-          "h": 2000,
-          "camera": "Shot on iPhone 16 Pro Max"
+          "src": "show-05",
+          "alt": "Rapper de óculos e camisa estampada canta sob feixes de luz verde",
+          "w": 639,
+          "h": 799
+        },
+        {
+          "src": "ig-creative-03",
+          "alt": "Cantora de top branco canta com o cabelo em movimento sob luz vermelha",
+          "w": 1080,
+          "h": 1440
+        },
+        {
+          "src": "show-08",
+          "alt": "Artista sob estrelas de luz diante de um telão azul",
+          "w": 533,
+          "h": 800
+        },
+        {
+          "src": "show-04",
+          "alt": "Silhueta de artista com o braço erguido contra fundo branco estourado",
+          "w": 581,
+          "h": 799
+        },
+        {
+          "src": "show-11",
+          "alt": "Cantor de boné, óculos escuros e jaqueta de couro canta com microfone vermelho",
+          "w": 639,
+          "h": 799
+        },
+        {
+          "src": "show-12",
+          "alt": "Músico de boné toca piano e canta sob holofotes",
+          "w": 639,
+          "h": 799
+        },
+        {
+          "src": "show-02",
+          "alt": "Cantor de boné e jaqueta xadrez canta sentado numa poltrona, em preto e branco",
+          "w": 533,
+          "h": 800
+        },
+        {
+          "src": "ig-creative-04",
+          "alt": "Cantor de regata ergue o braço com um copo na mão em meio à fumaça branca",
+          "w": 1168,
+          "h": 1557
         }
       ]
     },
@@ -61,33 +80,36 @@
             "name": "PIPA",
             "year": 2026,
             "cover": {
-              "src": "placeholder-07",
-              "alt": "Artista do PIPA no palco sob luz vermelha",
-              "w": 1600,
-              "h": 2000,
-              "camera": "Shot on ZV-E10 SONY"
+              "src": "show-03",
+              "alt": "Artista de óculos escuros e casaco longo canta envolto em fumaça vermelha",
+              "w": 600,
+              "h": 800,
+              "camera": "Shot on iPhone 16 Pro Max"
             },
             "media": [
               {
-                "src": "placeholder-08",
-                "alt": "Vocalista cantando de perto no microfone, luz vermelha",
-                "w": 1600,
-                "h": 2000,
-                "camera": "Shot on ZV-E10 SONY"
+                "src": "show-01",
+                "alt": "Rapper de boné, óculos escuros e correntes no pescoço segura o microfone no palco escuro",
+                "w": 533,
+                "h": 800
               },
               {
-                "src": "placeholder-09",
-                "alt": "Palco do PIPA tomado de fumaça com a plateia em silhueta",
-                "w": 2000,
-                "h": 1333,
-                "camera": "Shot on ZV-E10 SONY"
+                "src": "show-06",
+                "alt": "Cantor de camiseta branca canta em meio à fumaça, com o público ao redor",
+                "w": 639,
+                "h": 799
               },
               {
-                "src": "placeholder-10",
-                "alt": "Detalhe das mãos do artista no microfone",
-                "w": 1600,
-                "h": 2000,
-                "camera": "Shot on iPhone 16 Pro Max"
+                "src": "show-10",
+                "alt": "DJ de óculos escuros e camisa vermelha de futebol na cabine, emoldurado por luz azul",
+                "w": 639,
+                "h": 799
+              },
+              {
+                "src": "ig-creative-01",
+                "alt": "Cantor de branco se apresenta sob luz vermelha, com banda e público ao redor do palco",
+                "w": 1217,
+                "h": 2160
               }
             ]
           },
@@ -96,26 +118,35 @@
             "name": "BK — C & R",
             "year": 2026,
             "cover": {
-              "src": "placeholder-11",
-              "alt": "BK no palco com fumaça e luz dourada",
-              "w": 1600,
-              "h": 2000,
-              "camera": "Shot on ZV-E10 SONY"
+              "src": "show-07",
+              "alt": "Artista sem camisa, de dreads, canta inclinado para trás sob holofotes, em preto e branco",
+              "w": 533,
+              "h": 800
             },
             "media": [
               {
-                "src": "placeholder-12",
-                "alt": "BK de perfil cantando com o punho erguido",
-                "w": 1600,
-                "h": 2000,
-                "camera": "Shot on ZV-E10 SONY"
+                "src": "show-02",
+                "alt": "Cantor de boné e jaqueta xadrez canta sentado numa poltrona, em preto e branco",
+                "w": 533,
+                "h": 800
               },
               {
-                "src": "placeholder-13",
-                "alt": "Plateia cantando junto na frente do palco do BK",
-                "w": 2000,
-                "h": 1333,
-                "camera": "Shot on ZV-E10 SONY"
+                "src": "show-04",
+                "alt": "Silhueta de artista com o braço erguido contra fundo branco estourado",
+                "w": 581,
+                "h": 799
+              },
+              {
+                "src": "ig-creative-04",
+                "alt": "Cantor de regata ergue o braço com um copo na mão em meio à fumaça branca",
+                "w": 1168,
+                "h": 1557
+              },
+              {
+                "src": "show-09",
+                "alt": "Rapper de óculos escuros canta diante de labaredas de fogo no telão",
+                "w": 599,
+                "h": 799
               }
             ]
           },
@@ -123,33 +154,41 @@
             "id": "veigh",
             "name": "VEIGH",
             "cover": {
-              "src": "placeholder-14",
-              "alt": "Veigh no palco sob luz roxa",
-              "w": 1600,
-              "h": 2000,
-              "camera": "Shot on iPhone 16 Pro Max"
+              "src": "show-05",
+              "alt": "Rapper de óculos e camisa estampada canta sob feixes de luz verde",
+              "w": 639,
+              "h": 799
             },
             "media": [
               {
-                "src": "placeholder-15",
-                "alt": "Veigh apontando para a plateia",
-                "w": 1600,
-                "h": 2000,
-                "camera": "Shot on iPhone 16 Pro Max"
+                "src": "show-08",
+                "alt": "Artista sob estrelas de luz diante de um telão azul",
+                "w": 533,
+                "h": 800
               },
               {
-                "src": "placeholder-16",
-                "alt": "Show do Veigh visto do alto com luzes cruzando o palco",
-                "w": 2000,
-                "h": 1333,
-                "camera": "Shot on ZV-E10 SONY"
+                "src": "show-11",
+                "alt": "Cantor de boné, óculos escuros e jaqueta de couro canta com microfone vermelho",
+                "w": 639,
+                "h": 799
               },
               {
-                "src": "placeholder-17",
-                "alt": "Veigh rindo entre uma música e outra",
-                "w": 1600,
-                "h": 2000,
-                "camera": "Shot on ZV-E10 SONY"
+                "src": "ig-creative-03",
+                "alt": "Cantora de top branco canta com o cabelo em movimento sob luz vermelha",
+                "w": 1080,
+                "h": 1440
+              },
+              {
+                "src": "ig-creative-02",
+                "alt": "Rapper de óculos escuros e colete preto canta diante de fundo azul em espiral",
+                "w": 1080,
+                "h": 1440
+              },
+              {
+                "src": "show-12",
+                "alt": "Músico de boné toca piano e canta sob holofotes",
+                "w": 639,
+                "h": 799
               }
             ]
           }
@@ -165,33 +204,29 @@
             "name": "FRAGMENTOS",
             "year": 2026,
             "cover": {
-              "src": "placeholder-18",
-              "alt": "Convidados dançando na festa FRAGMENTOS sob luz rosa",
-              "w": 1600,
-              "h": 2000,
-              "camera": "Shot on ZV-E10 SONY"
+              "src": "evento-07",
+              "alt": "Três amigas posam juntas na pista da festa",
+              "w": 533,
+              "h": 800
             },
             "media": [
               {
-                "src": "placeholder-19",
-                "alt": "Pista cheia da FRAGMENTOS vista do palco",
-                "w": 2000,
-                "h": 1333,
-                "camera": "Shot on ZV-E10 SONY"
+                "src": "evento-09",
+                "alt": "Três amigas sorriem abraçadas, de drink na mão, na festa",
+                "w": 533,
+                "h": 800
               },
               {
-                "src": "placeholder-20",
-                "alt": "DJ concentrado na cabine com fumaça ao redor",
-                "w": 1600,
-                "h": 2000,
-                "camera": "Shot on ZV-E10 SONY"
+                "src": "evento-12",
+                "alt": "Quatro amigas posam lado a lado numa festa",
+                "w": 640,
+                "h": 800
               },
               {
-                "src": "placeholder-21",
-                "alt": "Amigas se abraçando e rindo na pista",
-                "w": 1600,
-                "h": 2000,
-                "camera": "Shot on iPhone 16 Pro Max"
+                "src": "evento-04",
+                "alt": "Grupo de amigos posa fazendo gestos com as mãos no meio da festa",
+                "w": 533,
+                "h": 800
               }
             ]
           },
@@ -199,26 +234,35 @@
             "id": "fhit",
             "name": "FHIT",
             "cover": {
-              "src": "placeholder-22",
-              "alt": "Público reunido no evento FHIT ao pôr do sol",
-              "w": 2000,
-              "h": 1333,
-              "camera": "Shot on ZV-E10 SONY"
+              "src": "evento-05",
+              "alt": "Convidada de blusa vermelha sorri erguendo uma lata numa espreguiçadeira à beira-mar",
+              "w": 533,
+              "h": 800
             },
             "media": [
               {
-                "src": "placeholder-23",
-                "alt": "Convidada posando com look colorido no FHIT",
-                "w": 1600,
-                "h": 2000,
-                "camera": "Shot on iPhone 16 Pro Max"
+                "src": "evento-11",
+                "alt": "Duas mulheres conversam na varanda com o mar ao fundo no fim de tarde",
+                "w": 639,
+                "h": 799
               },
               {
-                "src": "placeholder-24",
-                "alt": "Palco do FHIT com telão e plateia",
-                "w": 2000,
-                "h": 1333,
-                "camera": "Shot on ZV-E10 SONY"
+                "src": "evento-01",
+                "alt": "Mãos fotografam com o celular uma convidada diante do painel laranja e azul do evento",
+                "w": 1066,
+                "h": 1599
+              },
+              {
+                "src": "evento-03",
+                "alt": "Convidado de camisa roxa de beisebol posa com uma caneca diante de painel azul e amarelo",
+                "w": 533,
+                "h": 800
+              },
+              {
+                "src": "evento-06",
+                "alt": "Mão pega uma lata de energético rosa numa geladeira cheia",
+                "w": 639,
+                "h": 799
               }
             ]
           },
@@ -227,26 +271,29 @@
             "name": "CHAMUSKA",
             "year": 2025,
             "cover": {
-              "src": "placeholder-25",
-              "alt": "Artista da CHAMUSKA no palco sob luz laranja",
-              "w": 1600,
-              "h": 2000,
-              "camera": "Shot on ZV-E10 SONY"
+              "src": "ig-creative-06",
+              "alt": "Rapaz de cabelo descolorido e óculos escuros dança com uma lata de cerveja na pista",
+              "w": 1440,
+              "h": 1800
             },
             "media": [
               {
-                "src": "placeholder-26",
-                "alt": "Roda de dança no meio da pista da CHAMUSKA",
-                "w": 2000,
-                "h": 1333,
-                "camera": "Shot on ZV-E10 SONY"
+                "src": "evento-02",
+                "alt": "Dois homens se cumprimentam sorrindo nos bastidores",
+                "w": 510,
+                "h": 799
               },
               {
-                "src": "placeholder-27",
-                "alt": "Retrato de convidado com glitter no rosto",
-                "w": 1600,
-                "h": 2000,
-                "camera": "Shot on iPhone 16 Pro Max"
+                "src": "evento-10",
+                "alt": "Rapazes dançam e um deles equilibra um copo de bebida na cabeça",
+                "w": 533,
+                "h": 800
+              },
+              {
+                "src": "evento-08",
+                "alt": "Convidada loira sorri para a câmera na pista, com luz azul ao fundo",
+                "w": 533,
+                "h": 800
               }
             ]
           }
@@ -262,23 +309,41 @@
             "name": "Retratos de equipe",
             "year": 2026,
             "cover": {
-              "src": "placeholder-28",
-              "alt": "Retrato de profissional sorrindo em fundo neutro",
-              "w": 1600,
-              "h": 2000
+              "src": "corporativo-03",
+              "alt": "Personal trainer sorri de camiseta preta com logomarca em fundo claro",
+              "w": 969,
+              "h": 1599
             },
             "media": [
               {
-                "src": "placeholder-29",
-                "alt": "Retrato de mulher de blazer em luz natural de janela",
-                "w": 1600,
-                "h": 2000
+                "src": "corporativo-01",
+                "alt": "Mulher de óculos e blazer sorri segurando duas velas faísca",
+                "w": 533,
+                "h": 800
               },
               {
-                "src": "placeholder-30",
-                "alt": "Equipe reunida rindo em volta de uma mesa",
-                "w": 2000,
-                "h": 1333
+                "src": "corporativo-04",
+                "alt": "Mulher de colete claro ri sentada em estúdio de fundo neutro",
+                "w": 533,
+                "h": 800
+              },
+              {
+                "src": "corporativo-08",
+                "alt": "Mulher de blusa preta de gola alta sorri apoiada num cubo branco",
+                "w": 533,
+                "h": 800
+              },
+              {
+                "src": "corporativo-10",
+                "alt": "Mulher de suéter bege de gola alta sorri com a mão no rosto",
+                "w": 533,
+                "h": 800
+              },
+              {
+                "src": "corporativo-11",
+                "alt": "Mulher de conjunto branco sorri sentada numa cadeira preta",
+                "w": 533,
+                "h": 800
               }
             ]
           },
@@ -287,23 +352,41 @@
             "name": "Lançamento de marca",
             "year": 2025,
             "cover": {
-              "src": "placeholder-31",
-              "alt": "Palestrante falando para o público em evento de lançamento",
-              "w": 2000,
-              "h": 1333
+              "src": "corporativo-06",
+              "alt": "Retrato de mulher de cabelo black power e regata preta em fundo cinza",
+              "w": 533,
+              "h": 800
             },
             "media": [
               {
-                "src": "placeholder-32",
-                "alt": "Convidados conversando no coquetel de lançamento",
-                "w": 2000,
-                "h": 1333
+                "src": "corporativo-02",
+                "alt": "Retrato de perfil de mulher de blusa preta em fundo cinza",
+                "w": 608,
+                "h": 799
               },
               {
-                "src": "placeholder-33",
-                "alt": "Detalhe do produto exposto no balcão do evento",
-                "w": 1600,
-                "h": 2000
+                "src": "corporativo-05",
+                "alt": "Mulher sorri de olhos fechados com as mãos unidas junto ao rosto, em preto e branco",
+                "w": 548,
+                "h": 798
+              },
+              {
+                "src": "corporativo-07",
+                "alt": "Mulher de blazer preto e cabelo crespo curto posa séria em fundo cinza",
+                "w": 1066,
+                "h": 1599
+              },
+              {
+                "src": "corporativo-09",
+                "alt": "Close de mulher de cabelos cacheados sorrindo com a mão na cabeça",
+                "w": 533,
+                "h": 800
+              },
+              {
+                "src": "corporativo-12",
+                "alt": "Retrato de mulher de cabelo black power olhando para o lado em fundo azul-acinzentado",
+                "w": 533,
+                "h": 800
               }
             ]
           }
@@ -319,29 +402,41 @@
             "name": "Verão em Salvador",
             "year": 2026,
             "cover": {
-              "src": "placeholder-34",
-              "alt": "Modelo na praia em Salvador na luz dourada do fim de tarde",
-              "w": 1600,
-              "h": 2000
+              "src": "editorial-05",
+              "alt": "Modelo de regata branca e calça cor de ferrugem posa no cais, com barcos ao fundo",
+              "w": 533,
+              "h": 800
             },
             "media": [
               {
-                "src": "placeholder-35",
-                "alt": "Modelo de vestido estampado no Pelourinho",
-                "w": 1600,
-                "h": 2000
+                "src": "editorial-07",
+                "alt": "Modelo posa diante de banca de feira com frutas, pimentas e cestos",
+                "w": 533,
+                "h": 799
               },
               {
-                "src": "placeholder-36",
-                "alt": "Mar de Salvador com modelo de costas olhando o horizonte",
-                "w": 2000,
-                "h": 1333
+                "src": "editorial-10",
+                "alt": "Modelo caminha por corredor de mercado cercado de cestos de palha",
+                "w": 533,
+                "h": 800
               },
               {
-                "src": "placeholder-37",
-                "alt": "Close de rosto com brincos dourados e sol no rosto",
-                "w": 1600,
-                "h": 2000
+                "src": "editorial-04",
+                "alt": "Detalhe da fivela do cinto e da calça cor de ferrugem com recortes",
+                "w": 533,
+                "h": 800
+              },
+              {
+                "src": "editorial-01",
+                "alt": "Modelo de blazer branco e calça jeans larga diante de fachada antiga com portão de ferro",
+                "w": 496,
+                "h": 799
+              },
+              {
+                "src": "editorial-03",
+                "alt": "Modelo de blazer branco caminha por rua de prédios claros",
+                "w": 501,
+                "h": 799
               }
             ]
           },
@@ -350,23 +445,35 @@
             "name": "Borogodó",
             "year": 2025,
             "cover": {
-              "src": "placeholder-38",
-              "alt": "Retrato de modelo com turbante colorido em fundo amarelo",
-              "w": 1600,
-              "h": 2000
+              "src": "editorial-06",
+              "alt": "Modelo de óculos e jaqueta preta bordada desce de uma porta de madeira",
+              "w": 524,
+              "h": 800
             },
             "media": [
               {
-                "src": "placeholder-39",
-                "alt": "Modelo dançando com saia rodada em movimento",
-                "w": 1600,
-                "h": 2000
+                "src": "editorial-09",
+                "alt": "Modelo de óculos e jaqueta preta bordada posa diante de parede com relevo",
+                "w": 533,
+                "h": 800
               },
               {
-                "src": "placeholder-40",
-                "alt": "Duas modelos sentadas em escadaria colorida",
-                "w": 2000,
-                "h": 1333
+                "src": "editorial-02",
+                "alt": "Detalhe de mãos com anéis sobre jaqueta preta bordada com contas",
+                "w": 533,
+                "h": 800
+              },
+              {
+                "src": "editorial-08",
+                "alt": "Modelo de blazer branco e calça jeans larga no meio da rua, diante de portas de aço",
+                "w": 533,
+                "h": 800
+              },
+              {
+                "src": "editorial-11",
+                "alt": "Detalhe de mãos com anéis prateados ajustando lenço azul sobre blazer branco",
+                "w": 602,
+                "h": 799
               }
             ]
           }
@@ -382,21 +489,31 @@
             "name": "Carnaval de Salvador",
             "year": 2026,
             "cover": {
-              "src": "placeholder-41",
-              "alt": "Trio elétrico cercado de foliões no Carnaval de Salvador",
-              "w": 1080,
-              "h": 1920
+              "src": "poster-video-canva-03-v",
+              "alt": "Mãos do público erguidas em festa à noite",
+              "w": 720,
+              "h": 1280
             },
             "media": [
               {
-                "video": "placeholder-video-01.mp4",
+                "video": "loop-video-canva-03-v.mp4",
                 "poster": {
-                  "src": "placeholder-42",
-                  "alt": "Foliões pulando atrás do trio elétrico",
-                  "w": 1080,
-                  "h": 1920
+                  "src": "poster-video-canva-03-v",
+                  "alt": "Mãos do público erguidas em festa à noite",
+                  "w": 720,
+                  "h": 1280
                 },
-                "alt": "Aftermovie do Carnaval de Salvador: trio, multidão e confete"
+                "alt": "Vídeo vertical de festa à noite ao ar livre: público de camisa amarela dançando e fumaça colorida"
+              },
+              {
+                "video": "loop-video-canva-04-v.mp4",
+                "poster": {
+                  "src": "poster-video-canva-04-v",
+                  "alt": "Silhueta de artista de braços abertos contra luz branca intensa",
+                  "w": 720,
+                  "h": 1280
+                },
+                "alt": "Vídeo vertical de show: artista canta sob luz vermelha e fachos de luz no palco"
               }
             ]
           },
@@ -405,21 +522,31 @@
             "name": "CHAMUSKA",
             "year": 2025,
             "cover": {
-              "src": "placeholder-43",
-              "alt": "Pista da CHAMUSKA lotada sob luz laranja",
-              "w": 1080,
-              "h": 1920
+              "src": "poster-video-canva-01-v",
+              "alt": "Rapaz dança na pista sob luz azul em festa lotada",
+              "w": 720,
+              "h": 1280
             },
             "media": [
               {
-                "video": "placeholder-video-02.mp4",
+                "video": "loop-video-canva-01-v.mp4",
                 "poster": {
-                  "src": "placeholder-44",
-                  "alt": "Público dançando na CHAMUSKA",
-                  "w": 1080,
-                  "h": 1920
+                  "src": "poster-video-canva-01-v",
+                  "alt": "Rapaz dança na pista sob luz azul em festa lotada",
+                  "w": 720,
+                  "h": 1280
                 },
-                "alt": "Aftermovie da CHAMUSKA: chegada, pista e show"
+                "alt": "Vídeo vertical de festa: DJ no palco, público dançando e luzes coloridas"
+              },
+              {
+                "video": "loop-video-canva-02-v.mp4",
+                "poster": {
+                  "src": "poster-video-canva-02-v",
+                  "alt": "Cantor de camisa amarela canta no palco ao lado de painel com chamas pintadas",
+                  "w": 720,
+                  "h": 1280
+                },
+                "alt": "Vídeo vertical de festa: amigas sorrindo na pista, mãos para o alto e DJ de camisa amarela"
               }
             ]
           }
@@ -435,21 +562,31 @@
             "name": "Fotos em show com o celular",
             "year": 2026,
             "cover": {
-              "src": "placeholder-45",
-              "alt": "Hanna fotografando um show com o celular erguido",
-              "w": 1080,
-              "h": 1920
+              "src": "poster-video-creator-01",
+              "alt": "Duas amigas sorriem em selfie com roupa de frio e o texto Boston, MA",
+              "w": 720,
+              "h": 1280
             },
             "media": [
               {
-                "video": "placeholder-video-03.mp4",
+                "video": "loop-video-creator-01.mp4",
                 "poster": {
-                  "src": "placeholder-46",
-                  "alt": "Celular registrando o palco no meio da plateia",
-                  "w": 1080,
-                  "h": 1920
+                  "src": "poster-video-creator-01",
+                  "alt": "Duas amigas sorriem em selfie com roupa de frio e o texto Boston, MA",
+                  "w": 720,
+                  "h": 1280
                 },
-                "alt": "Reel com dicas de como fotografar shows com o celular"
+                "alt": "Vídeo de viagem com legendas: ruas com neve, museu e exposição"
+              },
+              {
+                "video": "loop-video-creator-02.mp4",
+                "poster": {
+                  "src": "poster-video-creator-02",
+                  "alt": "Mulher de óculos fala para a câmera segurando um microfone, com bandeiras do Brasil ao fundo",
+                  "w": 720,
+                  "h": 1280
+                },
+                "alt": "Vídeo em que uma criadora fala ao microfone e mostra a capa de um disco"
               }
             ]
           },
@@ -458,31 +595,31 @@
             "name": "Playlists & looks",
             "year": 2026,
             "cover": {
-              "src": "placeholder-47",
-              "alt": "Hanna mostrando o look do dia em frente ao espelho",
-              "w": 1080,
-              "h": 1920
+              "src": "poster-video-creator-04",
+              "alt": "Hanna sorri e fala para a câmera com um microfone, em seu escritório",
+              "w": 720,
+              "h": 1280
             },
             "media": [
               {
-                "video": "placeholder-video-04.mp4",
+                "video": "loop-video-creator-04.mp4",
                 "poster": {
-                  "src": "placeholder-48",
-                  "alt": "Hanna girando para mostrar o look",
-                  "w": 1080,
-                  "h": 1920
+                  "src": "poster-video-creator-04",
+                  "alt": "Hanna sorri e fala para a câmera com um microfone, em seu escritório",
+                  "w": 720,
+                  "h": 1280
                 },
-                "alt": "Reel de look para show com trilha da playlist da semana"
+                "alt": "Vídeo em que Hanna fala ao microfone sobre referências musicais, com legendas na tela"
               },
               {
-                "video": "placeholder-video-05.mp4",
+                "video": "loop-video-creator-03.mp4",
                 "poster": {
-                  "src": "placeholder-49",
-                  "alt": "Mãos espalhando discos de vinil sobre a mesa",
-                  "w": 1080,
-                  "h": 1920
+                  "src": "poster-video-creator-03",
+                  "alt": "Hanna de óculos sorri e conversa com a câmera diante de uma estante de livros",
+                  "w": 720,
+                  "h": 1280
                 },
-                "alt": "Reel de playlist com capas de discos na mesa"
+                "alt": "Vídeo em que Hanna conversa com a câmera sobre música, com legendas na tela"
               }
             ]
           }
@@ -498,21 +635,31 @@
             "name": "Bahia FM",
             "year": 2026,
             "cover": {
-              "src": "placeholder-50",
-              "alt": "Locutores da Bahia FM no estúdio da rádio",
-              "w": 1080,
-              "h": 1920
+              "src": "poster-video-canva-02-v",
+              "alt": "Cantor de camisa amarela canta no palco ao lado de painel com chamas pintadas",
+              "w": 720,
+              "h": 1280
             },
             "media": [
               {
-                "video": "placeholder-video-06.mp4",
+                "video": "loop-video-canva-05-h.mp4",
                 "poster": {
-                  "src": "placeholder-51",
-                  "alt": "Bastidores do estúdio da Bahia FM",
-                  "w": 1080,
-                  "h": 1920
+                  "src": "poster-video-canva-05-h",
+                  "alt": "Quadro escuro de abertura de vídeo de show",
+                  "w": 1280,
+                  "h": 720
                 },
-                "alt": "Corte vertical editado para as redes da Bahia FM"
+                "alt": "Vídeo horizontal de show à noite: público e palco com fumaça"
+              },
+              {
+                "video": "loop-video-canva-02-v.mp4",
+                "poster": {
+                  "src": "poster-video-canva-02-v",
+                  "alt": "Cantor de camisa amarela canta no palco ao lado de painel com chamas pintadas",
+                  "w": 720,
+                  "h": 1280
+                },
+                "alt": "Vídeo vertical de festa: amigas sorrindo na pista, mãos para o alto e DJ de camisa amarela"
               }
             ]
           },
@@ -520,21 +667,31 @@
             "id": "cortes-para-artistas",
             "name": "Cortes para artistas",
             "cover": {
-              "src": "placeholder-52",
-              "alt": "Artista no camarim antes de subir ao palco",
-              "w": 1080,
-              "h": 1920
+              "src": "poster-video-canva-04-v",
+              "alt": "Silhueta de artista de braços abertos contra luz branca intensa",
+              "w": 720,
+              "h": 1280
             },
             "media": [
               {
-                "video": "placeholder-video-07.mp4",
+                "video": "loop-video-canva-04-v.mp4",
                 "poster": {
-                  "src": "placeholder-53",
-                  "alt": "Artista entrando no palco sob aplausos",
-                  "w": 1080,
-                  "h": 1920
+                  "src": "poster-video-canva-04-v",
+                  "alt": "Silhueta de artista de braços abertos contra luz branca intensa",
+                  "w": 720,
+                  "h": 1280
                 },
-                "alt": "Corte de show editado no ritmo da música para o Instagram do artista"
+                "alt": "Vídeo vertical de show: artista canta sob luz vermelha e fachos de luz no palco"
+              },
+              {
+                "video": "loop-video-canva-03-v.mp4",
+                "poster": {
+                  "src": "poster-video-canva-03-v",
+                  "alt": "Mãos do público erguidas em festa à noite",
+                  "w": 720,
+                  "h": 1280
+                },
+                "alt": "Vídeo vertical de festa à noite ao ar livre: público de camisa amarela dançando e fumaça colorida"
               }
             ]
           }
@@ -543,54 +700,64 @@
     ],
     "pile": [
       {
-        "src": "placeholder-54",
-        "alt": "Hanna rindo na praia com o mar ao fundo",
-        "w": 1600,
-        "h": 2000
+        "src": "editorial-07",
+        "alt": "Modelo posa diante de banca de feira com frutas, pimentas e cestos",
+        "w": 533,
+        "h": 799
       },
       {
-        "src": "placeholder-55",
-        "alt": "Amigos sentados na areia ao pôr do sol em Salvador",
-        "w": 2000,
-        "h": 1333
+        "src": "evento-05",
+        "alt": "Convidada de blusa vermelha sorri erguendo uma lata numa espreguiçadeira à beira-mar",
+        "w": 533,
+        "h": 800
       },
       {
-        "src": "placeholder-56",
-        "alt": "Retrato de mulher com tranças em luz dourada",
-        "w": 1600,
-        "h": 2000,
-        "camera": "Shot on iPhone 16 Pro Max"
+        "src": "corporativo-09",
+        "alt": "Close de mulher de cabelos cacheados sorrindo com a mão na cabeça",
+        "w": 533,
+        "h": 800
       },
       {
-        "src": "placeholder-57",
-        "alt": "Hanna de óculos escuros em rua colorida do Rio Vermelho",
-        "w": 1600,
-        "h": 2000
+        "src": "show-10",
+        "alt": "DJ de óculos escuros e camisa vermelha de futebol na cabine, emoldurado por luz azul",
+        "w": 639,
+        "h": 799
       },
       {
-        "src": "placeholder-58",
-        "alt": "Mesa de bar com cerveja gelada e acarajé",
-        "w": 2000,
-        "h": 1333
+        "src": "evento-06",
+        "alt": "Mão pega uma lata de energético rosa numa geladeira cheia",
+        "w": 639,
+        "h": 799
       },
       {
-        "src": "placeholder-59",
-        "alt": "Retrato de rapaz sorrindo com o mar azul atrás",
-        "w": 1600,
-        "h": 2000,
-        "camera": "Shot on iPhone 16 Pro Max"
+        "src": "editorial-02",
+        "alt": "Detalhe de mãos com anéis sobre jaqueta preta bordada com contas",
+        "w": 533,
+        "h": 800
       },
       {
-        "src": "placeholder-60",
-        "alt": "Look completo com saia estampada no meio da festa",
-        "w": 1600,
-        "h": 2000
+        "src": "evento-11",
+        "alt": "Duas mulheres conversam na varanda com o mar ao fundo no fim de tarde",
+        "w": 639,
+        "h": 799
       },
       {
-        "src": "placeholder-61",
-        "alt": "Céu de fim de tarde sobre o Farol da Barra",
-        "w": 2000,
-        "h": 1333
+        "src": "corporativo-01",
+        "alt": "Mulher de óculos e blazer sorri segurando duas velas faísca",
+        "w": 533,
+        "h": 800
+      },
+      {
+        "src": "show-04",
+        "alt": "Silhueta de artista com o braço erguido contra fundo branco estourado",
+        "w": 581,
+        "h": 799
+      },
+      {
+        "src": "evento-10",
+        "alt": "Rapazes dançam e um deles equilibra um copo de bebida na cabeça",
+        "w": 533,
+        "h": 800
       }
     ],
     "about": {
@@ -601,10 +768,10 @@
         "Minha trajetória passa pela fotografia, comunicação, produção cultural e estratégia de conteúdo. O que conecta tudo isso é a vontade de traduzir ideias, movimentos e histórias em experiências que façam sentido. ✹"
       ],
       "photo": {
-        "src": "placeholder-62",
-        "alt": "Hanna Andraus sorrindo com a câmera na mão",
-        "w": 1600,
-        "h": 2000
+        "src": "poster-video-creator-04",
+        "alt": "Hanna sorri e fala para a câmera com um microfone, em seu escritório",
+        "w": 720,
+        "h": 1280
       }
     },
     "contact": {
@@ -621,30 +788,28 @@
       "roles": "creator · música, lifestyle & fotografia",
       "images": [
         {
-          "src": "placeholder-63",
-          "alt": "Hanna Andraus sorrindo na praia em luz dourada",
-          "w": 1600,
-          "h": 2000
+          "src": "poster-video-creator-01",
+          "alt": "Duas amigas sorriem em selfie com roupa de frio e o texto Boston, MA",
+          "w": 720,
+          "h": 1280
         },
         {
-          "src": "placeholder-64",
-          "alt": "Hanna dançando no meio do público de um show",
-          "w": 1600,
-          "h": 2000,
-          "camera": "Shot on iPhone 16 Pro Max"
+          "src": "evento-05",
+          "alt": "Convidada de blusa vermelha sorri erguendo uma lata numa espreguiçadeira à beira-mar",
+          "w": 533,
+          "h": 800
         },
         {
-          "src": "placeholder-65",
-          "alt": "Hanna e amigas brindando em festa ao ar livre",
-          "w": 2000,
-          "h": 1333
+          "src": "poster-video-creator-03",
+          "alt": "Hanna de óculos sorri e conversa com a câmera diante de uma estante de livros",
+          "w": 720,
+          "h": 1280
         },
         {
-          "src": "placeholder-66",
-          "alt": "Hanna com a câmera no rosto fotografando o palco",
-          "w": 1600,
-          "h": 2000,
-          "camera": "Shot on ZV-E10 SONY"
+          "src": "evento-11",
+          "alt": "Duas mulheres conversam na varanda com o mar ao fundo no fim de tarde",
+          "w": 639,
+          "h": 799
         }
       ]
     },
@@ -714,14 +879,14 @@
         "views": 317000,
         "engagement": 0.24,
         "media": {
-          "video": "placeholder-video-08.mp4",
+          "video": "loop-video-creator-02.mp4",
           "poster": {
-            "src": "placeholder-67",
-            "alt": "Hanna cantando junto com o celular na mão",
-            "w": 1080,
-            "h": 1920
+            "src": "poster-video-creator-02",
+            "alt": "Mulher de óculos fala para a câmera segurando um microfone, com bandeiras do Brasil ao fundo",
+            "w": 720,
+            "h": 1280
           },
-          "alt": "Reel com a música \"faz um love song pra mim?\" de 2ZDinizz"
+          "alt": "Vídeo em que uma criadora fala ao microfone e mostra a capa de um disco"
         }
       },
       {
@@ -729,14 +894,14 @@
         "views": 171000,
         "engagement": 0.182,
         "media": {
-          "video": "placeholder-video-09.mp4",
+          "video": "loop-video-creator-04.mp4",
           "poster": {
-            "src": "placeholder-68",
-            "alt": "Pista da Febre90s com luzes coloridas",
-            "w": 1080,
-            "h": 1920
+            "src": "poster-video-creator-04",
+            "alt": "Hanna sorri e fala para a câmera com um microfone, em seu escritório",
+            "w": 720,
+            "h": 1280
           },
-          "alt": "Reel da festa Febre90s com hits dos anos 90"
+          "alt": "Vídeo em que Hanna fala ao microfone sobre referências musicais, com legendas na tela"
         }
       },
       {
@@ -744,14 +909,14 @@
         "views": 161000,
         "engagement": 0.162,
         "media": {
-          "video": "placeholder-video-10.mp4",
+          "video": "loop-video-creator-03.mp4",
           "poster": {
-            "src": "placeholder-69",
-            "alt": "Capa de disco do Jorge Ben sobre fundo estrelado",
-            "w": 1080,
-            "h": 1920
+            "src": "poster-video-creator-03",
+            "alt": "Hanna de óculos sorri e conversa com a câmera diante de uma estante de livros",
+            "w": 720,
+            "h": 1280
           },
-          "alt": "Reel sobre Jorge Ben e alienígenas"
+          "alt": "Vídeo em que Hanna conversa com a câmera sobre música, com legendas na tela"
         }
       },
       {
@@ -759,14 +924,14 @@
         "views": 610000,
         "engagement": 0.101,
         "media": {
-          "video": "placeholder-video-11.mp4",
+          "video": "loop-video-creator-01.mp4",
           "poster": {
-            "src": "placeholder-70",
-            "alt": "Celular erguido fotografando o palco",
-            "w": 1080,
-            "h": 1920
+            "src": "poster-video-creator-01",
+            "alt": "Duas amigas sorriem em selfie com roupa de frio e o texto Boston, MA",
+            "w": 720,
+            "h": 1280
           },
-          "alt": "Reel ensinando a fotografar shows com o celular"
+          "alt": "Vídeo de viagem com legendas: ruas com neve, museu e exposição"
         }
       }
     ],
@@ -776,59 +941,58 @@
         "name": "Publi em reels/feed",
         "description": "Roteiro, gravação e edição com a minha cara — a marca entra na história, não no intervalo.",
         "media": {
-          "video": "placeholder-video-12.mp4",
+          "video": "loop-video-creator-04.mp4",
           "poster": {
-            "src": "placeholder-71",
-            "alt": "Hanna segurando um produto e sorrindo para a câmera",
-            "w": 1080,
-            "h": 1920
+            "src": "poster-video-creator-04",
+            "alt": "Hanna sorri e fala para a câmera com um microfone, em seu escritório",
+            "w": 720,
+            "h": 1280
           },
-          "alt": "Exemplo de publi em reels gravada por Hanna"
+          "alt": "Vídeo em que Hanna fala ao microfone sobre referências musicais, com legendas na tela"
         }
       },
       {
         "name": "Stories",
         "description": "Sequências leves e espontâneas, do jeitinho que a minha audiência já acompanha todo dia.",
         "media": {
-          "src": "placeholder-72",
-          "alt": "Story de Hanna mostrando um produto no dia a dia",
-          "w": 1080,
-          "h": 1920
+          "src": "poster-video-creator-01",
+          "alt": "Duas amigas sorriem em selfie com roupa de frio e o texto Boston, MA",
+          "w": 720,
+          "h": 1280
         }
       },
       {
         "name": "Cobertura de evento",
         "description": "Foto e vídeo em tempo real: bastidores, palco e público, com entregas rápidas para as redes.",
         "media": {
-          "src": "placeholder-73",
-          "alt": "Hanna fotografando o palco durante um evento",
-          "w": 2000,
-          "h": 1333,
-          "camera": "Shot on ZV-E10 SONY"
+          "src": "evento-03",
+          "alt": "Convidado de camisa roxa de beisebol posa com uma caneca diante de painel azul e amarelo",
+          "w": 533,
+          "h": 800
         }
       },
       {
         "name": "UGC",
         "description": "Conteúdo pronto para os canais da marca, com olhar de criadora e acabamento de fotógrafa.",
         "media": {
-          "video": "placeholder-video-13.mp4",
+          "video": "loop-video-creator-03.mp4",
           "poster": {
-            "src": "placeholder-74",
-            "alt": "Mãos abrindo uma caixa de produto sobre a mesa",
-            "w": 1080,
-            "h": 1920
+            "src": "poster-video-creator-03",
+            "alt": "Hanna de óculos sorri e conversa com a câmera diante de uma estante de livros",
+            "w": 720,
+            "h": 1280
           },
-          "alt": "Vídeo UGC de unboxing gravado por Hanna"
+          "alt": "Vídeo em que Hanna conversa com a câmera sobre música, com legendas na tela"
         }
       },
       {
         "name": "Fotografia de produto/campanha",
         "description": "Direção e fotografia para campanha, do conceito à imagem final — com cor, luz e borogodó.",
         "media": {
-          "src": "placeholder-75",
-          "alt": "Produto fotografado com luz dourada e sombras de folhas",
-          "w": 1600,
-          "h": 2000
+          "src": "evento-06",
+          "alt": "Mão pega uma lata de energético rosa numa geladeira cheia",
+          "w": 639,
+          "h": 799
         }
       }
     ],
@@ -854,21 +1018,20 @@
         "highlight": "9 mi+ pessoas alcançadas",
         "media": [
           {
-            "video": "placeholder-video-14.mp4",
+            "video": "loop-video-canva-03-v.mp4",
             "poster": {
-              "src": "placeholder-76",
-              "alt": "Trio elétrico da Bahia FM no circuito do Carnaval",
-              "w": 1080,
-              "h": 1920
+              "src": "poster-video-canva-03-v",
+              "alt": "Mãos do público erguidas em festa à noite",
+              "w": 720,
+              "h": 1280
             },
-            "alt": "Cobertura em tempo real da Bahia FM no Carnaval de Salvador"
+            "alt": "Vídeo vertical de festa à noite ao ar livre: público de camisa amarela dançando e fumaça colorida"
           },
           {
-            "src": "placeholder-77",
-            "alt": "Multidão no circuito Barra-Ondina durante o Carnaval de Salvador",
-            "w": 2000,
-            "h": 1333,
-            "camera": "Shot on ZV-E10 SONY"
+            "src": "ig-creative-01",
+            "alt": "Cantor de branco se apresenta sob luz vermelha, com banda e público ao redor do palco",
+            "w": 1217,
+            "h": 2160
           }
         ]
       }

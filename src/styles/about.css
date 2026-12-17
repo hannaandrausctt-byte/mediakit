@@ -1,0 +1,58 @@
+/* Sobre — huge greeting, poster-framed photo, paragraphs, signature.
+   Final visible state only; motion lives in about.js. */
+
+.about {
+  display: grid;
+  gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+  padding: clamp(4rem, 3rem + 6vw, 9rem) var(--gutter);
+  overflow: clip;
+}
+
+.about__heading {
+  margin: 0;
+  font-size: var(--step-5);
+  line-height: 0.85;
+  overflow-wrap: anywhere;
+}
+
+.about__body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 1rem + 4vw, 6rem);
+  align-items: start;
+}
+
+.about__photo {
+  margin: 0;
+  max-width: 30rem;
+  rotate: -3deg;
+}
+.about__photo:not(:has(.poster__caption)) { padding-bottom: clamp(0.5rem, 0.3rem + 1vw, 1rem); }
+.about__photo img { width: 100%; }
+
+.about__text {
+  max-width: 38rem;
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+.about__text p { margin: 0 0 1em; text-wrap: pretty; }
+.about__paragraph:first-child { font-size: var(--step-2); line-height: 1.25; letter-spacing: -0.01em; }
+
+.about__signature {
+  margin-top: 1.5em !important;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: var(--step-3);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  rotate: -4deg;
+  transform-origin: left center;
+  width: max-content;
+}
+.about__signature-glyph { color: var(--accent); font-style: normal; }
+
+@media (max-width: 800px) {
+  .about__body { grid-template-columns: 1fr; }
+  .about__photo { width: min(82vw, 24rem); justify-self: center; }
+}

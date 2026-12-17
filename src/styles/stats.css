@@ -1,0 +1,164 @@
+/* Números — headline trio at poster scale, supporting row, growth band.
+   Final, fully visible state; the count-up lives in stats.js. */
+
+.stats {
+  --stats-rule: 1px solid var(--fg);
+  position: relative;
+}
+
+.stats__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+.stats__top .section__label { margin: 0; }
+.stats__stamp {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--fg);
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.stats__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stats__num {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stats__label {
+  display: block;
+  max-width: 22ch;
+  font-size: var(--step-1);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.stats__heading {
+  margin: 0 0 1rem;
+  font-size: var(--step-0);
+  font-weight: 600;
+  text-transform: lowercase;
+}
+
+/* ---- headline trio: each number a full-width poster line ---- */
+.stats__group--headline .stats__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  padding: clamp(1rem, 0.6rem + 1.5vw, 2rem) 0 clamp(1.4rem, 1rem + 2vw, 3rem);
+  border-top: var(--stats-rule);
+}
+.stats__index {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.stats__num--headline {
+  /* step-6 scale, nudged up on phones so the trio still fills the width */
+  font-size: clamp(4.5rem, 1rem + 20vw, 20rem);
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  /* optical: pull the first glyph to the column edge */
+  margin-left: -0.04em;
+}
+@media (min-width: 760px) {
+  .stats__group--headline .stats__item {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'index index' 'num label';
+    align-items: end;
+    column-gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+  }
+  .stats__group--headline .stats__index { grid-area: index; }
+  .stats__group--headline .stats__num { grid-area: num; }
+  .stats__group--headline .stats__label { grid-area: label; padding-bottom: 0.6em; }
+  /* Rhythm: the middle line flips to the right, like a spread. */
+  .stats__group--headline .stats__item:nth-child(2) {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'index index' 'label num';
+  }
+  .stats__group--headline .stats__item:nth-child(2) .stats__label { justify-self: end; text-align: right; }
+}
+
+/* ---- supporting row ---- */
+.stats__group--supporting {
+  margin-top: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  border-top: var(--stats-rule);
+}
+.stats__group--supporting .stats__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stats__group--supporting .stats__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.1rem 0.9rem 1.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.stats__group--supporting .stats__item:nth-child(even) {
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line);
+}
+.stats__num--supporting {
+  font-size: min(var(--step-4), 11vw);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.stats__group--supporting .stats__label { font-size: var(--step-0); color: var(--muted); }
+@media (min-width: 900px) {
+  .stats__group--supporting .stats__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stats__group--supporting .stats__item { border-bottom: 0; padding: 1.4rem 1.2rem 0; }
+  .stats__group--supporting .stats__item:first-child { padding-left: 0; }
+  .stats__group--supporting .stats__item + .stats__item { border-left: 1px solid var(--line); }
+}
+
+/* ---- growth band: dark slab, orange numbers ---- */
+.stats__group--growth {
+  margin: clamp(2.5rem, 2rem + 3vw, 5rem) calc(var(--gutter) * -1) 0;
+  padding: clamp(1.5rem, 1rem + 3vw, 3.5rem) var(--gutter);
+  background: var(--fg);
+  color: var(--bg);
+}
+.stats__group--growth .stats__heading { color: var(--bg); opacity: 0.7; }
+.stats__group--growth .stats__heading::before { content: '✹ '; color: var(--accent); opacity: 1; }
+.stats__group--growth .stats__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+.stats__group--growth .stats__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(244 242 238 / 0.2);
+}
+.stats__num--growth {
+  order: 2;
+  font-size: var(--step-5);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+}
+.stats__group--growth .stats__label { order: 1; font-size: var(--step-1); }
+@media (min-width: 760px) {
+  .stats__group--growth .stats__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 0.5rem + 2vw, 2.5rem); }
+  .stats__group--growth .stats__item { flex-direction: column; justify-content: flex-start; gap: 0.6rem; }
+  .stats__num--growth { order: 0; }
+  .stats__group--growth .stats__label { order: 0; }
+}

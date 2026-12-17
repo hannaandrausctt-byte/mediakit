@@ -1,0 +1,234 @@
+/* "o que eu faço" — giant numbered list. Rows are final and visible by default;
+   the example media opens on tap (phones) or previews on hover (fine pointers). */
+
+.formats { position: relative; }
+
+.formats__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 2rem;
+  margin-bottom: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+}
+.formats__header .section__label { flex-basis: 100%; }
+.formats__title {
+  margin: 0;
+  font-size: var(--step-5);
+}
+
+/* ---- list ---- */
+.formats__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.formats__item {
+  --rule: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  padding-block: clamp(1rem, 0.7rem + 1.4vw, 2rem);
+}
+/* Top rule that GSAP can "draw" via --rule; full width when idle. */
+.formats__item::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--fg);
+  transform: scaleX(var(--rule));
+  transform-origin: left;
+}
+.formats__item:last-child::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--fg);
+}
+
+.formats__head {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 2.4ch 1fr auto;
+  align-items: baseline;
+  gap: 0 clamp(0.6rem, 0.3rem + 1.4vw, 2rem);
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+.formats__toggle { cursor: pointer; touch-action: manipulation; }
+.formats__toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+.formats__num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-1);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  transition: color 0.4s var(--ease);
+}
+.formats__name {
+  font-size: var(--step-4);
+  line-height: 0.92;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  transition: transform 0.6s var(--ease), color 0.4s var(--ease);
+}
+.formats__hint {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1.5px solid var(--fg);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1;
+  align-self: center;
+  transition: transform 0.5s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease);
+}
+.formats__desc {
+  margin: 0.75rem 0 0;
+  max-width: 38ch;
+  padding-left: calc(2.4ch + clamp(0.6rem, 0.3rem + 1.4vw, 2rem));
+  color: var(--muted);
+  font-size: var(--step-0);
+  line-height: 1.45;
+}
+
+/* open / hovered row */
+.formats__item.is-open .formats__num { color: var(--accent); }
+.formats__item.is-open .formats__name { transform: translateX(0.12em); }
+.formats__item.is-open .formats__hint {
+  transform: rotate(45deg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* ---- media panel: phones (in flow, collapses to 0 height) ---- */
+.formats__media {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease);
+}
+.formats__frame {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  width: min(72vw, 20rem);
+  margin-left: calc(2.4ch + clamp(0.6rem, 0.3rem + 1.4vw, 2rem));
+  visibility: hidden;
+  rotate: -2deg;
+  transition: visibility 0s linear 0.6s;
+}
+.formats__item.is-open .formats__media { grid-template-rows: 1fr; }
+.formats__item.is-open .formats__frame {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.formats__item.is-open .formats__frame { margin-top: 1.25rem; margin-bottom: 0.5rem; }
+.formats__frame :is(picture, img, video) {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  background: var(--line);
+}
+
+/* ---- desktop: name | description | floating preview ---- */
+@media (min-width: 900px) {
+  .formats__item {
+    grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr);
+    align-items: center;
+    gap: 0 3rem;
+  }
+  .formats__desc { margin: 0; padding-left: 0; justify-self: end; }
+  .formats__media {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    right: 34%;
+    display: block;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+  .formats__frame {
+    width: clamp(11rem, 14vw, 16rem);
+    margin: 0;
+    visibility: hidden;
+    clip-path: inset(50% 0 50% 0);
+    scale: 0.85;
+    rotate: -6deg;
+    transition: clip-path 0.55s var(--ease), scale 0.6s var(--ease), rotate 0.6s var(--ease), visibility 0s linear 0.55s;
+  }
+  .formats__item.is-open .formats__frame {
+    margin: 0;
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
+    scale: 1;
+    rotate: -3deg;
+    transition: clip-path 0.55s var(--ease), scale 0.6s var(--ease), rotate 0.6s var(--ease), visibility 0s;
+  }
+  .formats__item:nth-child(even) .formats__media { right: 40%; }
+  .formats__item:nth-child(even).is-open .formats__frame { rotate: 3deg; }
+  .formats__item.is-open .formats__name { transform: translateX(0.35em); }
+}
+
+/* ---- note + CTA ---- */
+.formats__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(2rem, 1.4rem + 3vw, 4rem);
+}
+.formats__note {
+  margin: 0;
+  font-size: var(--step-3);
+  line-height: 0.95;
+}
+.formats__glyph {
+  display: inline-block;
+  color: var(--accent);
+}
+.formats__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.6rem 0.6rem 0.6rem 1.4rem;
+  border-radius: var(--radius);
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s var(--ease);
+}
+.formats__cta-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--fg);
+  transition: transform 0.45s var(--ease);
+}
+.formats__cta:hover .formats__cta-arrow,
+.formats__cta:focus-visible .formats__cta-arrow { transform: translateX(0.3rem) rotate(-45deg); }
+
+@media (max-width: 560px) {
+  .formats__name { font-size: clamp(1.9rem, 9.6vw, 2.6rem); }
+  .formats__hint { width: 2.25rem; height: 2.25rem; font-size: 1.15rem; }
+  .formats__foot { flex-direction: column; align-items: flex-start; }
+  .formats__note { font-size: clamp(2rem, 10vw, 2.6rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formats__media { transition: none; }
+}

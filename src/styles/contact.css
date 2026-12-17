@@ -1,0 +1,107 @@
+/* Contact — giant mailto, CTA, Instagram pills, link to the other page.
+   Final visible state only; motion lives in contact.js. */
+
+.contact {
+  display: grid;
+  gap: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+  min-height: 80svh;
+  align-content: center;
+  padding: clamp(4rem, 3rem + 6vw, 9rem) var(--gutter) clamp(3rem, 2rem + 4vw, 6rem);
+  overflow: clip;
+}
+
+.contact__cta {
+  margin: 0;
+  font-size: var(--step-4);
+  line-height: 0.9;
+}
+
+.contact__mail {
+  display: inline-block;
+  max-width: 100%;
+  /* Sized so the full address fits two lines on a 375 px phone. */
+  font-size: clamp(2.3rem, 0.6rem + 9.6vw, 11rem);
+  line-height: 0.88;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 0.08em;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 0.06em;
+  transition: background-size 0.6s var(--ease), color 0.3s var(--ease);
+}
+.contact__mail-at { color: var(--accent); }
+.contact__mail-domain { white-space: normal; }
+.contact__glyph {
+  display: inline-block;
+  margin-left: 0.12em;
+  font-size: 0.5em;
+  vertical-align: 0.6em;
+  color: var(--accent);
+}
+.contact__mail:hover,
+.contact__mail:focus-visible { background-size: 100% 0.08em; }
+
+.contact__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.contact__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact__pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 1.5px solid var(--fg);
+  border-radius: var(--radius);
+  font-size: var(--step-1);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.contact__pill:hover,
+.contact__pill:focus-visible { background: var(--fg); color: var(--bg); }
+
+.contact__other {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-2);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.contact__other-label {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 0.07em;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+}
+.contact__other-arrow {
+  display: inline-block;
+  color: var(--accent);
+  transition: transform 0.35s var(--ease);
+}
+.contact__other:hover .contact__other-arrow,
+.contact__other:focus-visible .contact__other-arrow { transform: translate(0.15em, -0.15em); }
+
+@media (max-width: 560px) {
+  .contact__footer { flex-direction: column; align-items: flex-start; }
+}

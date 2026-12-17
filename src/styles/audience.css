@@ -1,0 +1,63 @@
+/* "público" — bold horizontal bars. Bars are drawn at their final width in CSS;
+   no animation is needed for the data to read. */
+
+.audience__header { margin-bottom: clamp(1.5rem, 1rem + 2.5vw, 3rem); }
+.audience__title {
+  margin: 0;
+  font-size: var(--step-4);
+}
+
+.audience__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(2rem, 1.4rem + 3vw, 4rem) clamp(1.5rem, 1rem + 3vw, 4rem);
+}
+.audience__heading {
+  margin: 0 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--fg);
+  font-size: var(--step-0);
+  font-weight: 600;
+  text-transform: lowercase;
+  color: var(--muted);
+}
+.audience__list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.audience__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'label value' 'bar bar';
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+}
+.audience__label { grid-area: label; font-weight: 600; }
+.audience__value {
+  grid-area: value;
+  font-size: var(--step-3);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+.audience__bar {
+  grid-area: bar;
+  position: relative;
+  display: block;
+  height: clamp(1.1rem, 0.8rem + 1.2vw, 1.9rem);
+  border-radius: var(--radius);
+  background: var(--line);
+  overflow: hidden;
+}
+.audience__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--share, 0) * 100%);
+  min-width: 0.5rem;
+  border-radius: inherit;
+  background: var(--fg);
+}
+.audience__row--top .audience__fill { background: var(--accent); }
+.audience__row--top .audience__value { color: var(--fg); }

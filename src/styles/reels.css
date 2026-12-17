@@ -1,0 +1,111 @@
+/* Destaques — vertical 9:16 reel cards.
+   Phones: edge-to-edge horizontal scroll-snap row. Desktop: staggered 4-up grid.
+   Final, fully visible state; playback and motion live in reels.js. */
+
+.reels { position: relative; }
+
+.reels__row {
+  --card-w: min(72vw, 20rem);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--card-w);
+  gap: clamp(0.75rem, 0.5rem + 1vw, 1.25rem);
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 0.5rem var(--gutter) 1.25rem;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.reels__row::-webkit-scrollbar { display: none; }
+
+.reels__card {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.reels__media {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: clamp(0.9rem, 0.6rem + 1vw, 1.4rem);
+  background: var(--line);
+  /* white poster rim, echoing her @creativeandraus frames */
+  box-shadow: 0 0 0 clamp(4px, 0.2rem + 0.3vw, 8px) #fff, 0 22px 44px -26px rgb(0 0 0 / 0.45);
+}
+.reels__media video,
+.reels__media picture,
+.reels__media img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.reels__rank {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.75rem;
+  font-size: var(--step-3);
+  line-height: 1;
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.reels__body { display: grid; gap: 0.45rem; }
+.reels__title {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.reels__metrics {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.reels__metrics strong {
+  margin-right: 0.15em;
+  font-size: var(--step-2);
+  line-height: 1;
+  color: var(--fg);
+  letter-spacing: -0.04em;
+}
+.reels__eng strong { color: var(--accent); }
+
+.reels__argument {
+  margin: clamp(1.5rem, 1rem + 2vw, 3rem) 0 0;
+  max-width: 22ch;
+  font-size: var(--step-3);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.reels__argument::before { content: '✹ '; color: var(--accent); }
+
+/* ---- desktop: staggered grid, no horizontal scroll ---- */
+@media (min-width: 900px) {
+  .reels__row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    align-items: start;
+    margin: 0;
+    padding: 0 0 clamp(3rem, 2rem + 4vw, 7rem);
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .reels__card:nth-child(even) { transform: translateY(clamp(3rem, 1rem + 5vw, 7rem)); }
+  .reels__argument { margin-left: auto; text-align: right; max-width: 26ch; }
+}

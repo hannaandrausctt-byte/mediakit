@@ -1,0 +1,131 @@
+/* Playground pile — prints scattered on a table (Jorge Riera).
+   Static, fully visible layouts only; physics live in pile.js.
+   DOM order = stacking order (first = top); pile.js sets z-index, --i, --n, --mid.
+   Layouts:
+     fine pointer   → scatter across the stage (--x, --y, --r)
+     coarse pointer → centred stack with jitter (--jx, --jy, --r), swipe to shuffle
+     reduced motion → neat static fan (--i, --mid) */
+
+.pile {
+  --item-w: clamp(10rem, 7rem + 12vw, 19rem);
+  position: relative;
+  display: grid;
+  gap: clamp(1rem, 0.6rem + 1.5vw, 2rem);
+  padding: clamp(4rem, 3rem + 6vw, 9rem) var(--gutter);
+  overflow: clip;
+}
+
+.pile__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+.pile__title {
+  margin: 0;
+  font-size: var(--step-4);
+  max-width: 14ch;
+}
+.pile__glyph {
+  display: inline-block;
+  color: var(--accent);
+  animation: pile-spin 9s linear infinite;
+}
+@keyframes pile-spin { to { transform: rotate(360deg); } }
+.pile__hint {
+  display: none;
+  margin: 0;
+  font-size: var(--step-0);
+  color: var(--muted);
+}
+
+.pile__stage {
+  position: relative;
+  height: clamp(30rem, 24rem + 22vw, 48rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Vertical swipes scroll the page; horizontal ones belong to the pile. */
+  touch-action: pan-y;
+}
+
+.pile__item {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: var(--item-w);
+  translate: -50% -50%;
+  rotate: var(--r, 0deg);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  will-change: transform;
+}
+.pile__item:active { cursor: grabbing; }
+.pile__item img {
+  width: 100%;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.pile__photo {
+  margin: 0;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.05), 0 22px 40px -22px rgb(0 0 0 / 0.45);
+}
+.pile__photo:not(:has(.poster__caption)) { padding-bottom: clamp(0.5rem, 0.3rem + 1vw, 1rem); }
+
+/* GSAP owns the rotation once physics start (pile--live). */
+.pile--live .pile__item { rotate: none; }
+
+.pile__shuffle {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.3rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), transform 0.35s var(--ease);
+}
+.pile__shuffle:hover { background: var(--accent); }
+.pile__shuffle:active { transform: scale(0.96); }
+
+/* ---- touch: one centred stack ---- */
+@media (pointer: coarse) {
+  .pile { --item-w: min(64vw, 20rem); }
+  .pile__hint { display: block; }
+  .pile__stage { height: calc(var(--item-w) * 1.45); }
+  .pile__item {
+    left: 50%;
+    top: 50%;
+    translate: calc(-50% + var(--jx, 0px)) calc(-50% + var(--jy, 0px));
+    cursor: default;
+  }
+}
+
+/* ---- narrow fine-pointer windows: tighter scatter ---- */
+@media (pointer: fine) and (max-width: 700px) {
+  .pile { --item-w: 42vw; }
+}
+
+/* ---- reduced motion: a neat static fan, no physics ---- */
+@media (prefers-reduced-motion: reduce) {
+  .pile { --fan-step: clamp(1.25rem, 0.4rem + 3.6vw, 4.5rem); }
+  .pile__glyph { animation: none; }
+  .pile__stage { height: calc(var(--item-w) * 1.55); }
+  .pile__item,
+  .pile--live .pile__item {
+    left: 50%;
+    top: 50%;
+    transform-origin: 50% 120%;
+    translate: calc(-50% + (var(--i, 0) - var(--mid, 0)) * var(--fan-step)) -50%;
+    rotate: calc((var(--i, 0) - var(--mid, 0)) * 4deg);
+    cursor: default;
+  }
+}
